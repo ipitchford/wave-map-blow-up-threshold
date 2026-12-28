@@ -1,0 +1,94 @@
+\providecommand{\bysame}{\leavevmode\hbox to3em{\hrulefill}\thinspace}
+\providecommand{\MR}{\relax\ifhmode\unskip\space\fi MR }
+% \MRhref is called by the amsart/book/proc definition of \MR.
+\providecommand{\MRhref}[2]{%
+  \href{http://www.ams.org/mathscinet-getitem?mr=#1}{#2}
+}
+\providecommand{\href}[2]{#2}
+\begin{thebibliography}{10}
+
+\bibitem{AKU2026}
+Y.~Angelopoulos, C.~Kehle, and R.~Unger, \emph{The moduli space of dynamical spherically symmetric black hole spacetimes and the extremal threshold}, 2026, Preprint, \href{https://arxiv.org/abs/2603.10378}{arXiv:2603.10378}.
+
+\bibitem{BBM2017}
+P.~Biernat, P.~Bizo\'n, and M.~Maliborski, \emph{Threshold for blowup for equivariant wave maps in higher dimensions}, Nonlinearity \textbf{30} (2017), no.~4, 1513--1522, \doi{10.1088/1361-6544/aa61ab}.
+
+\bibitem{Bizon2000}
+P.~Bizo\'n, \emph{Equivariant self-similar wave maps from {M}inkowski spacetime into 3-sphere}, Comm. Math. Phys. \textbf{215} (2000), no.~1, 45--56, \doi{10.1007/s002200000291}.
+
+\bibitem{BCT2000}
+P.~Bizo\'n, T.~Chmaj, and Z.~Tabor, \emph{Dispersion and collapse of wave maps}, Nonlinearity \textbf{13} (2000), no.~4, 1411--1423, \doi{10.1088/0951-7715/13/4/323}.
+
+\bibitem{CDG2017}
+A.~Chatzikaleas, R.~Donninger, and I.~Glogi\'c, \emph{On blowup of co-rotational wave maps in odd space dimensions}, J. Differential Equations \textbf{263} (2017), no.~8, 5090--5119, \doi{10.1016/j.jde.2017.06.011}.
+
+\bibitem{CH2022}
+J.~Chen and T.~Y. Hou, \emph{Stable nearly self-similar blowup of the 2{D} {B}oussinesq and 3{D} {E}uler equations with smooth data {I}: Analysis}, 2022, Preprint, \href{https://arxiv.org/abs/2210.07191}{arXiv:2210.07191}.
+
+\bibitem{CH2025}
+\bysame, \emph{Stable nearly self-similar blowup of the 2{D} {B}oussinesq and 3{D} {E}uler equations with smooth data {II}: Rigorous numerics}, Multiscale Model. Simul. \textbf{23} (2025), no.~1, 25--130, \doi{10.1137/23M1580395}.
+
+\bibitem{CR2026}
+S.~Cicortas and I.~Rodnianski, \emph{On critical collapse in the $(2+1)$-dimensional {E}instein-scalar field system}, 2026, Preprint, \href{https://arxiv.org/abs/2612.15843}{arXiv:2612.15843}.
+
+\bibitem{CDX2016}
+O.~Costin, R.~Donninger, and X.~Xia, \emph{A proof for the mode stability of a self-similar wave map}, Nonlinearity \textbf{29} (2016), no.~8, 2451--2473, \doi{10.1088/0951-7715/29/8/2451}.
+
+\bibitem{Donninger2011}
+R.~Donninger, \emph{On stable self-similar blowup for equivariant wave maps}, Comm. Pure Appl. Math. \textbf{64} (2011), no.~8, 1095--1147, \doi{10.1002/cpa.20366}.
+
+\bibitem{DA2006}
+R.~Donninger and P.~C. Aichelburg, \emph{A note on the eigenvalues for equivariant maps of the {SU}(2) sigma-model}, 2006, Preprint, \href{https://arxiv.org/abs/math-ph/0601019}{arXiv:math-ph/0601019}.
+
+\bibitem{DA2008}
+\bysame, \emph{On the mode stability of a self-similar wave map}, J. Math. Phys. \textbf{49} (2008), no.~4, 043515, \doi{10.1063/1.2908159}.
+
+\bibitem{DA2009}
+\bysame, \emph{Spectral properties and linear stability of self-similar wave maps}, J. Hyperbolic Differ. Equ. \textbf{6} (2009), no.~2, 359--370, \doi{10.1142/S0219891609001812}.
+
+\bibitem{DO2024}
+R.~Donninger and M.~Ostermann, \emph{On stable self-similar blowup for corotational wave maps and equivariant {Y}ang--{M}ills connections}, 2024, Preprint, \href{https://arxiv.org/abs/2409.14733}{arXiv:2409.14733}.
+
+\bibitem{DSA2012}
+R.~Donninger, B.~Sch\"orkhuber, and P.~C. Aichelburg, \emph{On stable self-similar blow up for equivariant wave maps: the linearized problem}, Ann. Henri Poincar\'e \textbf{13} (2012), no.~1, 103--144, \doi{10.1007/s00023-011-0125-0}.
+
+\bibitem{DW2025}
+R.~Donninger and D.~Wallauch, \emph{Optimal blowup stability for three-dimensional wave maps}, Anal. PDE \textbf{18} (2025), no.~4, 895--962, \doi{10.2140/apde.2025.18.895}.
+
+\bibitem{Glogic2022}
+I.~Glogi\'c, \emph{Stable blowup for the supercritical hyperbolic {Y}ang--{M}ills equations}, Adv. Math. \textbf{408} (2022), 108633, \doi{10.1016/j.aim.2022.108633}.
+
+\bibitem{Glogic2025}
+\bysame, \emph{Globally stable blowup profile for supercritical wave maps in all dimensions}, Calc. Var. Partial Differential Equations \textbf{64} (2025), no.~2, Paper No. 46, \doi{10.1007/s00526-024-02901-7}.
+
+\bibitem{GS2021}
+I.~Glogi\'c and B.~Sch\"orkhuber, \emph{Co-dimension one stable blowup for the supercritical cubic wave equation}, Adv. Math. \textbf{390} (2021), 107930, \doi{10.1016/j.aim.2021.107930}.
+
+\bibitem{JLT2022}
+J.~Jaquette, J.-P. Lessard, and A.~Takayasu, \emph{Singularities and heteroclinic connections in complex-valued evolutionary equations with a quadratic nonlinearity}, Commun. Nonlinear Sci. Numer. Simul. \textbf{107} (2022), 106188, \doi{10.1016/j.cnsns.2021.106188}.
+
+\bibitem{Johansson2017}
+F.~Johansson, \emph{Arb: efficient arbitrary-precision midpoint-radius interval arithmetic}, IEEE Trans. Comput. \textbf{66} (2017), no.~8, 1281--1292, \doi{10.1109/TC.2017.2690633}.
+
+\bibitem{John1979}
+F.~John, \emph{Blow-up of solutions of nonlinear wave equations in three space dimensions}, Manuscripta Math. \textbf{28} (1979), no.~1--3, 235--268, \doi{10.1007/BF01647974}.
+
+\bibitem{KNS2014}
+J.~Krieger, K.~Nakanishi, and W.~Schlag, \emph{Threshold phenomenon for the quintic wave equation in three dimensions}, Comm. Math. Phys. \textbf{327} (2014), no.~1, 309--332, \doi{10.1007/s00220-014-1900-9}.
+
+\bibitem{LHI2000}
+S.~L. Liebling, E.~W. Hirschmann, and J.~Isenberg, \emph{Critical phenomena in nonlinear sigma models}, J. Math. Phys. \textbf{41} (2000), no.~8, 5691--5700, \doi{10.1063/1.533432}.
+
+\bibitem{Matuzas2026}
+J.~Matuzas, \emph{Choptuik's mass law at the threshold of black hole formation: a computer-assisted proof}, 2026, Preprint, not peer reviewed, version 1.0.0, \doi{10.5281/zenodo.25566023}.
+
+\bibitem{Harmony}
+{nmoinvaz}, \emph{choptuik-large-d}, 2026, Public repository, file \texttt{notes/HARMONY.md}, section on wave maps, \url{https://github.com/nmoinvaz/choptuik-large-d}, commit \texttt{9b76df8f8c8e}, consulted 28 December 2026.
+
+\bibitem{Shatah1988}
+J.~Shatah, \emph{Weak solutions and development of singularities of the {SU}(2) $\sigma$-model}, Comm. Pure Appl. Math. \textbf{41} (1988), no.~4, 459--469, \doi{10.1002/cpa.3160410405}.
+
+\bibitem{TS1990}
+N.~Turok and D.~Spergel, \emph{Global texture and the microwave background}, Phys. Rev. Lett. \textbf{64} (1990), no.~23, 2736--2739, \doi{10.1103/PhysRevLett.64.2736}.
+
+\end{thebibliography}

@@ -1,0 +1,87 @@
+PASS test 1 history from minus infinity
+PASS test 2 remainder constants
+PASS test 3 jumps
+PASS test 4 Chebyshev derivative
+PASS test 5 propagator
+PASS test 6 exported bounds
+PASS test 7 potential
+PASS test 8 residual
+PASS test 9 arrival
+PASS test 10 truncation in time
+REJECT history halved | test 1 | history: displacement
+REJECT history slope omitted | test 1 | history: slope
+REJECT potential deleted in the propagator | test 5 | propagator: linear Z
+REJECT quadratic term deleted in the propagator | test 5 | propagator: quadratic Z
+REJECT quadratic term halved in the propagator | test 5 | propagator: quadratic growth
+REJECT residual deleted in the propagator | test 5 | propagator: linear Z
+REJECT cubic constant 1 | test 2 | cubic constant
+REJECT cubic constant 1 | test 5 | propagator: cubic Z
+REJECT cubic constant 1 | test 9 | life span too long
+REJECT cubic constant 6.666 | test 2 | cubic constant
+REJECT cubic constant 6.6666666 | test 2 | cubic constant is not 20/3
+REJECT cubic constant 20/3-1e-82 | test 2 | cubic constant is not 20/3
+REJECT quadratic constant 15.999 | test 2 | quadratic constant (sum)
+REJECT quadratic constant 15.9999999 | test 2 | quadratic constants are not 16 and 4
+REJECT quadratic constant 32/3 for 16 | test 2 | quadratic constant (sum)
+REJECT quadratic gradient constant 2 for 4 | test 2 | quadratic constant (gradient)
+REJECT jumps deleted | test 3 | velocity jump: slope
+REJECT jump slope halved | test 3 | velocity jump: slope
+REJECT residual derivative deleted | test 8 | residual: D(R)
+REJECT residual derivative deleted | test 4 | supbounds: derivative
+REJECT residual set to zero | test 8 | residual: D(R)
+REJECT ellipse allowance for the truncation omitted | test 10 | tail: value on the ellipse
+REJECT time tail omitted | test 10 | tail: value
+REJECT derivative of the time tail omitted | test 10 | tail: derivative
+REJECT potential halved | test 7 | potential: window
+REJECT potential without |YV| | test 7 | potential: pointwise
+REJECT Z omitted on arrival | test 9 | arrival: Z
+REJECT W omitted on arrival | test 9 | arrival: W
+REJECT export rounded down | test 6 | export bound
+all 29 wrong-version checks rejected
+profile: slopes [21.7574141818783788336972776548941469847187253609746240060253 +/- 9.57e-60] [0.305664411406801704432259612604392122956512305607113034716027 +/- 1.34e-61] radius <=8.9E-64
+Wronskian at lam*-+1e-50: [9.944e-50 +/- 4.39e-54] [-9.944e-50 +/- 4.39e-54]
+residual r^n|res_n|: n=0 <=3.1E-45 n=1 <=1.8E-43, n>=2 <=2.6E-24; with Y: sum <=2.9E-17
+sup|psi1-psi1~|<=3.9E-46, sup|Y(psi1-psi1~)|<=1.1E-45 (1025 pieces cover [0,1])
+e~>0: min >=0.0003636 max <=1.0001, min 2Ye~/e~ >= -9.01813
+L_{lam*}Z>=0.00828; |e*-e~|(.3)<=1.29E-48; sup|e*-e~|<=2.60E-42
+CLOSED: trial radius 2.662E-24, returned 1.332E-24; Sum r^n|delta_n|<=1.34E-24, Sum r^n|Y delta_n|<=1.16E-21, tail contraction <=0.00298
+REPORTED: trial radius 2.662e-24 returns less than 1.332e-24
+V1<=34770.4; residual with gradient <=2.86E-17; SOURCE BOUND F<=6.8732E-17
+setup: 80 steps of 0.02, m=80 K=46; start psi~(0)=[15.9144223370 +/- 1.14e-11], Z0<=3.44E-17
+step 1 end tau=0.02 psi~(0)~15.393266  over the step: V1<=1369.4 D(R)<=3.80E-9 (nodes <=1.2E-14) jump<=1.2E-18/6.4E-12  Z<=9.14E-13 W<=8.90E-11
+step 2 end tau=0.04 psi~(0)~14.849742  over the step: V1<=1278.0 D(R)<=1.35E-9 (nodes <=3.9E-15) jump<=2.2E-84/7.5E-78  Z<=3.28E-12 W<=1.61E-10
+step 3 end tau=0.06 psi~(0)~14.286739  over the step: V1<=1190.8 D(R)<=7.70E-10 (nodes <=2.1E-15) jump<=2.2E-84/7.4E-78  Z<=7.51E-12 W<=2.87E-10
+step 6 end tau=0.12 psi~(0)~12.516229  over the step: V1<=928.49 D(R)<=2.48E-10 (nodes <=6.0E-16) jump<=2.0E-84/6.9E-78  Z<=5.18E-11 W<=1.56E-9
+step 11 end tau=0.22 psi~(0)~9.537044  over the step: V1<=549.48 D(R)<=7.99E-11 (nodes <=1.8E-16) jump<=1.8E-84/6.0E-78  Z<=6.67E-10 W<=1.55E-8
+step 16 end tau=0.32 psi~(0)~6.912816  over the step: V1<=290.49 D(R)<=5.66E-11 (nodes <=1.5E-16) jump<=1.5E-84/4.9E-78  Z<=4.49E-9 W<=7.71E-8
+step 21 end tau=0.42 psi~(0)~4.874317  over the step: V1<=143.52 D(R)<=3.79E-11 (nodes <=1.1E-16) jump<=1.2E-84/3.9E-78  Z<=1.77E-8 W<=2.20E-7
+step 26 end tau=0.52 psi~(0)~3.412171  over the step: V1<=69.258 D(R)<=1.14E-11 (nodes <=3.1E-17) jump<=8.8E-85/3.1E-78  Z<=4.61E-8 W<=4.15E-7
+step 31 end tau=0.62 psi~(0)~2.404459  over the step: V1<=34.299 D(R)<=1.24E-11 (nodes <=3.6E-17) jump<=6.8E-85/2.4E-78  Z<=9.03E-8 W<=5.96E-7
+step 36 end tau=0.72 psi~(0)~1.718529  over the step: V1<=18.024 D(R)<=1.10E-11 (nodes <=3.3E-17) jump<=5.1E-85/1.8E-78  Z<=1.45E-7 W<=7.20E-7
+step 41 end tau=0.82 psi~(0)~1.249833  over the step: V1<=10.222 D(R)<=1.21E-11 (nodes <=3.6E-17) jump<=3.9E-85/1.4E-78  Z<=2.03E-7 W<=7.81E-7
+step 46 end tau=0.92 psi~(0)~0.925587  over the step: V1<=6.1166 D(R)<=1.10E-10 (nodes <=3.3E-16) jump<=2.9E-85/9.9E-79  Z<=2.59E-7 W<=7.90E-7
+step 51 end tau=1.02 psi~(0)~0.697603  over the step: V1<=3.3470 D(R)<=2.62E-10 (nodes <=7.9E-16) jump<=2.2E-85/7.4E-79  Z<=3.08E-7 W<=7.53E-7
+step 56 end tau=1.12 psi~(0)~0.534478  over the step: V1<=1.8137 D(R)<=2.34E-10 (nodes <=7.1E-16) jump<=1.7E-85/5.7E-79  Z<=3.47E-7 W<=6.81E-7
+step 61 end tau=1.22 psi~(0)~0.415717  over the step: V1<=1.2705 D(R)<=2.06E-10 (nodes <=6.2E-16) jump<=1.3E-85/4.5E-79  Z<=3.75E-7 W<=6.04E-7
+step 66 end tau=1.32 psi~(0)~0.327810  over the step: V1<=0.84896 D(R)<=8.43E-11 (nodes <=2.6E-16) jump<=1.0E-85/3.5E-79  Z<=3.93E-7 W<=5.29E-7
+step 71 end tau=1.42 psi~(0)~0.261726  over the step: V1<=0.53562 D(R)<=6.40E-11 (nodes <=2.0E-16) jump<=8.0E-86/2.8E-79  Z<=4.03E-7 W<=4.55E-7
+step 76 end tau=1.52 psi~(0)~0.211330  over the step: V1<=0.32789 D(R)<=2.03E-11 (nodes <=6.1E-17) jump<=6.4E-86/2.2E-79  Z<=4.04E-7 W<=3.87E-7
+step 80 end tau=1.60 psi~(0)~0.179416  over the step: V1<=0.22537 D(R)<=3.50E-12 (nodes <=1.1E-17) jump<=5.5E-86/1.9E-79  Z<=4.01E-7 W<=3.37E-7
+ARRIVAL tau=1.60: free wave of the exact slice <= A+Bs with A<=0.229073, B<=0.325857; majorant lives for scaled time >= 1.72507
+REJECT disk badlam | no certified eigenvalue in the lam* ball
+REJECT orbit badstart | error bound left the working range at step 21
+REJECT orbit plus | error bound left the working range at step 0
+REJECT orbit early | small-data test: majorant does not outlive the cone tip
+REJECT orbit badcoef | error bound left the working range at step 11
+REJECT orbit kick | error bound left the working range at step 21
+REJECT orbit badlaw | error bound left the working range at step 0
+REJECT disk unknown mode | unknown mode
+REJECT orbit unknown mode | unknown mode
+REJECT orbit raw record | exit state must come from disk.run
+REJECT orbit zero state | exit state: digest is not the pinned one
+REJECT orbit altered source bound | exit state: digest is not the pinned one
+REJECT steps 100,30,0.05,60 | error bound left the working range at step 0
+REJECT steps 100,30,0.025,60 | error bound left the working range at step 2
+REJECT steps 2,2,1.6,2 | sinc ball too wide
+REJECT steps 80,46,0.02,40 | configuration
+PASS MINUS | negative branch | regular at the vertex

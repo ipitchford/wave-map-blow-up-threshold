@@ -1,0 +1,15 @@
+Fonts embedded in the PDF of the paper
+
+wavemap.pdf embeds subsets of the following fonts. They are not covered by LICENSE and keep their own
+licences. The licences of everything else in the archive are described in ../LICENSE.
+
+Latin Modern (LMRoman, LMRomanCaps, LMMathItalic, LMMathSymbols, LMMathExtension, LMMono, LMSans), the text and
+mathematics fonts of the paper. Copyright 2003--2009 by B. Jackowski and J. M. Nowacki (on behalf of TeX Users
+Groups). Released under the GUST Font License, a licence based on the LaTeX Project Public License (LPPL); the
+font files state this in their headers. The licence text is distributed with the fonts, in the Latin Modern
+package on CTAN (fonts/lm). It is not copied into this archive.
+
+AMS fonts MSAM10 and MSBM10 (the blackboard-bold letters and a few symbols). Copyright 2001--2009 by the American
+Mathematical Society, with Reserved Font Names. Released under the SIL Open Font License, version 1.1; the licence
+text is distributed with the fonts, in the amsfonts package on CTAN (fonts/amsfonts). It is not copied into this
+archive.

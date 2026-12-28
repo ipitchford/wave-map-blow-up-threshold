@@ -1,0 +1,68 @@
+{
+ "schemaVersion": "1.0",
+ "release": "wave-map-blow-up-threshold",
+ "version": "0.1.0-candidate",
+ "doi": "10.5281/zenodo.25704856",
+ "conceptDoi": "10.5281/zenodo.25704853",
+ "authors": [
+  "Anonymous"
+ ],
+ "status": "unrefereed candidate; AI-assisted; computer-assisted proof; not peer reviewed; not formally verified",
+ "setting": "Corotational wave maps from R^(1+3) into S^3: u_ss = u_rr + (2/r) u_r - sin(2u)/r^2, psi = u/r. Self-similar profiles f(r/(T-s)); f_0(y) = 2 arctan y; f_1 is the profile with one crossing of pi/2 on (0,1) enclosed in Computation 3.1 (f_1'(0) = 21.75741418187837883..., -f_1'(1) = 0.30566441140680170...). Data in Y = H^4 x H^3 (radial, on the ball B_{1+eta}); rescaled states compared in H^3 x H^2 on the unit ball. The unstable mode is normalised by e_*(0) = 1.",
+ "claims": [
+  {
+   "id": "theorem-1.1-local-threshold",
+   "paperLocation": "Theorem 1.1",
+   "statement": "There are an open neighbourhood U of 0 in Y and C^1 functions T: U -> (0,1+eta), a: U -> R with T(0) = 1, a(0) = 0, Da(v)h = 1, such that the solution with data F_1 + v has these properties. (1) a(v) = 0: it blows up at (T(v),0) with profile f_1. (2) a(v) > 0: it has a unique central blow-up time That(v) < T(v), with profile f_0, and T - That = c(v) a(v)^(1/lambda_*) T with 0.63895162 < c(v) < 0.63895323, c continuous on {a > 0} and c(v) -> c_0 > 0 as v -> 0 there. (3) a(v) < 0: for some T' > T(v) it exists in the backward cone of (T',0), so it is regular in a neighbourhood of (T(v),0), and smooth there if v is smooth. {a = 0} is a C^1 hypersurface; {a > 0} and {a < 0} are open and nonempty with 0 in the closure of each.",
+   "evidence": "computer-assisted proof: Sections 2-9 and Appendices A, B with the programs in certificates/"
+  },
+  {
+   "id": "corollary-1.2-families",
+   "paperLocation": "Corollary 1.2",
+   "statement": "Along a C^1 curve of data crossing the hypersurface at p = 0 with nonzero speed a' > 0, the solution is regular near (T(v_p),0) for small p < 0 and blows up with profile f_0 for small p > 0, with gain c(v_p) (a' p)^(1/lambda_*) T(v_0) (1 + o(1)).",
+   "evidence": "Theorem 1.1"
+  },
+  {
+   "id": "proposition-3.5-spectrum",
+   "paperLocation": "Proposition 3.5",
+   "statement": "In Re(lambda) >= -1/32 the spectrum of the linearisation at f_1 consists of the gauge mode 1 and lambda_* in (6.33362532, 6.33362533), both algebraically simple.",
+   "evidence": "Lemmas 3.2 and 3.4, Computation 3.3 (certificates/spectrum)"
+  },
+  {
+   "id": "theorem-7.1-capture",
+   "paperLocation": "Theorem 7.1",
+   "statement": "An explicit test on a state over an interval of dilations which guarantees blow-up with profile f_0 at a time selected in that interval, with an explicit decay rate 9/20.",
+   "evidence": "Section 7 and certificates/f0"
+  }
+ ],
+ "notClaimed": [
+  "No global threshold: the size of the neighbourhood of f_1 is not estimated.",
+  "No global existence, dispersion or scattering for a(v) < 0; later collapse is not excluded, and no uniform lower bound for T' - T(v) is proved.",
+  "Nothing outside the indicated backward cones.",
+  "No uniqueness of f_1 among profiles with one crossing; it is unique only in the Newton box of Computation 3.1.",
+  "Nothing about perturbations outside the corotational class.",
+  "Nothing about gravitational collapse.",
+  "No limit of c at points of the hypersurface other than the origin.",
+  "The count of modes with real part above 1 is due to Bizon (2000) and Donninger-Aichelburg (2009); the numerical threshold picture is due to Bizon-Chmaj-Tabor (2000) and Liebling-Hirschmann-Isenberg (2000).",
+  "No formal verification; correctness of Arb, python-flint and their execution is assumed.",
+  "No priority claim."
+ ],
+ "dependencies": [
+  {
+   "work": "I. Glogic, Stable blowup for the supercritical hyperbolic Yang-Mills equations, Adv. Math. 408 (2022), 108633",
+   "doi": "10.1016/j.aim.2022.108633",
+   "use": "Theorem B.1, compact perturbations of semigroups"
+  },
+  {
+   "work": "F. Johansson, Arb, IEEE Trans. Comput. 66 (2017)",
+   "doi": "10.1109/TC.2017.2690633",
+   "use": "ball arithmetic (FLINT 3.6.0 through python-flint 0.9.0)"
+  }
+ ],
+ "verification": {
+  "command": "cd certificates && ./replay.sh full",
+  "expectedFinalLine": "PASS full | spectrum, f0, plus, minus",
+  "expectedExitStatus": 0,
+  "approximateMinutes": 9
+ }
+}

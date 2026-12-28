@@ -1,0 +1,71 @@
+{
+ "title": "The first excited self-similar wave map as a local threshold",
+ "upload_type": "publication",
+ "publication_type": "preprint",
+ "description": "<p><strong>Unrefereed research candidate.</strong> The first excited self-similar wave map as a local threshold.</p><p><strong>Context.</strong> Corotational wave maps from (3+1)-dimensional Minkowski space into the three-sphere have a stable self-similar collapse, with profile f₀(y) = 2 arctan y, and a first excited self-similar collapse, with profile f₁ and one genuine instability. Numerical work of Bizoń, Chmaj and Tabor and of Liebling, Hirschmann and Isenberg (2000) suggested that f₁ sits on the threshold of singularity formation.</p><p><strong>Result.</strong> The paper proves a local form of this picture. Near f₁, in H⁴ × H³ on a ball slightly larger than the base of the light cone, a C¹ hypersurface of corotational data separates two open sets. Data on it collapse with profile f₁. Data on one side collapse earlier with profile f₀; the time gained is c(v) a(v)^(1/λ*) T(v), where a is a transverse coordinate, λ* ≈ 6.3336 is the growth rate of the instability and 0.63895162 &lt; c(v) &lt; 0.63895323. Data on the other side are regular in a neighbourhood of the point where f₁ would have become singular.</p><p><strong>Method.</strong> Computer-assisted proof. Interval arithmetic (Arb) encloses f₁, its unstable mode and both branches of its unstable manifold, up to entry into explicit regions of capture and of regularity. Written arguments extend this to all nearby data. The programs run in about nine minutes on one core.</p><p><strong>Scope.</strong> Not claimed: a global threshold or the size of the neighbourhood; dispersion, scattering or global existence; uniqueness of f₁; anything outside the corotational class or about gravitational collapse; priority. The count of modes above the gauge mode is due to Bizoń and to Donninger and Aichelburg.</p><p><strong>Assurance.</strong> AI-assisted. Checked by AI-assisted adversarial review, which found errors in earlier drafts that were repaired before release. Not peer reviewed; not formally verified. The computation trusts Arb and python-flint.</p><p><strong>Author and licence.</strong> Author: Anonymous. Text and data: CC0-1.0. Programs in certificates/: MIT License. The fonts embedded in the PDF keep their own licences. Cited works keep their own rights.</p>",
+ "creators": [
+  {
+   "name": "Anonymous"
+  }
+ ],
+ "access_right": "open",
+ "license": "cc-zero",
+ "version": "0.1.0-candidate",
+ "publication_date": "2026-12-28",
+ "keywords": [
+  "wave maps",
+  "self-similar blow-up",
+  "threshold",
+  "unstable manifold",
+  "codimension one",
+  "computer-assisted proof",
+  "interval arithmetic",
+  "ball arithmetic",
+  "critical collapse",
+  "nonlinear wave equations"
+ ],
+ "notes": "Text and data: CC0-1.0. The programs in certificates/ are under the MIT License (certificates/LICENSE-MIT). The fonts embedded in the PDF keep their own licences (licences/FONTS.txt). Cited works keep their own rights. Not peer reviewed.",
+ "related_identifiers": [
+  {
+   "identifier": "https://github.com/ipitchford/wave-map-blow-up-threshold/tree/v0.1.0-candidate",
+   "relation": "isSupplementTo",
+   "scheme": "url"
+  },
+  {
+   "identifier": "https://evidencepress.org/releases/wave-map-blow-up-threshold/",
+   "relation": "isDocumentedBy",
+   "scheme": "url"
+  },
+  {
+   "identifier": "10.1007/s002200000291",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1088/0951-7715/13/4/323",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1063/1.533432",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1142/S0219891609001812",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1088/1361-6544/aa61ab",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1109/TC.2017.2690633",
+   "relation": "references",
+   "scheme": "doi"
+  }
+ ],
+ "doi": "10.5281/zenodo.25704856"
+}

@@ -1,0 +1,43 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it using these metadata."
+type: software
+title: "The first excited self-similar wave map as a local threshold"
+abstract: "Unrefereed research candidate. Context: Corotational wave maps from (3+1)-dimensional Minkowski space into the three-sphere have a stable self-similar collapse, with profile f₀(y) = 2 arctan y, and a first excited self-similar collapse, with profile f₁ and one genuine instability. Numerical work of Bizoń, Chmaj and Tabor and of Liebling, Hirschmann and Isenberg (2000) suggested that f₁ sits on the threshold of singularity formation. Result: The paper proves a local form of this picture. Near f₁, in H⁴ × H³ on a ball slightly larger than the base of the light cone, a C¹ hypersurface of corotational data separates two open sets. Data on it collapse with profile f₁. Data on one side collapse earlier with profile f₀; the time gained is c(v) a(v)^(1/λ*) T(v), where a is a transverse coordinate, λ* ≈ 6.3336 is the growth rate of the instability and 0.63895162 < c(v) < 0.63895323. Data on the other side are regular in a neighbourhood of the point where f₁ would have become singular. Method: Computer-assisted proof. Interval arithmetic (Arb) encloses f₁, its unstable mode and both branches of its unstable manifold, up to entry into explicit regions of capture and of regularity. Written arguments extend this to all nearby data. The programs run in about nine minutes on one core. Scope: Not claimed: a global threshold or the size of the neighbourhood; dispersion, scattering or global existence; uniqueness of f₁; anything outside the corotational class or about gravitational collapse; priority. The count of modes above the gauge mode is due to Bizoń and to Donninger and Aichelburg. Assurance: AI-assisted. Checked by AI-assisted adversarial review, which found errors in earlier drafts that were repaired before release. Not peer reviewed; not formally verified. The computation trusts Arb and python-flint. Author and licence: Author: Anonymous. Text and data: CC0-1.0. Programs in certificates/: MIT License. The fonts embedded in the PDF keep their own licences. Cited works keep their own rights."
+authors:
+  - name: "Anonymous"
+version: "0.1.0-candidate"
+date-released: "2026-12-28"
+doi: "10.5281/zenodo.25704856"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25704856"
+    description: "This version"
+  - type: doi
+    value: "10.5281/zenodo.25704853"
+    description: "All versions (concept DOI)"
+repository-code: "https://github.com/ipitchford/wave-map-blow-up-threshold"
+url: "https://evidencepress.org/releases/wave-map-blow-up-threshold/"
+license:
+  - CC0-1.0
+  - MIT
+keywords:
+  - "wave maps"
+  - "self-similar blow-up"
+  - "threshold"
+  - "unstable manifold"
+  - "codimension one"
+  - "computer-assisted proof"
+  - "interval arithmetic"
+  - "ball arithmetic"
+  - "critical collapse"
+  - "nonlinear wave equations"
+preferred-citation:
+  type: article
+  title: "The first excited self-similar wave map as a local threshold"
+  authors:
+    - name: "Anonymous"
+  year: 2026
+  doi: "10.5281/zenodo.25704856"
+  publisher:
+    name: "Zenodo"
+  notes: "Version 0.1.0-candidate; unrefereed; not peer reviewed"

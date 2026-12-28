@@ -1,0 +1,163 @@
+== spectrum ==
+threads 1 interpolation degree 192
+control rejected: signed bound as norm - invalid nonnegative bound
+interval map radius 1e-55, det [-0.04747545723650121 +/- 2.93e-18] correction < [2.8742e-68 +/- 4.67e-73]
+f'(0) [21.7574141818783788336972776548941469847187253609746240060253 +/- 9.57e-60]
+-f'(1) [0.305664411406801704432259612604392122956512305607113034716027 +/- 1.33e-61]
+control rejected: shifted slope - interval map inclusion
+profile cells 299 one turn in (0.2963,0.2968), 2V+xV' < 18 cell maximum bound [17.7412298 +/- 2.38e-9]
+cutoff 18 gain, denominator, d, lhs, rhs endpoints [0.399954847 +/- 1.14e-11] [0.746189734 +/- 3.83e-10] [6.28185544 +/- 3.01e-9] [1.93787977 +/- 4.31e-9] [1.87914045 +/- 3.80e-9] [1.65386443 +/- 1.17e-9]
+control rejected: cutoff B=17 - exterior bootstrap
+physical ellipse M [2.480318e+21 +/- 1.51e+14]
+W(0), W(1), W(6.33362532), W(6.33362533) [-0.023737728618251 +/- 3.94e-16] [+/- 2.96e-29] [6.1631669789842e-6 +/- 2.58e-20] [-4.8043843725722e-6 +/- 5.58e-21]
+PASS spectrum samples and cutoff | winding counts omitted
+== f0 ==
+exact gauge, quadratic and cubic source jets and phase derivatives OK
+exact polynomial tests 10, HS^2=13808/1575, gauge normalization OK
+operator 256 weighted, plain ceilings [7.180181186 +/- 2.28e-10] [5.701518714 +/- 2.75e-10] M=1 omega=9/20
+source 4096 stable, gauge, field ceilings [1.204446080 +/- 3.40e-10] [0.008266437315 +/- 2.97e-13] [0.3222461214 +/- 4.00e-11]
+tube b=7/20 c=1/200 stable and gauge margins [0.02500000000 +/- 1e-16] [0.001850000000 +/- 1e-17]
+slice 1024 x 16 error, dual, curvature ceilings, signed slope floor [26.47855736 +/- 4.64e-9] [1.571081010 +/- 4.45e-11] [16.51139132 +/- 1.27e-9] [0.9590722352 +/- 1.09e-11]
+intrinsic S<=13E, |a|<=0.57E, E<=130 norm*, stable M<=1690
+radial S ceiling [0.3437500000 +/- 3e-15] signed gaps at least [0.002250000000 +/- 3e-17]
+intrinsic S ceiling [0.3442500000 +/- 3e-15] signed gaps at least [0.007180000000 +/- 3e-17]
+rejected gauge - gauge growth at t=1
+rejected sign - triangular kernel identity
+rejected kernel - kernel margin
+rejected absolute - absolute bound
+rejected radius - stable face
+rejected velocity - signed bracket
+rejected zero - signed bracket
+PASS F0 | radial 1/80 | intrinsic 1/40 | collar 1/40
+== controls ==
+REJECT F0 A1 sign | source A1
+REJECT F0 delete 6uR1^2 | cubic p
+REJECT F0 A2 last term | source A2
+REJECT F0 Mp off diagonal | quadratic p
+REJECT F0 Mq diagonal | quadratic q
+REJECT F0 cubic q | cubic q
+REJECT F0 potential 3g^2 | flow identity
+REJECT F0 shift in p | flow identity
+REJECT F0 field kernel | field kernel
+REJECT F0 Q 21 to 20 | gauge q
+REJECT F0 Q 3+h | gauge q
+REJECT F0 kernel square | exact kernel square check
+REJECT F0 omit diagonal cells | diagonal cell coverage
+REJECT F0 S conversion 12 | S conversion
+REJECT F0 dual conversion .55 | dual conversion
+REJECT F0 reverse conversion 110 | reverse energy conversion
+REJECT F0 collar 1/20 | dilation
+REJECT F0 omega .50 | kernel margin
+REJECT F0 beta .3 | kernel margin
+REJECT F0 64 cells | kernel margin
+REJECT F0 beta .8 | linear report bound
+PASS F0 omega .46 | kernel margin only
+REJECT F0 Ls 1.20 | nonlinear enclosure
+REJECT F0 Lg .0082 | nonlinear enclosure
+REJECT F0 c .01 | nonlinear enclosure
+REJECT F0 radius .38 | source report bound
+REJECT F0 radial 1/75 | slice size
+REJECT F0 collar 1/50 | signed bracket
+PASS exact capture | gauge P=Q=0, profile series, energy 46/15, dual, scale and jets
+PASS disk | mode, comparison, quadratic, geometric and implicit tails, kernel and derivative
+PASS orbit | potential, rate, history, jumps, velocity, residual 3, forced system and transports
+REJECT PLUS P 5-h | capture P
+REJECT PLUS P omit hg | capture P
+REJECT PLUS Q 11 to 10 | capture Q
+REJECT PLUS omit energy cross term | energy integral
+REJECT PLUS third profile derivative | profile series
+REJECT PLUS Q 21 to 20 | capture Q
+REJECT PLUS Q 7 to 6 | capture Q
+REJECT PLUS dual sign | dual integral
+REJECT PLUS dual weight | dual integral
+REJECT PLUS dual trace | dual trace
+REJECT PLUS velocity power | scale powers
+REJECT PLUS third radial chain | radial chain rule
+REJECT PLUS third mapped chain | radial chain rule
+REJECT PLUS left inward .0002 | scale coverage
+REJECT PLUS right inward .0002 | scale coverage
+REJECT PLUS half potential | potential and derivative
+REJECT PLUS omit |DV| | potential and derivative
+REJECT PLUS omit 16P+4U | nonlinear rate
+REJECT PLUS half history | history 0
+REJECT PLUS half history W | history 1
+REJECT PLUS half history M1 | history 2
+REJECT PLUS half history M2 | history 3
+REJECT PLUS zero jumps | jump 0
+REJECT PLUS zero scalar rho | scalar forcing Z
+REJECT PLUS zero M1 source | M1 source
+REJECT PLUS zero M2 source | M2 source
+REJECT PLUS zero gradient residual | continuous residual witness
+REJECT PLUS time derivative 3 to 2 | nonzero residual
+REJECT PLUS omit Dp | induced velocity
+REJECT PLUS omit amplitude velocity | induced velocity
+REJECT PLUS velocity scales by L | induced velocity
+REJECT PLUS weight ratio sign | weight ratio
+REJECT PLUS zero quadratic | quadratic remainder
+REJECT PLUS zero amplitude tail | amplitude tail
+REJECT PLUS zero geometric tail | geometric tail
+REJECT PLUS kernel 4 to 2 | kernel coefficient
+REJECT PLUS omit initial derivative | disk derivative
+REJECT PLUS omit derivative mass | disk derivative
+REJECT PLUS omit derivative convolution | disk derivative
+REJECT PLUS omit derivative remainder | disk derivative
+REJECT PLUS omit derivative residual | disk derivative
+REJECT PLUS omit derivative increment | disk derivative
+REJECT PLUS 2l+3 to 2l+2 | mode diagonal
+REJECT PLUS lower history ceiling | history envelope
+PASS data | mode and barrier at centre, residual orders 0-11 at x=0
+REJECT PLUS a3 digit | sample residual
+REJECT PLUS a5 times 1+1e-18 | sample residual
+REJECT PLUS phase 1.001^n | mode at centre
+REJECT PLUS zero a2..110 | sample residual
+REJECT PLUS zero a1 | mode at centre
+REJECT PLUS opposite branch | mode at centre
+REJECT PLUS barrier 1 | barrier at centre
+REJECT PLUS eigenvalue +1e-40 | no certified eigenvalue in the lam* ball
+REJECT PLUS eigenvalue +1e-3 | no certified eigenvalue in the lam* ball
+PASS controls
+== plus ==
+PASS PLUS examples only | disk and propagation omitted
+== minus ==
+PASS test 1 history from minus infinity
+PASS test 2 remainder constants
+PASS test 3 jumps
+PASS test 4 Chebyshev derivative
+PASS test 5 propagator
+PASS test 6 exported bounds
+PASS test 7 potential
+PASS test 8 residual
+PASS test 9 arrival
+PASS test 10 truncation in time
+REJECT history halved | test 1 | history: displacement
+REJECT history slope omitted | test 1 | history: slope
+REJECT potential deleted in the propagator | test 5 | propagator: linear Z
+REJECT quadratic term deleted in the propagator | test 5 | propagator: quadratic Z
+REJECT quadratic term halved in the propagator | test 5 | propagator: quadratic growth
+REJECT residual deleted in the propagator | test 5 | propagator: linear Z
+REJECT cubic constant 1 | test 2 | cubic constant
+REJECT cubic constant 1 | test 5 | propagator: cubic Z
+REJECT cubic constant 1 | test 9 | life span too long
+REJECT cubic constant 6.666 | test 2 | cubic constant
+REJECT cubic constant 6.6666666 | test 2 | cubic constant is not 20/3
+REJECT cubic constant 20/3-1e-82 | test 2 | cubic constant is not 20/3
+REJECT quadratic constant 15.999 | test 2 | quadratic constant (sum)
+REJECT quadratic constant 15.9999999 | test 2 | quadratic constants are not 16 and 4
+REJECT quadratic constant 32/3 for 16 | test 2 | quadratic constant (sum)
+REJECT quadratic gradient constant 2 for 4 | test 2 | quadratic constant (gradient)
+REJECT jumps deleted | test 3 | velocity jump: slope
+REJECT jump slope halved | test 3 | velocity jump: slope
+REJECT residual derivative deleted | test 8 | residual: D(R)
+REJECT residual derivative deleted | test 4 | supbounds: derivative
+REJECT residual set to zero | test 8 | residual: D(R)
+REJECT ellipse allowance for the truncation omitted | test 10 | tail: value on the ellipse
+REJECT time tail omitted | test 10 | tail: value
+REJECT derivative of the time tail omitted | test 10 | tail: derivative
+REJECT potential halved | test 7 | potential: window
+REJECT potential without |YV| | test 7 | potential: pointwise
+REJECT Z omitted on arrival | test 9 | arrival: Z
+REJECT W omitted on arrival | test 9 | arrival: W
+REJECT export rounded down | test 6 | export bound
+all 29 wrong-version checks rejected
+PASS MINUS examples only | disk and propagation omitted
+PASS quick | partial checks only | spectrum, f0, plus, minus

@@ -1,0 +1,268 @@
+== spectrum ==
+threads 1 interpolation degree 192
+control rejected: signed bound as norm - invalid nonnegative bound
+interval map radius 1e-55, det [-0.04747545723650121 +/- 2.93e-18] correction < [2.8742e-68 +/- 4.67e-73]
+f'(0) [21.7574141818783788336972776548941469847187253609746240060253 +/- 9.57e-60]
+-f'(1) [0.305664411406801704432259612604392122956512305607113034716027 +/- 1.33e-61]
+control rejected: shifted slope - interval map inclusion
+profile cells 299 one turn in (0.2963,0.2968), 2V+xV' < 18 cell maximum bound [17.7412298 +/- 2.38e-9]
+cutoff 18 gain, denominator, d, lhs, rhs endpoints [0.399954847 +/- 1.14e-11] [0.746189734 +/- 3.83e-10] [6.28185544 +/- 3.01e-9] [1.93787977 +/- 4.31e-9] [1.87914045 +/- 3.80e-9] [1.65386443 +/- 1.17e-9]
+control rejected: cutoff B=17 - exterior bootstrap
+physical ellipse M [2.480318e+21 +/- 1.51e+14]
+W(0), W(1), W(6.33362532), W(6.33362533) [-0.023737728618251 +/- 3.94e-16] [+/- 2.96e-29] [6.1631669789842e-6 +/- 2.58e-20] [-4.8043843725722e-6 +/- 5.58e-21]
+edge 5/4 0 to 5/4 18 error [3.7818e-21 +/- 9.17e-28] pieces 61 arg/pi [5.8240805803711 +/- 2.00e-14]
+edge 5/4 18 to 0 18 error [3.7818e-21 +/- 9.17e-28] pieces 2 arg/pi [0.13293985772907 +/- 5.04e-16]
+edge 0 18 to 0 0 error [3.7818e-21 +/- 9.17e-28] pieces 76 arg/pi [-4.9570204381001 +/- 5.00e-14]
+physical rectangle 0 5/4 +/-18 [1.000000000000000 +/- 4.48e-16] count 1
+edge 7 0 to 7 18 error [3.7818e-21 +/- 9.17e-28] pieces 48 arg/pi [6.2464657520024 +/- 2.27e-14]
+edge 7 18 to 0 18 error [3.7818e-21 +/- 9.17e-28] pieces 13 arg/pi [0.71055468609773 +/- 3.06e-15]
+physical rectangle 0 7 +/-18 [2.000000000000000 +/- 3.77e-16] count 2
+edge 7 18 to -1/32 18 error [3.7818e-21 +/- 9.17e-28] pieces 13 arg/pi [0.71388707106042 +/- 4.56e-15]
+edge -1/32 18 to -1/32 0 error [3.7818e-21 +/- 9.17e-28] pieces 77 arg/pi [-4.9603528230628 +/- 4.77e-14]
+physical rectangle -1/32 7 +/-18 [2.000000000000000 +/- 4.20e-16] count 2
+altered ellipse M [1.226980e+22 +/- 2.65e+14]
+altered W(1), W(3/2) [8.0937641075389 +/- 4.56e-14] [+/- 4.05e-30]
+control rejected: altered potential retains gauge - missing gauge
+edge 7 0 to 7 18 error [1.8708e-20 +/- 6.28e-26] pieces 39 arg/pi [5.7333781173814 +/- 1.83e-14]
+edge 7 18 to 0 18 error [1.8708e-20 +/- 6.28e-26] pieces 14 arg/pi [0.55377792598475 +/- 6.62e-16]
+edge 0 18 to 0 0 error [1.8708e-20 +/- 6.28e-26] pieces 54 arg/pi [-5.2871560433661 +/- 3.11e-14]
+altered rectangle 0 7 +/-18 [1.000000000000000 +/- 6.6e-19] count 1
+control rejected: altered potential retains count 2 - wrong winding
+PASS: physical counts 1 2 2, 6.33362532 < lambda* < 6.33362533, altered count 1
+== f0 ==
+exact gauge, quadratic and cubic source jets and phase derivatives OK
+exact polynomial tests 10, HS^2=13808/1575, gauge normalization OK
+operator 256 weighted, plain ceilings [7.180181186 +/- 2.28e-10] [5.701518714 +/- 2.75e-10] M=1 omega=9/20
+source 4096 stable, gauge, field ceilings [1.204446080 +/- 3.40e-10] [0.008266437315 +/- 2.97e-13] [0.3222461214 +/- 4.00e-11]
+tube b=7/20 c=1/200 stable and gauge margins [0.02500000000 +/- 1e-16] [0.001850000000 +/- 1e-17]
+slice 1024 x 16 error, dual, curvature ceilings, signed slope floor [26.47855736 +/- 4.64e-9] [1.571081010 +/- 4.45e-11] [16.51139132 +/- 1.27e-9] [0.9590722352 +/- 1.09e-11]
+intrinsic S<=13E, |a|<=0.57E, E<=130 norm*, stable M<=1690
+radial S ceiling [0.3437500000 +/- 3e-15] signed gaps at least [0.002250000000 +/- 3e-17]
+intrinsic S ceiling [0.3442500000 +/- 3e-15] signed gaps at least [0.007180000000 +/- 3e-17]
+rejected gauge - gauge growth at t=1
+rejected sign - triangular kernel identity
+rejected kernel - kernel margin
+rejected absolute - absolute bound
+rejected radius - stable face
+rejected velocity - signed bracket
+rejected zero - signed bracket
+PASS F0 | radial 1/80 | intrinsic 1/40 | collar 1/40
+== controls ==
+REJECT F0 A1 sign | source A1
+REJECT F0 delete 6uR1^2 | cubic p
+REJECT F0 A2 last term | source A2
+REJECT F0 Mp off diagonal | quadratic p
+REJECT F0 Mq diagonal | quadratic q
+REJECT F0 cubic q | cubic q
+REJECT F0 potential 3g^2 | flow identity
+REJECT F0 shift in p | flow identity
+REJECT F0 field kernel | field kernel
+REJECT F0 Q 21 to 20 | gauge q
+REJECT F0 Q 3+h | gauge q
+REJECT F0 kernel square | exact kernel square check
+REJECT F0 omit diagonal cells | diagonal cell coverage
+REJECT F0 S conversion 12 | S conversion
+REJECT F0 dual conversion .55 | dual conversion
+REJECT F0 reverse conversion 110 | reverse energy conversion
+REJECT F0 collar 1/20 | dilation
+REJECT F0 omega .50 | kernel margin
+REJECT F0 beta .3 | kernel margin
+REJECT F0 64 cells | kernel margin
+REJECT F0 beta .8 | linear report bound
+PASS F0 omega .46 | kernel margin only
+REJECT F0 Ls 1.20 | nonlinear enclosure
+REJECT F0 Lg .0082 | nonlinear enclosure
+REJECT F0 c .01 | nonlinear enclosure
+REJECT F0 radius .38 | source report bound
+REJECT F0 radial 1/75 | slice size
+REJECT F0 collar 1/50 | signed bracket
+PASS exact capture | gauge P=Q=0, profile series, energy 46/15, dual, scale and jets
+PASS disk | mode, comparison, quadratic, geometric and implicit tails, kernel and derivative
+PASS orbit | potential, rate, history, jumps, velocity, residual 3, forced system and transports
+REJECT PLUS P 5-h | capture P
+REJECT PLUS P omit hg | capture P
+REJECT PLUS Q 11 to 10 | capture Q
+REJECT PLUS omit energy cross term | energy integral
+REJECT PLUS third profile derivative | profile series
+REJECT PLUS Q 21 to 20 | capture Q
+REJECT PLUS Q 7 to 6 | capture Q
+REJECT PLUS dual sign | dual integral
+REJECT PLUS dual weight | dual integral
+REJECT PLUS dual trace | dual trace
+REJECT PLUS velocity power | scale powers
+REJECT PLUS third radial chain | radial chain rule
+REJECT PLUS third mapped chain | radial chain rule
+REJECT PLUS left inward .0002 | scale coverage
+REJECT PLUS right inward .0002 | scale coverage
+REJECT PLUS half potential | potential and derivative
+REJECT PLUS omit |DV| | potential and derivative
+REJECT PLUS omit 16P+4U | nonlinear rate
+REJECT PLUS half history | history 0
+REJECT PLUS half history W | history 1
+REJECT PLUS half history M1 | history 2
+REJECT PLUS half history M2 | history 3
+REJECT PLUS zero jumps | jump 0
+REJECT PLUS zero scalar rho | scalar forcing Z
+REJECT PLUS zero M1 source | M1 source
+REJECT PLUS zero M2 source | M2 source
+REJECT PLUS zero gradient residual | continuous residual witness
+REJECT PLUS time derivative 3 to 2 | nonzero residual
+REJECT PLUS omit Dp | induced velocity
+REJECT PLUS omit amplitude velocity | induced velocity
+REJECT PLUS velocity scales by L | induced velocity
+REJECT PLUS weight ratio sign | weight ratio
+REJECT PLUS zero quadratic | quadratic remainder
+REJECT PLUS zero amplitude tail | amplitude tail
+REJECT PLUS zero geometric tail | geometric tail
+REJECT PLUS kernel 4 to 2 | kernel coefficient
+REJECT PLUS omit initial derivative | disk derivative
+REJECT PLUS omit derivative mass | disk derivative
+REJECT PLUS omit derivative convolution | disk derivative
+REJECT PLUS omit derivative remainder | disk derivative
+REJECT PLUS omit derivative residual | disk derivative
+REJECT PLUS omit derivative increment | disk derivative
+REJECT PLUS 2l+3 to 2l+2 | mode diagonal
+REJECT PLUS lower history ceiling | history envelope
+PASS data | mode and barrier at centre, residual orders 0-11 at x=0
+REJECT PLUS a3 digit | sample residual
+REJECT PLUS a5 times 1+1e-18 | sample residual
+REJECT PLUS phase 1.001^n | mode at centre
+REJECT PLUS zero a2..110 | sample residual
+REJECT PLUS zero a1 | mode at centre
+REJECT PLUS opposite branch | mode at centre
+REJECT PLUS barrier 1 | barrier at centre
+REJECT PLUS eigenvalue +1e-40 | no certified eigenvalue in the lam* ball
+REJECT PLUS eigenvalue +1e-3 | no certified eigenvalue in the lam* ball
+REJECT PLUS sign | plus orientation
+REJECT PLUS coarse | continuous residual
+REJECT PLUS time | signed test
+PASS controls
+== plus ==
+profile slopes and radius [21.7574141818783788336972776549 +/- 5.86e-30] [0.305664411406801704432259612604 +/- 3.93e-31] [8.83805e-64 +/- 3.51e-70]
+matching determinant at mu +/- 1e-50 [9.944e-50 +/- 4.39e-54] [-9.944e-50 +/- 4.39e-54]
+scaled residual coefficients 0, 1, max 2..220 [2.32242e-44 +/- 2.10e-50] [9.64533e-43 +/- 1.32e-50] [1.76864e-29 +/- 1.30e-35]
+profile delta and Y delta ceilings [3.82074e-46 +/- 4.37e-52] [1.03168e-45 +/- 4.02e-51] 513 patches
+weight lower and upper, ratio lower [0.000363618 +/- 1.38e-10] [1.00000 +/- 6.5e-9] [-9.01812 +/- 4.06e-6]
+barrier lower, match and global mode errors [0.00828585 +/- 1.83e-9] [1.28778e-48 +/- 2.15e-54] [6.44371e-42 +/- 2.87e-48]
+disk trial and returned radii [3.10459e-29 +/- 3.27e-35] [1.55229e-29 +/- 3.37e-35]
+reported trial radius 3.104e-29 returns less than 1.553e-29
+disk |d| |Yd| tail factor [1.55229e-29 +/- 3.38e-35] [5.56759e-24 +/- 2.17e-30] [0.00203215 +/- 2.27e-9]
+disk residual R DR D2R [2.95877e-28 +/- 9.54e-35] [1.84570e-22 +/- 3.81e-28] [1.15137e-16 +/- 1.52e-22]
+old frame F M1 M2 [1.32621e-19 +/- 3.14e-25] [3.97862e-19 +/- 5.87e-26] [8.53133e-16 +/- 2.02e-22]
+pullback ordinary jet costs [2.78994e-35 +/- 4.87e-41] [3.56481e-29 +/- 4.45e-35] [4.55489e-23 +/- 3.46e-29] [5.82000e-17 +/- 3.11e-23] [1.17190e-33 +/- 1.87e-39] [1.49738e-27 +/- 1.93e-33] [1.91326e-21 +/- 6.33e-28]
+trial ratio [0.1473060000 +/- 3e-15] history field / radial derivative / velocity [9.86950e-21 +/- 2.01e-27] [2.44114e-18 +/- 3.99e-24] [6.50972e-18 +/- 2.71e-24]
+scaled history Z W M1 M2 [9.86950e-21 +/- 2.01e-27] [1.45384e-21 +/- 3.14e-27] [5.92170e-20 +/- 1.21e-26] [1.95292e-17 +/- 4.82e-23]
+projection costs [3.56481e-29 +/- 1.66e-35] [4.55505e-23 +/- 3.90e-29] [4.55506e-23 +/- 1.03e-29] [5.82022e-17 +/- 1.09e-24]
+initial center [4.60343411580 +/- 3.47e-12]
+step 1 time [0.040000 +/- 1e-11] V [108.41 +/- 3.40e-3] defects [1.83060e-23 +/- 1.50e-29] [2.00224e-18 +/- 4.58e-24] state [1.03805e-20 +/- 2.78e-26] [4.35803e-20 +/- 3.53e-26] [3.17530e-19 +/- 4.04e-25] [7.76484e-17 +/- 4.96e-23]
+step 2 time [0.080000 +/- 1e-10] V [104.78 +/- 3.55e-4] defects [4.40434e-24 +/- 8.28e-31] [4.81729e-19 +/- 1.83e-25] state [1.25128e-20 +/- 4.85e-26] [8.63614e-20 +/- 2.91e-26] [5.89675e-19 +/- 1.91e-25] [7.87750e-17 +/- 8.36e-24]
+step 20 time [0.80000 +/- 3e-10] V [61.929 +/- 3.34e-4] defects [3.04913e-32 +/- 8.47e-39] [3.33502e-27 +/- 2.88e-33] state [2.55514e-18 +/- 3.56e-25] [1.92491e-17 +/- 2.57e-23] [1.32007e-16 +/- 7.20e-23] [3.07074e-15 +/- 2.44e-21]
+step 40 time [1.6000 +/- 3e-9] V [41.713 +/- 7.37e-5] defects [8.17772e-38 +/- 1.33e-44] [9.07033e-33 +/- 1.40e-40] state [2.50240e-16 +/- 8.03e-23] [1.51992e-15 +/- 9.69e-22] [1.07209e-14 +/- 3.17e-20] [2.27178e-13 +/- 8.92e-21]
+step 60 time [2.4000 +/- 3e-9] V [32.103 +/- 4.47e-4] defects [2.64395e-38 +/- 2.82e-44] [2.93014e-33 +/- 1.45e-39] state [1.01353e-14 +/- 2.58e-20] [5.32608e-14 +/- 1.84e-20] [3.84019e-13 +/- 4.29e-19] [7.76753e-12 +/- 7.20e-19]
+step 80 time [3.2000 +/- 3e-9] V [27.219 +/- 3.06e-4] defects [1.41831e-38 +/- 3.45e-44] [1.57008e-33 +/- 4.79e-39] state [2.47828e-13 +/- 7.49e-20] [1.18386e-12 +/- 5.31e-19] [8.67312e-12 +/- 1.27e-18] [1.70151e-10 +/- 3.15e-16]
+step 100 time [4.0000 +/- 3e-9] V [24.354 +/- 2.55e-4] defects [1.01766e-38 +/- 1.82e-44] [1.12536e-33 +/- 1.25e-39] state [4.49106e-12 +/- 2.14e-18] [2.01604e-11 +/- 4.03e-17] [1.49345e-10 +/- 3.83e-16] [2.87097e-9 +/- 3.42e-15]
+step 120 time [4.8000 +/- 3e-9] V [22.794 +/- 3.50e-4] defects [8.52403e-39 +/- 4.43e-45] [9.41867e-34 +/- 3.21e-40] state [6.78165e-11 +/- 1.78e-17] [2.92420e-10 +/- 4.39e-16] [2.18247e-9 +/- 2.28e-15] [4.14204e-8 +/- 3.36e-14]
+step 140 time [5.6000 +/- 3e-9] V [21.823 +/- 7.88e-5] defects [7.75914e-39 +/- 3.98e-45] [8.56901e-34 +/- 4.45e-40] state [9.17491e-10 +/- 7.11e-17] [3.86173e-9 +/- 1.17e-15] [2.89550e-8 +/- 7.15e-15] [5.44839e-7 +/- 1.55e-13]
+step 144 time [5.7600 +/- 3e-9] V [21.682 +/- 3.37e-4] defects [7.66573e-39 +/- 4.30e-45] [8.46522e-34 +/- 2.76e-40] state [1.53113e-9 +/- 1.74e-15] [6.41971e-9 +/- 3.81e-16] [4.81704e-8 +/- 1.48e-14] [9.05718e-7 +/- 2.64e-13]
+largest jump costs [4.04209e-72 +/- 4.83e-78] [3.38005e-32 +/- 1.24e-38] [3.38537e-32 +/- 2.85e-39] [9.72215e-28 +/- 7.2e-36]
+largest residual costs [1.83060e-23 +/- 1.50e-29] [2.00224e-18 +/- 4.58e-24]
+homogeneous row sums [1.67079e+11 +/- 7.98e+3] [7.00528e+11 +/- 3.22e+5] digits [11.2229 +/- 2.19e-5] [11.8454 +/- 2.57e-5]
+density ceiling and interpolation errors [2.66546e+20 +/- 8.19e+13] [9.12670e-27 +/- 3.61e-33] [7.71119e-25 +/- 3.11e-31]
+approximate S upper, signed gauges [0.294234 +/- 1.69e-7] [-0.00194933 +/- 1.14e-9] [0.00239889 +/- 2.66e-9]
+added S and gauge errors [3.31921e-6 +/- 1.89e-12] [1.49665e-7 +/- 3.87e-13]
+final S upper, signed gauges [0.2942374881836 +/- 1.32e-14] [-0.001949 +/- 4.79e-7] [0.002399 +/- 2.58e-7]
+S < 0.29424, left < -0.001949, right > 0.002398
+departure b_d [6.21964863719726800 +/- 3e-22] mu [6.3336253256194558097512028036478068846015913795244 +/- 4.87e-50]
+lifetime ratios from departure [0.14730299677063607 +/- 6.45e-19] [0.14730513198780362 +/- 4.75e-18]
+coefficient endpoints in increasing order [0.63895162210968998 +/- 2.06e-18] [0.63895322209641905 +/- 2.59e-18]
+0.63895162 < (1-kappa) b_d^(-1/mu) < 0.63895323
+PASS PLUS | positive branch | earlier cone | direct F0 bracket
+== minus ==
+PASS test 1 history from minus infinity
+PASS test 2 remainder constants
+PASS test 3 jumps
+PASS test 4 Chebyshev derivative
+PASS test 5 propagator
+PASS test 6 exported bounds
+PASS test 7 potential
+PASS test 8 residual
+PASS test 9 arrival
+PASS test 10 truncation in time
+REJECT history halved | test 1 | history: displacement
+REJECT history slope omitted | test 1 | history: slope
+REJECT potential deleted in the propagator | test 5 | propagator: linear Z
+REJECT quadratic term deleted in the propagator | test 5 | propagator: quadratic Z
+REJECT quadratic term halved in the propagator | test 5 | propagator: quadratic growth
+REJECT residual deleted in the propagator | test 5 | propagator: linear Z
+REJECT cubic constant 1 | test 2 | cubic constant
+REJECT cubic constant 1 | test 5 | propagator: cubic Z
+REJECT cubic constant 1 | test 9 | life span too long
+REJECT cubic constant 6.666 | test 2 | cubic constant
+REJECT cubic constant 6.6666666 | test 2 | cubic constant is not 20/3
+REJECT cubic constant 20/3-1e-82 | test 2 | cubic constant is not 20/3
+REJECT quadratic constant 15.999 | test 2 | quadratic constant (sum)
+REJECT quadratic constant 15.9999999 | test 2 | quadratic constants are not 16 and 4
+REJECT quadratic constant 32/3 for 16 | test 2 | quadratic constant (sum)
+REJECT quadratic gradient constant 2 for 4 | test 2 | quadratic constant (gradient)
+REJECT jumps deleted | test 3 | velocity jump: slope
+REJECT jump slope halved | test 3 | velocity jump: slope
+REJECT residual derivative deleted | test 8 | residual: D(R)
+REJECT residual derivative deleted | test 4 | supbounds: derivative
+REJECT residual set to zero | test 8 | residual: D(R)
+REJECT ellipse allowance for the truncation omitted | test 10 | tail: value on the ellipse
+REJECT time tail omitted | test 10 | tail: value
+REJECT derivative of the time tail omitted | test 10 | tail: derivative
+REJECT potential halved | test 7 | potential: window
+REJECT potential without |YV| | test 7 | potential: pointwise
+REJECT Z omitted on arrival | test 9 | arrival: Z
+REJECT W omitted on arrival | test 9 | arrival: W
+REJECT export rounded down | test 6 | export bound
+all 29 wrong-version checks rejected
+profile: slopes [21.7574141818783788336972776548941469847187253609746240060253 +/- 9.57e-60] [0.305664411406801704432259612604392122956512305607113034716027 +/- 1.34e-61] radius <=8.9E-64
+Wronskian at lam*-+1e-50: [9.944e-50 +/- 4.39e-54] [-9.944e-50 +/- 4.39e-54]
+residual r^n|res_n|: n=0 <=3.1E-45 n=1 <=1.8E-43, n>=2 <=2.6E-24; with Y: sum <=2.9E-17
+sup|psi1-psi1~|<=3.9E-46, sup|Y(psi1-psi1~)|<=1.1E-45 (1025 pieces cover [0,1])
+e~>0: min >=0.0003636 max <=1.0001, min 2Ye~/e~ >= -9.01813
+L_{lam*}Z>=0.00828; |e*-e~|(.3)<=1.29E-48; sup|e*-e~|<=2.60E-42
+CLOSED: trial radius 2.662E-24, returned 1.332E-24; Sum r^n|delta_n|<=1.34E-24, Sum r^n|Y delta_n|<=1.16E-21, tail contraction <=0.00298
+REPORTED: trial radius 2.662e-24 returns less than 1.332e-24
+V1<=34770.4; residual with gradient <=2.86E-17; SOURCE BOUND F<=6.8732E-17
+setup: 80 steps of 0.02, m=80 K=46; start psi~(0)=[15.9144223370 +/- 1.14e-11], Z0<=3.44E-17
+step 1 end tau=0.02 psi~(0)~15.393266  over the step: V1<=1369.4 D(R)<=3.80E-9 (nodes <=1.2E-14) jump<=1.2E-18/6.4E-12  Z<=9.14E-13 W<=8.90E-11
+step 2 end tau=0.04 psi~(0)~14.849742  over the step: V1<=1278.0 D(R)<=1.35E-9 (nodes <=3.9E-15) jump<=2.2E-84/7.5E-78  Z<=3.28E-12 W<=1.61E-10
+step 3 end tau=0.06 psi~(0)~14.286739  over the step: V1<=1190.8 D(R)<=7.70E-10 (nodes <=2.1E-15) jump<=2.2E-84/7.4E-78  Z<=7.51E-12 W<=2.87E-10
+step 6 end tau=0.12 psi~(0)~12.516229  over the step: V1<=928.49 D(R)<=2.48E-10 (nodes <=6.0E-16) jump<=2.0E-84/6.9E-78  Z<=5.18E-11 W<=1.56E-9
+step 11 end tau=0.22 psi~(0)~9.537044  over the step: V1<=549.48 D(R)<=7.99E-11 (nodes <=1.8E-16) jump<=1.8E-84/6.0E-78  Z<=6.67E-10 W<=1.55E-8
+step 16 end tau=0.32 psi~(0)~6.912816  over the step: V1<=290.49 D(R)<=5.66E-11 (nodes <=1.5E-16) jump<=1.5E-84/4.9E-78  Z<=4.49E-9 W<=7.71E-8
+step 21 end tau=0.42 psi~(0)~4.874317  over the step: V1<=143.52 D(R)<=3.79E-11 (nodes <=1.1E-16) jump<=1.2E-84/3.9E-78  Z<=1.77E-8 W<=2.20E-7
+step 26 end tau=0.52 psi~(0)~3.412171  over the step: V1<=69.258 D(R)<=1.14E-11 (nodes <=3.1E-17) jump<=8.8E-85/3.1E-78  Z<=4.61E-8 W<=4.15E-7
+step 31 end tau=0.62 psi~(0)~2.404459  over the step: V1<=34.299 D(R)<=1.24E-11 (nodes <=3.6E-17) jump<=6.8E-85/2.4E-78  Z<=9.03E-8 W<=5.96E-7
+step 36 end tau=0.72 psi~(0)~1.718529  over the step: V1<=18.024 D(R)<=1.10E-11 (nodes <=3.3E-17) jump<=5.1E-85/1.8E-78  Z<=1.45E-7 W<=7.20E-7
+step 41 end tau=0.82 psi~(0)~1.249833  over the step: V1<=10.222 D(R)<=1.21E-11 (nodes <=3.6E-17) jump<=3.9E-85/1.4E-78  Z<=2.03E-7 W<=7.81E-7
+step 46 end tau=0.92 psi~(0)~0.925587  over the step: V1<=6.1166 D(R)<=1.10E-10 (nodes <=3.3E-16) jump<=2.9E-85/9.9E-79  Z<=2.59E-7 W<=7.90E-7
+step 51 end tau=1.02 psi~(0)~0.697603  over the step: V1<=3.3470 D(R)<=2.62E-10 (nodes <=7.9E-16) jump<=2.2E-85/7.4E-79  Z<=3.08E-7 W<=7.53E-7
+step 56 end tau=1.12 psi~(0)~0.534478  over the step: V1<=1.8137 D(R)<=2.34E-10 (nodes <=7.1E-16) jump<=1.7E-85/5.7E-79  Z<=3.47E-7 W<=6.81E-7
+step 61 end tau=1.22 psi~(0)~0.415717  over the step: V1<=1.2705 D(R)<=2.06E-10 (nodes <=6.2E-16) jump<=1.3E-85/4.5E-79  Z<=3.75E-7 W<=6.04E-7
+step 66 end tau=1.32 psi~(0)~0.327810  over the step: V1<=0.84896 D(R)<=8.43E-11 (nodes <=2.6E-16) jump<=1.0E-85/3.5E-79  Z<=3.93E-7 W<=5.29E-7
+step 71 end tau=1.42 psi~(0)~0.261726  over the step: V1<=0.53562 D(R)<=6.40E-11 (nodes <=2.0E-16) jump<=8.0E-86/2.8E-79  Z<=4.03E-7 W<=4.55E-7
+step 76 end tau=1.52 psi~(0)~0.211330  over the step: V1<=0.32789 D(R)<=2.03E-11 (nodes <=6.1E-17) jump<=6.4E-86/2.2E-79  Z<=4.04E-7 W<=3.87E-7
+step 80 end tau=1.60 psi~(0)~0.179416  over the step: V1<=0.22537 D(R)<=3.50E-12 (nodes <=1.1E-17) jump<=5.5E-86/1.9E-79  Z<=4.01E-7 W<=3.37E-7
+ARRIVAL tau=1.60: free wave of the exact slice <= A+Bs with A<=0.229073, B<=0.325857; majorant lives for scaled time >= 1.72507
+REJECT disk badlam | no certified eigenvalue in the lam* ball
+REJECT orbit badstart | error bound left the working range at step 21
+REJECT orbit plus | error bound left the working range at step 0
+REJECT orbit early | small-data test: majorant does not outlive the cone tip
+REJECT orbit badcoef | error bound left the working range at step 11
+REJECT orbit kick | error bound left the working range at step 21
+REJECT orbit badlaw | error bound left the working range at step 0
+REJECT disk unknown mode | unknown mode
+REJECT orbit unknown mode | unknown mode
+REJECT orbit raw record | exit state must come from disk.run
+REJECT orbit zero state | exit state: digest is not the pinned one
+REJECT orbit altered source bound | exit state: digest is not the pinned one
+REJECT steps 100,30,0.05,60 | error bound left the working range at step 0
+REJECT steps 100,30,0.025,60 | error bound left the working range at step 2
+REJECT steps 2,2,1.6,2 | sinc ball too wide
+REJECT steps 80,46,0.02,40 | configuration
+PASS MINUS | negative branch | regular at the vertex
+PASS full | spectrum, f0, plus, minus

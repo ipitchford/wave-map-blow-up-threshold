@@ -1,0 +1,1342 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype,amssymb,mathtools,booktabs,array,enumitem}
+\usepackage[a4paper,margin=1.05in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={Anonymous},pdftitle={The first excited self-similar wave map as a local threshold}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% CERTIFIED NUMBERS: every machine-checked value is bound here only %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% --- profile and spectrum
+\newcommand{\cSlopeZero}{21.75741418187837883}      % f_1'(0), truncated
+\newcommand{\cSlopeOne}{0.30566441140680170}        % -f_1'(1), truncated
+\newcommand{\cSlopeErr}{10^{-17}}                   % error of the two truncated decimals
+\newcommand{\cCentreZero}{21.7574141818783788336972776548941469847187253609746240060253}
+\newcommand{\cCentreOne}{0.305664411406801704432259612604392122956512305607113034716027}
+\newcommand{\cSlopeZeroErr}{10^{-59}}
+\newcommand{\cSlopeOneErr}{2\cdot10^{-61}}
+\newcommand{\cNewtonBox}{10^{-55}}
+\newcommand{\cChebDeg}{192}
+\newcommand{\cChebRho}{5/3}
+\newcommand{\cMuLow}{6.33362532}
+\newcommand{\cMuHigh}{6.33362533}
+\newcommand{\cMuShort}{6.3336}
+\newcommand{\cGap}{\tfrac1{32}}
+\newcommand{\cGapNum}{\tfrac{33}{32}}
+\newcommand{\cHeight}{18}
+\newcommand{\cTurnLow}{0.2963}
+\newcommand{\cTurnHigh}{0.2968}
+\newcommand{\cVirial}{17.742}
+\newcommand{\cVirLeft}{1.93787}
+\newcommand{\cVirRightA}{1.8792}
+\newcommand{\cVirRightB}{1.6539}
+\newcommand{\cExtG}{0.399955}
+\newcommand{\cExtDen}{0.74618}
+\newcommand{\cExtD}{6.282}
+% --- series for the unstable orbit
+\newcommand{\cScale}{17.0738131031}                 % amplitude scale b_*
+\newcommand{\cDegree}{110}
+\newcommand{\cCut}{220}
+\newcommand{\cBoxes}{700}
+\newcommand{\cTrialMinus}{2.662\cdot10^{-24}}       % trial values, rounded down
+\newcommand{\cTrialPlus}{3.104\cdot10^{-29}}
+\newcommand{\cBackMinus}{1.332\cdot10^{-24}}        % returned bounds S+X, rounded up
+\newcommand{\cBackPlus}{1.553\cdot10^{-29}}
+\newcommand{\cLogWeight}{-9.0182}
+\newcommand{\cBarrier}{0.00828}
+\newcommand{\cWlow}{0.00036}
+\newcommand{\cWhigh}{1.001}
+\newcommand{\cDzero}{3.83\cdot10^{-46}}
+\newcommand{\cDDzero}{1.04\cdot10^{-45}}
+\newcommand{\cMatch}{1.29\cdot10^{-48}}
+\newcommand{\cDoneMinus}{2.60\cdot10^{-42}}
+\newcommand{\cDonePlus}{6.45\cdot10^{-42}}
+\newcommand{\cResZeroMinus}{3.01\cdot10^{-45}}
+\newcommand{\cResZeroPlus}{2.33\cdot10^{-44}}
+\newcommand{\cResOneMinus}{1.72\cdot10^{-43}}
+\newcommand{\cResOnePlus}{9.65\cdot10^{-43}}
+\newcommand{\cResMaxMinus}{2.6\cdot10^{-24}}
+\newcommand{\cResMaxPlus}{1.77\cdot10^{-29}}
+\newcommand{\cTailMinus}{0.00298}
+\newcommand{\cTailPlus}{0.0021}
+\newcommand{\cRadMinus}{0.5}
+\newcommand{\cRadPlus}{0.37}
+\newcommand{\cSerMinus}{1.34\cdot10^{-24}}
+\newcommand{\cSerDMinus}{1.16\cdot10^{-21}}
+\newcommand{\cSerPlus}{1.56\cdot10^{-29}}
+\newcommand{\cSerDPlus}{5.58\cdot10^{-24}}
+% --- minus orbit
+\newcommand{\cMinusF}{6.8733\cdot10^{-17}}
+\newcommand{\cMinusSteps}{80}
+\newcommand{\cMinusStep}{0.02}
+\newcommand{\cMinusTime}{1.60}
+\newcommand{\cMinusZ}{4.01\cdot10^{-7}}
+\newcommand{\cMinusW}{3.37\cdot10^{-7}}
+\newcommand{\cMinusA}{0.229073}
+\newcommand{\cMinusB}{0.325857}
+\newcommand{\cMinusLife}{1.72507}
+% --- ground state
+\newcommand{\cBeta}{\tfrac35}
+\newcommand{\cRate}{\tfrac9{20}}
+\newcommand{\cRateHalf}{9/20}
+\newcommand{\cSchur}{7.19}
+\newcommand{\cSchurNeed}{7.29}
+\newcommand{\cSchurCells}{256}
+\newcommand{\cBall}{\tfrac7{20}}
+\newcommand{\cGaugeBall}{\tfrac7{4000}}
+\newcommand{\cLs}{\tfrac{17}{14}}
+\newcommand{\cLg}{\tfrac9{1000}}
+\newcommand{\cSup}{0.34}
+\newcommand{\cLsRaw}{1.21}
+\newcommand{\cLgRaw}{0.0083}
+\newcommand{\cSupRaw}{0.323}
+\newcommand{\cSourceCells}{4096}
+% --- plus orbit
+\newcommand{\cPlusDep}{0.36428}                     % departure amplitude in units of b_*
+\newcommand{\cPlusAmp}{6.21965}                     % b_d = 0.36428 b_*
+\newcommand{\cPlusL}{0.147306}
+\newcommand{\cPlusF}{1.34\cdot10^{-19}}
+\newcommand{\cPlusMoneIn}{4.02\cdot10^{-19}}
+\newcommand{\cPlusMtwoIn}{9\cdot10^{-16}}
+\newcommand{\cPlusSteps}{144}
+\newcommand{\cPlusStep}{0.04}
+\newcommand{\cPlusTime}{5.76}
+\newcommand{\cPlusZ}{1.54\cdot10^{-9}}
+\newcommand{\cPlusW}{6.42\cdot10^{-9}}
+\newcommand{\cPlusMone}{4.82\cdot10^{-8}}
+\newcommand{\cPlusMtwo}{9.06\cdot10^{-7}}
+\newcommand{\cPlusZlow}{0.99353}
+\newcommand{\cPlusZhigh}{0.99813}
+\newcommand{\cPlusS}{0.29424}
+\newcommand{\cPlusSadd}{3.32\cdot10^{-6}}
+\newcommand{\cPlusGadd}{1.50\cdot10^{-7}}
+\newcommand{\cPlusGlow}{-0.001949}
+\newcommand{\cPlusGhigh}{0.002398}
+% --- lifetime law
+\newcommand{\cKlow}{0.147302996}
+\newcommand{\cKhigh}{0.147305132}
+\newcommand{\cClow}{0.63895162}
+\newcommand{\cChigh}{0.63895323}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{computation}[theorem]{Computation}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\sS}{\mathsf S}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\ang}[1]{\langle #1\rangle}
+\renewcommand{\Re}{\operatorname{Re}}
+\renewcommand{\Im}{\operatorname{Im}}
+\DeclareMathOperator{\sgn}{sgn}
+\setlist[enumerate,1]{label=\textup{(\arabic*)},leftmargin=2.2em}
+\setlist[itemize]{leftmargin=1.6em}
+\allowdisplaybreaks
+
+\title[A local threshold for wave maps]{The first excited self-similar wave map\\ as a local threshold}
+\author{Anonymous}
+\date{28 December 2026. Version 0.1.0-candidate, unrefereed. \doi{10.5281/zenodo.25704856}}
+\subjclass[2020]{35L71, 35B44, 35C06, 35B35, 65G20}
+\keywords{wave maps, self-similar blow-up, threshold, unstable manifold, computer-assisted proof}
+
+\begin{document}
+
+\begin{abstract}
+Corotational wave maps from $(3+1)$-dimensional Minkowski space into the three-sphere have a stable self-similar collapse, with profile $f_0(y)=2\arctan y$, and a first excited self-similar collapse, with profile $f_1$ and one genuine instability. Numerical work of Bizo\'n, Chmaj and Tabor, and of Liebling, Hirschmann and Isenberg, suggested that $f_1$ sits on the threshold of singularity formation. We prove a local form of this picture. Near $f_1$, in $H^4\times H^3$, a $C^1$ hypersurface separates two open sets of corotational data. Data on the hypersurface collapse with profile $f_1$. Data on one side collapse earlier with profile $f_0$, and the gain in time is proportional to the power $1/\lambda_*$ of a transverse coordinate, with a coefficient confined to a narrow explicit interval; here $\lambda_*\approx\cMuShort$ is the growth rate of the instability. Data on the other side stay regular in a full neighbourhood of the point where $f_1$ would have become singular. The proof is computer-assisted. Interval arithmetic encloses $f_1$, its unstable mode and both branches of its unstable manifold, up to entry into explicit regions of capture and of regularity. Nothing is asserted about global existence, dispersion or data far from $f_1$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+\subsection{What is proved}
+A wave map from Minkowski space into a sphere can concentrate at a point and lose smoothness in finite time. We study corotational collapses in three space dimensions that approach a self-similar profile. A corotational map is described by a single angle depending on time and on the distance from a centre. In a self-similar collapse the map looks, near the singular point, like a fixed profile drawn on a scale that shrinks linearly to zero. Several profiles are possible. The simplest, $f_0$, is stable, so data that are perturbed slightly still collapse with that profile. The next one, $f_1$, is not. Within the symmetry class studied here, and apart from a shift of the collapse time, it has exactly one unstable direction, and a small push along it makes the solution leave.
+
+This paper determines where the solution goes. With one sign of the push, collapse is hastened: the solution becomes singular earlier, and it does so with the stable profile $f_0$. With the other sign the solution extends regularly through the reference vertex, the point at which $f_1$ would have become singular, and it does so smoothly if the data are smooth. Between the two lies a hypersurface of data that still collapse with profile $f_1$. The first excited profile therefore lies, locally, on the boundary between earlier collapse and regular evolution past the vertex.
+
+Similar borderlines are known from simulations of gravitational collapse, where self-similar solutions sit at the threshold of black-hole formation, and for some of them there are now theorems (Section~\ref{sec:relation}). Bizo\'n, Chmaj and Tabor \cite{BCT2000} and Liebling, Hirschmann and Isenberg \cite{LHI2000} studied wave maps with this comparison in mind. A simulation can locate a borderline, but it follows one solution at a time and with finite accuracy. The theorem below covers every corotational solution whose data are close enough to those of $f_1$, on both sides of the borderline. It is a statement about wave maps and proves nothing about gravitational collapse.
+
+The picture has a history. Bizo\'n \cite{Bizon2000} already discussed the first excitation as the critical solution at the threshold of singularity formation. Two numerical studies, made separately at about the same time, supported this. Liebling, Hirschmann and Isenberg \cite{LHI2000} found $f_1$ at the boundary between singular and nonsingular evolution for families of data with localized support, and computed a single unstable mode, with growth rate about $6.33$. Bizo\'n, Chmaj and Tabor \cite{BCT2000} also found $f_1$ at the threshold, conjectured that its codimension-one stable manifold is the threshold for a large set of data, and computed the growth rate $\lambda_*\approx6.3336$. They derived from it that the departure time from $f_1$ depends logarithmically on the distance of the data from criticality. The law \eqref{eq:law} below rests on the same mechanism. It concerns a different quantity, the difference between the reference and the actual blow-up time, and comes with a proof and an explicit enclosure of the coefficient. Biernat, Bizo\'n and Maliborski \cite{BBM2017} gave numerical and analytic evidence for the same picture in dimensions three to six. Those statements are global. The theorem below is local, and Section~\ref{sec:limits} lists what it leaves open.
+
+\subsection{Statement}
+Let $u(s,r)$ be the polar angle of a corotational map from $\R^{1+3}$ into $S^3$. Then
+\begin{equation}\label{eq:u}
+ u_{ss}=u_{rr}+\frac2r u_r-\frac{\sin 2u}{r^2}.
+\end{equation}
+The function $\psi=u/r$ is a radial function on $\R^5$ and solves
+\begin{equation}\label{eq:psi}
+ \psi_{ss}=\Delta_5\psi+N(r,\psi),\qquad N(r,z)=\frac{2rz-\sin 2rz}{r^3}.
+\end{equation}
+Here $N(r,z)=z^3g(r^2z^2)$ with $g$ entire, so the equation is regular at $r=0$. A self-similar solution has the form $u=f(r/(T-s))$, and we consider profiles with
+\begin{equation}\label{eq:prof}
+ (y^2f')'=\frac{\sin 2f}{1-y^2},\qquad f(0)=0,\quad f(1)=\frac\pi2 .
+\end{equation}
+The ground state is $f_0(y)=2\arctan y$. Shatah \cite{Shatah1988} proved that a self-similar solution of this kind exists, and Turok and Spergel \cite{TS1990} found the formula. Bizo\'n \cite{Bizon2000} proved that there is a sequence of solutions $f_n$ that cross $\pi/2$ exactly $n$ times on $(0,1)$. By $f_1$ we mean the solution with one crossing that is enclosed in Computation~\ref{comp:profile}, with
+\[
+ f_1'(0)=\cSlopeZero\ldots,\qquad -f_1'(1)=\cSlopeOne\ldots .
+\]
+We do not claim that it is the only solution with one crossing.
+
+For a point $(T,0)$ and $s<T$ the \emph{state in the frame of $T$} is the pair
+\begin{equation}\label{eq:state}
+ X(\tau)=\bigl((T-s)\,\psi(s,(T-s)\,\cdot\,),\ (T-s)^2\psi_s(s,(T-s)\,\cdot\,)\bigr),\qquad \tau=\log\frac T{T-s},
+\end{equation}
+on the unit ball $B\subset\R^5$. Self-similar solutions are fixed points: the state of $f_i$ is $F_i=(f_i/y,f_i')$. Let $B_R$ be the ball of radius $R$, and write
+\[
+ \cH_k=H^k_{\rm rad}(B)\times H^{k-1}_{\rm rad}(B),\qquad \cH=\cH_3,\qquad
+ Y=H^4_{\rm rad}(B_{1+\eta})\times H^3_{\rm rad}(B_{1+\eta}) .
+\]
+The profile $f_1$ is analytic across $y=1$, and $\eta>0$ is fixed so small that its continuation defines $F_1\in Y$.
+
+We say that a solution \emph{blows up at $(T_*,0)$ with profile $f_i$} if it exists in the backward cone of $(T_*,0)$, with state in $\cH$ at every time $0\le s<T_*$, and its state in the frame of $T_*$ converges to $F_i$ in $\cH$ as $s\uparrow T_*$. Since $H^3(B)\subset C^0$, the slope of the angle at the centre then satisfies $(T_*-s)\,u_r(s,0)\to f_i'(0)>0$, so the solution cannot be continued regularly to $(T_*,0)$. We then call $T_*$ a \emph{central blow-up time}. Blow-up in this sense is a statement about one backward cone. It says nothing about the solution elsewhere.
+
+The linearization of the flow at $F_1$ has one growing mode besides the one produced by moving $T$ (Proposition~\ref{prop:spec}). Its rate is a number
+\[
+ \lambda_*\in(\cMuLow,\cMuHigh),
+\]
+and its state is $E_*=(e_*,(\lambda_*+1+D)e_*)$ with $D=y\partial_y$ and a smooth function $e_*$. We normalize it by $e_*(0)=1$, and fix a smooth $h\in Y$ with $h|_B=E_*$. The function $a$ and the coefficient $c$ below depend on these two choices.
+
+Two topologies occur. Initial data, the hypersurface and its two open sides are taken in $Y$, that is, in $H^4\times H^3$ on the ball $B_{1+\eta}$. Rescaled states are compared in $\cH$, that is, in $H^3\times H^2$ on the unit ball.
+
+\begin{theorem}\label{thm:main}
+There are an open neighbourhood $\cU$ of $0$ in $Y$ and $C^1$ functions $T:\cU\to(0,1+\eta)$ and $a:\cU\to\R$ with $T(0)=1$, $a(0)=0$ and $Da(v)h=1$ for $v\in\cU$, such that the solution of \eqref{eq:psi} with data $(\psi,\psi_s)=F_1+v$ on $B_{1+\eta}$ at $s=0$, $v\in\cU$, has the following properties.
+\begin{enumerate}
+\item If $a(v)=0$, it blows up at $(T(v),0)$ with profile $f_1$. Its state in the frame of $T(v)$ satisfies $\norm{X(s)-F_1}_\cH\le C\norm v_Y\bigl(\frac{T(v)-s}{T(v)}\bigr)^{1/128}$ with $C$ independent of $v$.
+\item If $a(v)>0$, there is a unique central blow-up time $\widehat T(v)$ in the sense defined above. Its profile is $f_0$, and $\widehat T(v)<T(v)$. There are a time $s_e(v)<\widehat T(v)$ and a constant $C$ independent of $v$ such that its state in the frame of $\widehat T=\widehat T(v)$ satisfies
+\begin{equation}\label{eq:rate0}
+ \norm{X(s)-F_0}_{\cH}\le C\Bigl(\frac{\widehat T-s}{\widehat T-s_e(v)}\Bigr)^{\cRateHalf},\qquad s_e(v)\le s<\widehat T .
+\end{equation}
+The gain in time is
+\begin{equation}\label{eq:law}
+ T(v)-\widehat T(v)=c(v)\,a(v)^{1/\lambda_*}\,T(v),\qquad \cClow<c(v)<\cChigh ,
+\end{equation}
+where $c$ is continuous on $\{a>0\}$, and $c(v)\to c_0$ as $v\to0$ in $\{a>0\}$, for a constant $c_0>0$.
+\item If $a(v)<0$, there is $T'>T(v)$ such that the solution exists, with state in $\cH$ at every time $0\le s<T'$, in the backward cone $\{\,r<T'-s\,\}$ of $(T',0)$. In particular it is regular in a neighbourhood of $(T(v),0)$. If $v$ is smooth, so is the solution in that cone.
+\end{enumerate}
+The set $\{a=0\}$ is a $C^1$ hypersurface in $\cU$, the sets $\{a>0\}$ and $\{a<0\}$ are open and nonempty, and $0$ lies in the closure of each.
+\end{theorem}
+
+For $a(v)\neq0$ the number $T(v)$ is the central blow-up time of the solution with the corrected datum $F_1+v-a(v)h$, and not of the solution with datum $F_1+v$.
+
+\begin{corollary}\label{cor:family}
+Let $p\mapsto v_p$ be a $C^1$ curve in $\cU$ with $a(v_0)=0$ and $\frac{d}{dp}a(v_p)|_{p=0}=a'>0$. For small $p<0$ the solution is regular near $(T(v_p),0)$. For small $p>0$ it blows up with profile $f_0$ at the central blow-up time $\widehat T(v_p)$, and $T(v_p)-\widehat T(v_p)=c(v_p)\,(a'p)^{1/\lambda_*}T(v_0)(1+o(1))$ as $p\downarrow0$. If $v_0=0$, then $c(v_p)\to c_0$.
+\end{corollary}
+
+This follows from Theorem~\ref{thm:main} and $a(v_p)=a'p+o(p)$. No limit of $c$ is claimed at points of the hypersurface other than the origin.
+
+\subsection{Relation to earlier work}\label{sec:relation}
+\emph{Spectrum of $f_1$.} Bizo\'n \cite{Bizon2000} showed that the linearized operator in hyperboloidal time is self-adjoint and that $f_n$ has exactly $n$ unstable modes; Donninger and Aichelburg \cite{DA2009} gave a complete proof in this setting. In the present variables that argument covers $\Re\lambda>1$, so the count of modes above the gauge mode $\lambda=1$ is theirs. A short version is given in Lemma~\ref{lem:right} for completeness. What is added here is the exclusion of further modes in the remaining strip $-\cGap\le\Re\lambda\le1$, the algebraic simplicity of both modes in similarity coordinates, and the enclosure of $\lambda_*$. Numerical values of Donninger and Aichelburg \cite{DA2006} for $f_1$ are consistent with this: they give the unstable eigenvalue $6.333625$, the gauge eigenvalue $1$, and $-0.5186$ for the next one. For $f_0$, Donninger and Aichelburg \cite{DA2008} excluded real modes between $0$ and $1$, Donninger, Sch\"orkhuber and Aichelburg \cite{DSA2012} excluded all modes with $\Re\lambda\ge\frac12$ except the gauge mode, and Costin, Donninger and Xia \cite{CDX2016} proved that the gauge mode is the only smooth mode with $\Re\lambda\ge0$. High-precision values of $f_1'(0)$ and $\lambda_*$, and an earlier interval enclosure of a solution of \eqref{eq:prof} with this value of $f'(0)$, are in a public repository \cite{Harmony}.
+
+\emph{Stability of $f_0$.} Donninger, Sch\"orkhuber and Aichelburg \cite{DSA2012} studied the linearized flow, and Donninger \cite{Donninger2011} proved nonlinear stability of the ground state under the assumption of mode stability, which \cite{CDX2016} later supplied. Further results, some in other dimensions or topologies, are in \cite{CDG2017,Glogic2025,DO2024,DW2025}. These theorems provide some neighbourhood of attraction. An orbit that arrives from far away needs an explicit one, and Section~\ref{sec:ground} constructs it. The two devices used there to remove the gauge mode and to reduce the radial problem to one dimension have precedents in \cite{DSA2012} and \cite{CDG2017}, which are described at the place of use. Explicit constants of this kind also occur in the computer-assisted work of Chen and Hou on the Boussinesq and Euler equations \cite{CH2022,CH2025}.
+
+\emph{Threshold theorems.} Krieger, Nakanishi and Schlag \cite{KNS2014} proved a two-sided theorem for the energy-critical quintic wave equation in three dimensions. For the radial perturbations of the static solution specified there, data on one side of a hypersurface blow up in finite time and data on the other side exist globally and scatter. That result is stronger on the regular side than Theorem~\ref{thm:main}, for a different equation and a static threshold solution. Glogi\'c and Sch\"orkhuber \cite{GS2021} proved codimension-one stability, modulo the parameters of the symmetry group, of an explicit self-similar solution of the cubic wave equation in seven space dimensions. For gravitational collapse there are three recent preprints. Angelopoulos, Kehle and Unger \cite{AKU2026} treat the spherically symmetric Einstein--Maxwell system with a neutral scalar field. In a neighbourhood of the Reissner--Nordstr\"om family they prove that the black-hole threshold consists of $C^1$ hypersurfaces of asymptotically extremal black holes, which locally separate black-hole formation from non-collapse, and they obtain scaling laws with exponent $\frac12$. Their threshold solutions are black holes and not self-similar singularities. Cicortas and Rodnianski \cite{CR2026} treat the circularly symmetric Einstein--scalar field system in $2+1$ dimensions with negative cosmological constant. They construct one-parameter families of $C^3$ characteristic data that pass from non-collapse to the formation of trapped surfaces through a locally naked singularity. Their theorem concerns the constructed families and not a neighbourhood of data. For the Einstein--scalar field system in spherical symmetry, a preprint of Matuzas \cite{Matuzas2026} gives a computer-assisted proof of a local two-sided statement near the discretely self-similar critical solution. In real-analytic families transverse to the critical hypersurface, a marginally trapped sphere forms on one side, and the centre stays regular on the other. The present theorem concerns a self-similar threshold solution of the wave map equation.
+
+\emph{Method.} The scheme of enclosing a local unstable manifold, integrating rigorously, and entering an explicit trapping region has been used for other evolution equations; see Jaquette, Lessard and Takayasu \cite{JLT2022}. Positivity of the wave kernel in three dimensions, which controls the errors here, is classical \cite{John1979}. The specific form used in Lemma~\ref{lem:kernel}, for the gradient of the lifted field $x\psi$, is chosen because it loses no derivative.
+
+Error control by comparison with a nonnegative supersolution also appears in the work of Matuzas on critical collapse \cite[Section~5.2, Lemma~10]{Matuzas2026}. There the error is a vector indexed by incoming light rays, and a positive comparison operator is obtained by combining the signed contributions of each ray and then taking absolute values. Here the wave kernel is itself positive, and the norm $\cJ$ of Section~\ref{sec:minus} reduces the comparison to one scalar equation in time. The underlying principle, that a positive Volterra kernel preserves inequalities, is classical.
+
+\subsection{Outline}
+Section~\ref{sec:setting} gives the evolution in similarity variables. Section~\ref{sec:spectrum} treats $f_1$ and its spectrum. Section~\ref{sec:orbit} constructs the unstable orbit, the functions $T$ and $a$, and shows that solutions with $a(v)\ne0$ leave along that orbit, uniformly as $v\to0$. Section~\ref{sec:series} encloses the orbit near $f_1$. Section~\ref{sec:minus} follows its negative branch past the vertex, Section~\ref{sec:ground} constructs the region of capture around $f_0$, and Section~\ref{sec:plus} follows the positive branch into it. Section~\ref{sec:join} joins the parts: Theorem~\ref{thm:general} derives the result from two properties of the single orbits, and Theorem~\ref{thm:main} is the case in which both have been verified. Statements labelled \emph{Computation} are verified by interval arithmetic; Section~\ref{sec:computer} describes what each program checks. Appendix~\ref{app:series} proves the bounds for the series at all orders, and Appendix~\ref{app:step} contains the estimates used on each time step.
+
+\section{Evolution in similarity variables}\label{sec:setting}
+
+Throughout, $D=y\partial_y$ and $\Delta_n=\partial_y^2+\frac{n-1}y\partial_y$. In the frame of a point $(T,0)$, equation \eqref{eq:psi} becomes
+\begin{equation}\label{eq:evol}
+ X'=L_0X+(0,N(y,X_1)),\qquad L_0(\phi,\chi)=\bigl(-(D+1)\phi+\chi,\ \Delta_5\phi-(D+2)\chi\bigr).
+\end{equation}
+The second component is the rescaled physical velocity, so $\chi=(\partial_\tau+D+1)\phi$ along a solution. Changing the vertex amounts to the dilation
+\begin{equation}\label{eq:dil}
+ A_\theta(X_1,X_2)=(\theta X_1(\theta\,\cdot),\theta^2X_2(\theta\,\cdot)).
+\end{equation}
+Dilations are strongly continuous in $\theta$ on Sobolev spaces of balls, wherever the data are defined.
+
+\subsection{The free evolution}
+
+\begin{lemma}\label{lem:free}
+For every integer $k\ge3$, the closure of $L_0$, defined on smooth radial pairs, generates a strongly continuous semigroup $S_0$ on $\cH_k$, and $\norm{S_0(t)}_{\cH_k}\le C_ke^{-t}$ for $t\ge0$. The semigroups agree on common elements, and smooth radial pairs form a core.
+\end{lemma}
+\begin{proof}
+Extend $X\in\cH_k$ to a radial pair on $\R^5$ by a bounded extension operator, and let $z(\sigma)$, $0\le\sigma<1$, be the free wave with these data. By finite speed of propagation its values in the cone $\abs\xi<1-\sigma$ depend only on $X$. With $\rho=e^{-t}=1-\sigma$ put
+\[
+ S_0(t)X=(\rho z(\sigma,\rho\,\cdot),\rho^2z_\sigma(\sigma,\rho\,\cdot))|_B .
+\]
+Strong continuity follows from that of the free wave and of dilations. For the semigroup law, restart the free wave at time $\sigma_1=1-e^{-t_1}$ on the ball of radius $e^{-t_1}$, whose backward cone has the same vertex, and rescale that ball to $B$; by uniqueness and finite speed of propagation $S_0(t_2)S_0(t_1)=S_0(t_1+t_2)$. Averaging over rotations makes the extension operator map radial functions to radial functions, and it can be chosen to map smooth pairs to smooth pairs. So $S_0(t)$ maps smooth radial pairs to smooth radial pairs, and differentiation on them gives $L_0$. They form a dense invariant subspace of the domain of the generator, hence a core.
+
+For the bound, energy conservation for derivatives and integration of $z_\sigma$ in time give $\norm{z(\sigma)}_{H^k(\R^5)}+\norm{z_\sigma(\sigma)}_{H^{k-1}(\R^5)}\le C\norm X_{\cH_k}$ for $\sigma\le1$. After rescaling, the $j$-th derivatives of the two components have norms
+\[
+ \rho^{\,j-3/2}\norm{\nabla^jz}_{L^2(B_\rho)},\qquad \rho^{\,j-1/2}\norm{\nabla^jz_\sigma}_{L^2(B_\rho)} .
+\]
+For $j\ge3$ in the first and $j\ge2$ in the second this is at most $C\rho^{3/2}\norm X$. For lower $j$ use $H^3\subset L^\infty$, $H^2\subset L^{10}$, $H^1\subset L^{10/3}$ on $\R^5$ and H\"older's inequality on $B_\rho$, which gain $\rho^{5/2}$, $\rho^2$ and $\rho$. In the first component $j=0,1,2$ then cost $\rho$, $\rho^{3/2}$, $\rho^{3/2}$, and in the second $j=0,1$ cost $\rho^{3/2}$, $\rho^{3/2}$.
+\end{proof}
+
+The rate is sharp, since $L_0(1,0)=(-1,0)$.
+
+\subsection{Local theory}
+For $k\ge3$ the space $H^k(B)$ is an algebra contained in $C^0$. Since $N(y,\phi)=\phi^3g(y^2\phi^2)$ with $g$ entire, $\phi\mapsto N(\cdot,\phi)$ is analytic from the complexification of $H^k(B)$ into itself, with bounded derivatives on bounded sets. A \emph{solution} means a mild solution of \eqref{eq:evol}, that is, of Duhamel's formula. For smooth data it is classical, by the usual persistence argument.
+
+\begin{lemma}\label{lem:local}
+\begin{enumerate}
+\item Data in $\cH$ have a unique maximal solution, and it continues as long as $\norm{X(t)}_\cH$ stays bounded on finite time intervals. The restriction of a solution to a smaller backward cone is the solution there.
+\item If $\bar X\in C([0,t_1];\cH)$ is a solution, then for each $\eps>0$ there is $\delta>0$ such that all data within $\delta$ of $\bar X(0)$ have a solution on $[0,t_1]$ within $\eps$ of $\bar X$.
+\item Let $X(0)\in\cH_k$, $k\ge3$, and let the solution satisfy $\abs{X_1}\le M$ on $[0,t_1)$, $t_1<\infty$. Then it is bounded in $\cH_k$ on $[0,t_1)$ and extends beyond $t_1$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Lemma~\ref{lem:free} and the local Lipschitz bound for $N$ give (1) by Picard iteration; the statement on cones holds for smooth data by uniqueness for \eqref{eq:psi}, and then by density. Gr\"onwall's inequality and continuation give (2). For (3) use the Moser estimate $\norm{N(\cdot,\phi)}_{H^{k-1}(B)}\le C(k,M)\norm\phi_{H^{k-1}(B)}$ for $\abs\phi\le M$, Duhamel's formula and Gr\"onwall's inequality on the interval of existence in $\cH_k$. The bound shows that this interval is not shorter than $[0,t_1)$, and that the solution extends.
+\end{proof}
+
+The next two lemmas convert a pointwise bound for one orbit into regularity for nearby data.
+
+\begin{lemma}\label{lem:decay}
+Let $z$ solve \eqref{eq:psi} in the unit backward cone $\abs\xi<1-\sigma$, $0\le\sigma<1$, with data $X(0)\in\cH$, and suppose that $\abs z\le M$ there. Then its state exists for all $t=-\log(1-\sigma)\ge0$, and $\norm{X(t)}_\cH\le C(M)\norm{X(0)}_\cH e^{-t}$.
+\end{lemma}
+\begin{proof}
+The state satisfies $\abs{X_1(t)}\le Me^{-t}$, so it exists for all $t$ by Lemma~\ref{lem:local}(3). For $\abs\phi\le M$ the Gagliardo--Nirenberg inequality $\norm{\nabla\phi}_{L^4(B)}^2\le C\norm\phi_\infty\norm\phi_{H^2(B)}$ gives
+\[
+ \norm{N(\cdot,\phi)}_{H^2(B)}\le C(M)\norm\phi_\infty^2\norm\phi_{H^2(B)} ,
+\]
+because $N$ vanishes to third order in $\phi$. By Lemma~\ref{lem:free}, $q(t)=e^t\norm{X(t)}_\cH$ satisfies $q(t)\le Cq(0)+C(M)\int_0^te^{-2\sigma}q(\sigma)\,d\sigma$, and Gr\"onwall's inequality applies.
+\end{proof}
+
+\begin{lemma}\label{lem:small}
+There is $\delta_0>0$ such that every state with $\norm{X(0)}_\cH<\delta_0$ has a solution for all $t\ge0$, which tends to $0$ in $\cH$. If the same physical data are given in $H^3\times H^2$ on a larger ball, the solution also exists in the whole backward cone of some strictly later vertex.
+\end{lemma}
+\begin{proof}
+The first claim is a contraction in the norm $\sup_te^t\norm{X(t)}_\cH$, since $N$ is cubic at $0$. For the second, the state relative to the later vertex is $A_{1+\gamma}X(0)$, which tends to $X(0)$ in $\cH$ as $\gamma\downarrow0$. For small $\gamma>0$ its norm is below $\delta_0$.
+\end{proof}
+
+\section{The profile \texorpdfstring{$f_1$}{f1} and its spectrum}\label{sec:spectrum}
+
+\subsection{Profile}
+Solutions of \eqref{eq:prof} that are regular at $0$ form a one-parameter analytic family, indexed by $c=f'(0)$, and those regular at $1$ with $f(1)=\pi/2$ are indexed by $b=-f'(1)$. Matching value and derivative at an interior point gives a map from the slope pair $(c,b)$ to $\R^2$.
+
+\begin{computation}\label{comp:profile}
+The matching map has a zero in the box
+\[
+ \abs{c-\cSlopeZero}<\cSlopeErr,\qquad \abs{b-\cSlopeOne}<\cSlopeErr,
+\]
+and this zero is unique in the box of radius $\cNewtonBox$ about a dyadic centre $(c_0,b_0)$, to which the interval Newton test is applied. With
+\begin{align*}
+ \hat c&=\cCentreZero,\\
+ \hat b&=\cCentreOne,
+\end{align*}
+both the centre and the zero lie within $\cSlopeZeroErr$ of $\hat c$ in the first coordinate and within $\cSlopeOneErr$ of $\hat b$ in the second. No uniqueness is claimed outside that box. The corresponding solution $f_1$ satisfies $0<f_1<\pi$ in $(0,1)$. Its derivative $f_1'$ is positive on $[0,\cTurnLow]$ and negative on $[\cTurnHigh,1]$, and $\pi/2<f_1<\pi$ between.
+\end{computation}
+
+On the middle interval $(y^2f_1')'<0$, so $f_1'$ has exactly one zero in $(0,1)$ and it is simple. Consequently $f_1$ crosses $\pi/2$ exactly once in $(0,1)$. The solution extends analytically to a neighbourhood of $[0,1]$, is odd, and $f_1/y$ is even.
+
+The verification uses $t=2y/(1+y)$ and $q=1-t$. Taylor coefficients are computed to a finite degree on a chain of discs. The omitted coefficients are the fixed point of a contraction on a small ball in the weighted $\ell^1$ norm $\sum\abs{a_j}R^j$, in which products are bounded by products of norms. The same scheme, applied to the linear variation in the slopes, encloses the Jacobian. The interval Newton image lies strictly inside the box; Brouwer's theorem gives a zero, and the mean value form gives uniqueness.
+
+\subsection{Modes}
+Linearizing \eqref{eq:evol} at $F_1$ gives
+\[
+ L_1=L_0+(0,V_1\,\cdot),\qquad V_1(y)=N_z(y,f_1/y)=\frac{2-2\cos2f_1}{y^2} .
+\]
+An eigenstate has the form $(e,(\lambda+1+D)e)$, and $v=ye$ solves
+\begin{equation}\label{eq:mode}
+ (1-y^2)v''+\Bigl(\frac2y-2(\lambda+1)y\Bigr)v'-\lambda(\lambda+1)v-\frac{2\cos 2f_1}{y^2}v=0 .
+\end{equation}
+Time translation gives the gauge mode $v=yf_1'$ at $\lambda=1$, with state $E_g=(f_1',(D+2)f_1')$. Call a nonzero solution of \eqref{eq:mode} smooth on $[0,1]$ a \emph{mode}. Put $\kappa=\lambda-1$, $y=\tanh x$ and $w=y(1-y^2)^{\kappa/2}v$. Then
+\begin{equation}\label{eq:schr}
+ w_{xx}=(\kappa^2+V)w,\qquad V=\frac{2\cos2f_1}{\sinh^2x},
+\end{equation}
+with $w=O(x^2)$ at $0$. At infinity $w=e^{-\kappa x}F(e^{-2x})$ with $F$ smooth at zero. If $\Re\lambda\ge-\cGap$ and $\lambda\ne0$, then $F(0)\ne0$ for a nonzero mode, because $1-\lambda$, the second exponent of \eqref{eq:mode} at $y=1$, is not a positive integer. The exceptional parameter $\lambda=0$ is treated in the construction of the determinant below.
+
+\begin{lemma}[Bizo\'n; Donninger--Aichelburg]\label{lem:right}
+Modes with $\Re\lambda>1$ are real, and there is at most one. There is no mode with $\Re\lambda=1$, $\Im\lambda\ne0$.
+\end{lemma}
+\begin{proof}
+If $\Re\kappa>0$, $w$ decays exponentially, and integration of \eqref{eq:schr} against $\bar w$ shows that $-\kappa^2$ is real; hence $\kappa$ is real. Two such modes would be orthogonal and would span a space on which $Q(h)=\int(\abs{h'}^2+V\abs h^2)$ is negative. Some nonzero $h$ in that space vanishes at the single zero $x_c$ of $w_0=y^2f_1'$, which solves \eqref{eq:schr} with $\kappa=0$. On each side of $x_c$, $\int(\abs{h'}^2+V\abs h^2)=\int w_0^2\abs{(h/w_0)'}^2\ge0$, the boundary terms being zero. This is a contradiction. If $\kappa\ne0$ is imaginary, the flux $\Im(w'\bar w)$ is constant, zero at $0$ and nonzero at infinity.
+\end{proof}
+
+\begin{computation}\label{comp:count}
+In the rectangle $[-\cGap,7]\times[-\cHeight,\cHeight]$ there are exactly two modes, counted with multiplicity as zeros of the matching determinant. One is $\lambda=1$, and the other is real with $\cMuLow<\lambda_*<\cMuHigh$.
+\end{computation}
+
+\emph{The determinant.} Put $t=2y/(1+y)$, $q=1-t$ and $\mathsf F=y(1+y)^{\lambda-1}v$. Then \eqref{eq:mode} becomes
+\begin{equation}\label{eq:det}
+ t^2(1-t)\mathsf F_{tt}-\lambda t^2\mathsf F_t=2\cos(2f_1)\,\mathsf F .
+\end{equation}
+Let $\mathsf F_L=t^2+O(t^3)$ be the solution regular at $t=0$. Its Taylor coefficients are polynomials in $\lambda$. At $q=0$ insert $\mathsf F_R=\sum_{n\ge0}A_nq^n$. With $\Phi=2\cos(2f_1)/(1-q)^2$,
+\begin{equation}\label{eq:detrec}
+ n(n-1+\lambda)A_n=[q^{n-1}]\,\Phi\,\mathsf F_R\qquad(n\ge1),\qquad
+ A_0=\frac1{120}\prod_{j=0}^5(\lambda+j).
+\end{equation}
+For $1\le n\le6$ the factor $\lambda+n-1$ divides the right side and is cancelled algebraically, so $A_n$ is a polynomial in $\lambda$. For $n\ge7$ and $\Re\lambda>-5$ one has $\abs{n(n-1+\lambda)}\ge n(n-6)>0$. Hence $\mathsf F_R$ and the determinant
+\[
+ \mathcal W(\lambda)=-\bigl(\mathsf F_{L,t}\mathsf F_R+\mathsf F_L\mathsf F_{R,q}\bigr)\big|_{t=q=1/2}
+\]
+are analytic for $\Re\lambda>-5$. In the rectangle $\mathsf F_R$ is a nonzero solution that is smooth at $y=1$, and every smooth solution there is a multiple of it. For $\lambda\ne0$ this holds because $A_0\ne0$ and the exponent $1-\lambda$ is not a positive integer. At $\lambda=0$ the exponents are $0$ and $1$, the solution with exponent $0$ has a logarithm, and \eqref{eq:detrec} gives $A_0=0$ and $A_1=\Phi(0)=-2$: the normalization selects the smooth solution. So $\mathcal W(\lambda)=0$ exactly when $\lambda$ is a mode.
+
+\emph{The count.} The program computes the winding number of $\mathcal W$ along the boundary. Since $\mathcal W(\bar\lambda)=\overline{\mathcal W(\lambda)}$, the part of the boundary in the upper half-plane suffices. It consists of the upper halves of the two vertical edges and the top edge. On each of these three segments $\mathcal W$ is replaced by its interpolant of degree $N=\cChebDeg$ at the $N+1$ extrema of the Chebyshev polynomial $T_N$. If $\abs{\mathcal W}\le\mathsf M$ on the ellipse with parameter $\rho=\cChebRho$ about the segment, the coefficients of $\mathcal W$ are at most $2\mathsf M\rho^{-k}$. At the extrema each $T_k$ with $k>N$ agrees with some $T_i$, $i\le N$, so the error is at most $\sum_{k>N}4\mathsf M\rho^{-k}=4\mathsf M\rho^{-N}/(\rho-1)$. The vertical edges are halved for a reason. The ellipse about a whole edge would reach real part below $-9$, whereas the one about the left half-edge stays above $-4.84$, inside the domain $\Re\lambda>-5$. Each segment is then covered by discs that stay away from zero, so no arc is left unchecked. A sign change encloses $\lambda_*$. As a control, the same program finds one zero in place of two in $[0,7]\times[-\cHeight,\cHeight]$ for the altered potential $2\cos2f_1\to2-\frac{35}4y^2$, for which $v=y$ is a mode at $\lambda=3/2$ and $\lambda=1$ is not a mode.
+
+\begin{lemma}\label{lem:strip}
+There is no mode with $-\cGap\le\Re\lambda<1$ and $\abs{\Im\lambda}\ge\cHeight$.
+\end{lemma}
+\begin{proof}
+Let $\kappa=\alpha+i\beta$ with $-A\le\alpha<0$, $A=\cGapNum$, and $\beta\ge\Lambda=\cHeight$, by conjugation. Fix $X=7/20$ and $Q=e^{-2X}$. Two bounds on $f_1$ are checked by interval arithmetic:
+\begin{equation}\label{eq:virV}
+ 2V+xV'<\cVirial\quad(0<x\le X),\qquad (f_1-\tfrac\pi2)^2\le q(2-q)\quad(q=e^{-2x}\le Q).
+\end{equation}
+
+\emph{Exterior.} The second bound gives $\abs{V+8q}\le8q^2(2-q)/(1-q)^2$ and $\abs V\le8q/(1-q)^2$. Write $w=e^{-\kappa x}F$, $F=1-\frac2\lambda q+G$ with $G=O(q^2)$. Then $G''-2\kappa G'=VF+8q$, and
+\[
+ G(x)=\int_x^\infty\frac{1-e^{2\kappa(x-r)}}{2\kappa}(VF+8q)\,dr,\qquad G'(x)=-\int_x^\infty e^{2\kappa(x-r)}(VF+8q)\,dr .
+\]
+Suppose $\abs G\le G_0q$ on a tail, with $G_0=2/5$. Put $C=2/\Lambda$, $\Sigma(p)=(2-p+C+G_0)/(1-p)^2$, $I(q)=\int_0^q\Sigma$ and $J(q)=\int_0^qp\,\Sigma$. Since $\abs{e^{2\kappa(x-r)}}\le(q/p)^{A}$ for $p=e^{-2r}$,
+\[
+ \frac{\abs G}q\le\frac2\Lambda\Bigl(\frac{J(q)}q+I(q)+\frac{q\Sigma(q)}{31}\Bigr),\qquad
+ \abs{G'}\le4q\Bigl(I(q)+\frac{q\Sigma(q)}{31}\Bigr).
+\]
+Here $1/31$ comes from $\int_0^q((q/p)^{1/32}-1)\Sigma(p)\,dp\le\Sigma(q)\int_0^q((q/p)^{1/32}-1)\,dp=q\Sigma(q)/31$. The right sides increase with $q$, and at $Q$ the first is below $\cExtG<G_0$. As $G/q\to0$ at infinity, the assumption holds on the whole exterior. Hence $\abs{F(X)}\ge1-Q(C+G_0)>\cExtDen$. Since $w'/w+\kappa=F'/F$ and $F'=\frac4\lambda q+G'$, at $x=X$
+\[
+ \abs{w'/w+\kappa}\le d:=\frac{2QC+4Q\bigl(I(Q)+Q\Sigma(Q)/31\bigr)}{1-Q(C+G_0)}<\cExtD .
+\]
+
+\emph{Interior.} Let $J_0=\Im(w'\bar w)$ and $E=\abs{w'}^2+(\beta^2-\alpha^2-V)\abs w^2$. Then $J_0'=2\alpha\beta\abs w^2$ and
+\[
+ \bigl(xE-\Re(w'\bar w)\bigr)'=\bigl[2(\beta^2-\alpha^2)-2V-xV'\bigr]\abs w^2+4\alpha\beta xJ_0 .
+\]
+Both $J_0$ and $xE-\Re(w'\bar w)$ vanish at $0$, and $\alpha\beta J_0\ge0$. Put $\sigma=-\Im(w'/w)(X)/\beta$, so that $\abs{\sigma-1}\le d/\Lambda$ and $\int_0^X\abs w^2=\sigma\abs{w(X)}^2/(2\abs\alpha)$. Integrating over $[0,X]$ and using $2V+xV'<18$ and $-V(X)\le2/X^2$, one gets
+\[
+ 2-\frac{2A^2+18}{\Lambda^2}\le\frac{2A}\sigma\Bigl[X\Bigl(\sigma^2+1+\frac{(A+d)^2+2/X^2}{\Lambda^2}\Bigr)+\frac d{\Lambda^2}\Bigr].
+\]
+The left side exceeds $\cVirLeft$. The right side is convex in $\sigma>0$, and at the ends $\sigma=1-d/\Lambda$ and $\sigma=1+d/\Lambda$ it is below $\cVirRightA$ and $\cVirRightB$, respectively. This is a contradiction.
+\end{proof}
+
+\begin{proposition}\label{prop:spec}
+The spectrum of $L_1$ on $\cH$ in $\Re\lambda\ge-\cGap$ consists of $1$ and $\lambda_*$. Both are algebraically simple, with eigenstates $E_g$ and
+\[
+ E_*=(e_*,(\lambda_*+1+D)e_*),\qquad e_*(0)=1 .
+\]
+Let $P=P_g+P_*$ be the sum of the two spectral projections, and write $S$ for the semigroup generated by $L_1$ and $\mu=\lambda_*$. Then
+\begin{equation}\label{eq:split}
+ \norm{S(t)(1-P)}_{\cH}\le Me^{-t/64},\qquad \norm{S(t)}_\cH\le Ke^{\mu t}\qquad(t\ge0).
+\end{equation}
+\end{proposition}
+\begin{proof}
+Multiplication by $V_1$ is compact from $H^3$ to $H^2$, so $L_1$ is a compact perturbation of $L_0$. By Lemma~\ref{lem:free} and \cite[Theorem B.1]{Glogic2022}, the spectrum in $\Re\lambda\ge-\cGap$ is a finite set of eigenvalues of finite algebraic multiplicity, and \eqref{eq:split} follows once these are identified.
+
+\emph{Eigenstates are modes.} Let $(e,\cdot)\in\cH$ be an eigenstate. Then $e$ solves an equation that is elliptic in the open ball, so $v=ye$ is regular at $0$. Near $y=1$, $e\in H^3$ of an interval. The exponents of \eqref{eq:mode} at $y=1$ are $0$ and $1-\lambda$, with $\Re(1-\lambda)\le\cGapNum$. A nonintegral second exponent, a negative one, or a logarithm is incompatible with $H^3\subset C^2$. At $\lambda=1$ the exponents coincide and the second solution has a logarithm. At $\lambda=0$ the solution with exponent $0$ has a term $(1-y)\log(1-y)$, with coefficient proportional to $\cos2f_1(1)=-1$. So $v$ is smooth at $1$, and Lemmas~\ref{lem:right}, \ref{lem:strip} and Computation~\ref{comp:count} give the list; for $\Re\lambda>1$ outside the rectangle use the uniqueness in Lemma~\ref{lem:right}. Conversely, the regular recursion of \eqref{eq:mode} at zero makes $v/y$ smooth and even, so every mode gives an eigenstate in the smooth core. Eigenspaces are one-dimensional.
+
+\emph{No Jordan chain.} Suppose $(L_1-\lambda)G=E$ with $E$ the eigenstate of a real mode $v$, and let $h=yG_1$. Elimination gives $\cL_\lambda h=2yv'+(2\lambda+1)v$, with $\cL_\lambda$ the operator in \eqref{eq:mode}. Multiply by $y^2(1-y^2)^{\lambda-1}v$ and integrate. The left side is $[y^2(1-y^2)^\lambda(h'v-hv')]_0^1=0$, and the integrand on the right is
+\[
+ \bigl[y^3(1-y^2)^{\lambda-1}v^2\bigr]'+2(\lambda-1)y^2(1-y^2)^{\lambda-2}v^2 .
+\]
+For $\lambda=1$ and $v=yf_1'$ the integral is $f_1'(1)^2>0$. For $\lambda=\lambda_*>1$ the boundary term is zero and the remaining integral is positive. Both contradict the vanishing of the left side.
+\end{proof}
+
+\section{Unstable orbit, stable hypersurface and exit}\label{sec:orbit}
+
+Write $X=F_1+U$. Then $U'=L_1U+R_1(U)$ with $R_1(U)=(0,N(y,f_1/y+U_1)-N(y,f_1/y)-V_1U_1)$, which is analytic on the complexification of each $\cH_k$ and vanishes to second order.
+
+\subsection{The unstable orbit}
+\begin{proposition}\label{prop:W}
+There are $r_0>0$ and a map $W$, analytic from $\{z\in\C:\abs z<r_0\}$ into the complexification of every $\cH_k$, $k\ge3$, with $W(0)=F_1$ and $W'(0)=E_*$, such that $\tau\mapsto W(ze^{\mu\tau})$ solves \eqref{eq:evol}, for complex-valued states, while $\abs ze^{\mu\tau}<r_0$; it is real for real $z$. Moreover:
+\begin{enumerate}
+\item A solution $X$ in $\cH$ with $e^{-\mu\tau}(X(\tau)-F_1)\to zE_*$ in $\cH$ as $\tau\to-\infty$ equals $W(ze^{\mu\tau})$.
+\item The first component is $f_1/y+\sum_{n\ge1}z^na_n$ with $a_1=e_*$ and smooth even $a_n$. For $n\ge2$, $a_n$ is the only smooth solution of the equation obtained by comparing powers of $z$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+On analytic functions $U$ on $\abs z<r$ with values in the complexification of $\cH$ and norm $\sup\norm{U(z)}/\abs z<\infty$, consider
+\begin{equation}\label{eq:lp}
+ U(z)=zE_*+\int_{-\infty}^0S(-\sigma)R_1\bigl(U(ze^{\mu\sigma})\bigr)\,d\sigma .
+\end{equation}
+By \eqref{eq:split} the integral has norm at most $KC\abs z^2\int_{-\infty}^0e^{-\mu\sigma+2\mu\sigma}d\sigma=KC\abs z^2/\mu$, and its Lipschitz constant is $O(r)$. For small $r=r_0$ the right side maps the ball $\sup_{0<\abs z<r}\norm{U(z)}/\abs z\le2\norm{E_*}$ into itself and is a contraction there. Let $U$ be the fixed point. Then $W=F_1+U$ satisfies Duhamel's formula from $-\infty$. This gives the claims for $k=3$.
+
+\emph{Uniqueness.} A solution as in (1) satisfies the same integral equation on a half-line: starting Duhamel's formula at $\tau_0\to-\infty$, the initial discrepancy is $o(e^{\mu\tau_0})$ and contributes $o(1)e^{\mu\tau}$. Let $\mathsf d$ be the difference of two such solutions, measured in the norm $\sup_{\tau\le t}e^{-\mu\tau}\norm{\mathsf d(\tau)}$, which is finite. Both solutions are $O(e^{\mu\tau})$, so the integral term has Lipschitz constant $O(e^{\mu t})$ in this norm. For $t$ far enough back it is below $1$, so $\mathsf d=0$ on $(-\infty,t]$. Forward uniqueness does the rest.
+
+\emph{Higher regularity.} Use the free semigroup and the whole source $H(U)=(0,V_1U_1)+R_1(U)$. As $S_0$ decays and $U(ze^{\mu\sigma})=O(e^{\mu\sigma})$,
+\[
+ U(z)=\int_{-\infty}^0S_0(-\sigma)H\bigl(U(ze^{\mu\sigma})\bigr)\,d\sigma .
+\]
+Since $U_1\in H^3$, $H(U)$ is analytic with values in $\{0\}\times H^3\subset\cH_4$, of size $O(\abs ze^{\mu\sigma})$. By Lemma~\ref{lem:free} the integral converges in $\cH_4$, analytically in $z$. Repetition gives every $k$, with the same $r_0$.
+
+\emph{Coefficients.} Differentiation along the orbit gives $\mu zU'(z)=L_1U+R_1(U)$, so the $n$-th coefficient solves $(n\mu-L_1)w_n=[R_1(U)]_n$. For $n\ge2$, $n\mu$ is not in the spectrum. The coefficients lie in every $\cH_k$ and are therefore smooth.
+\end{proof}
+
+\begin{proposition}\label{prop:ident}
+Suppose that $\sum_n r^n\sup_{[0,1]}\abs{a_n}<\infty$ for some $r>0$. Then $W$ extends, for each $k\ge3$, to a holomorphic map from a neighbourhood of $\{z\in\C:\abs z\le r\}$ into the complexification of $\cH_k$. For real $z$ it solves \eqref{eq:evol} along $z=z_0e^{\mu\tau}$ and has first component $f_1/y+\sum z^na_n$. With $w_n$ the coefficients of the full state, $\sum_nr^n\norm{w_n}_{\cH_k}<\infty$.
+\end{proposition}
+\begin{proof}
+The nonlinearity is entire, so Lemma~\ref{lem:local} holds for complex-valued solutions with the same proof, and the time-$t$ map $\Phi_t$ of \eqref{eq:evol} is holomorphic on its open domain in the complexification of $\cH_k$. Fix $\zeta\in\C$ with $\abs\zeta=1$. Let $[0,\rho_1)$ be the maximal interval on which the solution $\rho\mapsto W(\rho\zeta)$, $\rho=\rho_0e^{\mu\tau}$, exists, and suppose $\rho_1\le r$. Near each point of this ray $W(z)=\Phi_t(W(e^{-\mu t}z))$ for some $t$, so $W$ is holomorphic near the ray. For fixed $y$ the functions $W_1(z)(y)$ and $f_1/y+\sum z^na_n(y)$ are holomorphic near $\{\rho\zeta:0\le\rho<\rho_1\}$ and agree near $0$, hence agree there. Thus $W_1$ is bounded along the ray. The value $\rho_1$ is reached in finite time from a small positive $\rho$, so Lemma~\ref{lem:local}(3) continues the solution past $\rho_1$, a contradiction.
+
+So the solution exists along every ray up to and including $\abs z=r$. Choose $t$ with $e^{-\mu t}r<r_0$. For every $z$ with $\abs z\le r$ the state $W(e^{-\mu t}z)$ lies in the domain of $\Phi_t$. This domain is open and the disc is compact, so $z\mapsto\Phi_t(W(e^{-\mu t}z))$ is holomorphic on a neighbourhood of the closed disc. It equals $W$ near $0$. The coefficients of its power series are the $w_n$, and the series converges absolutely for $\abs z\le r$.
+\end{proof}
+This uses the equation. Convergence of the scalar series alone would not control the velocity or the derivatives.
+
+From now on $W(z)$ denotes this solution for all real $z$ in its maximal interval.
+
+\subsection{The chart}
+Recall that $h\in Y$ is smooth with $h|_B=E_*$. For $v\in Y$ and $T$ near $1$ put $U(v,T)=A_T(F_1+v)-F_1$ on $B$. This is the initial perturbation in the frame of $T$. The map $(v,T)\mapsto U(v,T)$ is $C^1$ into $\cH$ near $(0,1)$, because the derivative of the dilation costs one derivative and $Y$ has one more than $\cH$. Moreover $\partial_TU(0,1)=E_g$ and $D_vU(0,1)h=E_*$.
+
+\begin{proposition}\label{prop:chart}
+On a neighbourhood of $0$ in $Y$ there are $C^1$ functions $T(v)$ and $a(v)$ with $T(0)=1$, $a(0)=0$ and, for small $c$,
+\[
+ T(v+ch)=T(v),\qquad a(v+ch)=a(v)+c,
+\]
+such that the solution with data $F_1+v-a(v)h$ has, in the frame of $T(v)$, the state $F_1+Z_v(\tau)$ with $\norm{Z_v(\tau)}_\cH\le C\norm v_Ye^{-\omega\tau}$, $\omega=1/128$.
+\end{proposition}
+\begin{proof}
+For small $U_0\in\cH$ solve, in the norm $\sup_{\tau\ge0}e^{\omega\tau}\norm{Z(\tau)}$,
+\begin{multline*}
+ Z(\tau)=S(\tau)(1-P)U_0+\int_0^\tau S(\tau-\sigma)(1-P)R_1(Z(\sigma))\,d\sigma\\
+ -\sum_{j\in\{g,*\}}\int_\tau^\infty e^{\lambda_j(\tau-\sigma)}P_jR_1(Z(\sigma))\,d\sigma ,\qquad\lambda_g=1 .
+\end{multline*}
+By \eqref{eq:split} and the quadratic bound for $R_1$ this is a contraction on a small ball, with $\norm Z\le C\norm{U_0}$ and $C^1$ dependence on $U_0$. Write $P_j=E_j\ell_j$. The function $Z$ solves $Z'=L_1Z+R_1(Z)$ with $Z(0)=U_0$ exactly if
+\[
+ C_j(U_0)=\ell_jU_0+\int_0^\infty e^{-\lambda_j\sigma}\ell_jR_1(Z(\sigma))\,d\sigma=0\qquad(j=g,*).
+\]
+The derivative of $C_j$ at $0$ is $\ell_j$. Hence the derivative of $(C_g,C_*)(U(v+\alpha h,T))$ in $(T,\alpha)$ at $(1,0)$, $v=0$, is the identity, and the implicit function theorem gives $T(v)$ and $\alpha(v)$ with both values zero. Put $a=-\alpha$. The translation rules follow from uniqueness.
+\end{proof}
+
+In particular $Da(v)h=1$, so $\{a=0\}$ is a $C^1$ hypersurface.
+
+\subsection{Uniform exit}
+Let $a(v)\ne0$ and let $\Phi_v(\tau)$ be the perturbation of $F_1$, in the frame of $T(v)$, of the solution with the \emph{uncorrected} data $F_1+v$.
+
+\begin{proposition}\label{prop:exit}
+For every sufficiently small $\rho>0$, as $v\to0$ in $Y$ with $a(v)\neq0$, the solution exists up to the time $\tau_\rho$ with $\abs{a(v)}e^{\mu\tau_\rho}=\rho$, and its state there converges in $\cH$ to $W(\sgn(a(v))\rho)$. No relation between $\abs{a(v)}$ and $\norm v_Y$ is needed.
+\end{proposition}
+\begin{proof}
+Write $\delta=\norm v_Y$, $a=a(v)$ and $b(\tau)=\abs ae^{\mu\tau}$. Let $V(\tau)=W(\sgn(a)b(\tau))-F_1$, so that $\norm{V(\tau)}\le Cb(\tau)$ and $V(0)=aE_*+O(a^2)$. Both $\Phi_v$ and $Z_v$ are taken in the frame of $T(v)$, and
+\[
+ \Phi_v(0)-Z_v(0)=aA_{T(v)}h=aE_*+O(\abs a\delta).
+\]
+Hence $E=\Phi_v-Z_v-V$ satisfies $\norm{E(0)}\le C\abs a(\delta+\abs a)$. While $\norm E\le b\le\rho$, the second-order vanishing of $R_1$ gives
+\[
+ \norm{R_1(Z_v+V+E)-R_1(Z_v)-R_1(V)}\le C\norm{Z_v}b+C(\norm{Z_v}+b)\norm E .
+\]
+Insert this in Duhamel's formula, use $\norm{S(t)}\le Ke^{\mu t}$ and divide by $b(\tau)$. The ratio $\vartheta=\norm E/b$ satisfies
+\[
+ \vartheta(\tau)\le C(\delta+\abs a)+C\int_0^\tau\bigl[\norm{Z_v}+(\norm{Z_v}+b)\vartheta\bigr]d\sigma .
+\]
+The integrals of $\norm{Z_v}$ and $b$ up to $\tau_\rho$ are at most $C\delta/\omega$ and $\rho/\mu$. Gr\"onwall's inequality gives $\vartheta\le C'(\delta+\abs a)$ with $C'$ independent of $v$. For small $v$ this closes the assumption $\norm E\le b$, and at $\tau_\rho$
+\[
+ \norm{\Phi_v-V}\le\norm{Z_v(\tau_\rho)}+C'\rho(\delta+\abs a)\le C\delta+C'\rho(\delta+\abs a).\qedhere
+\]
+\end{proof}
+
+\section{Enclosing the orbit near \texorpdfstring{$f_1$}{f1}}\label{sec:series}
+
+Set $b_*=\cScale$. This decimal is only a scale; no claim is made about radii of convergence.
+
+\subsection{Recursion and maximum principle}
+Substituting $\psi=f_1/y+\sum z^na_n$, $z=\pm e^{\mu\tau}$, in the scalar form
+\begin{equation}\label{eq:scalar}
+ \mathcal R[\psi]:=\bigl[(\partial_\tau+D+2)(\partial_\tau+D+1)-\Delta_5\bigr]\psi-N(y,\psi)=0
+\end{equation}
+of \eqref{eq:evol}, one finds that $a_n$ solves $\Lambda_{n\mu}a_n=(\text{terms in }a_1,\dots,a_{n-1})$, where
+\[
+ \Lambda_l=D^2+(2l+3)D+(l+1)(l+2)-\Delta_5-V_1 .
+\]
+
+\begin{lemma}\label{lem:max}
+Let $l\ge0$, let $e>0$ be smooth and even on $[0,1]$, and let $\Lambda_le\ge\gamma e$ with $\gamma>0$. Then $\sup(\abs\delta/e)\le\gamma^{-1}\sup(\abs{\Lambda_l\delta}/e)$ for every smooth even $\delta$.
+\end{lemma}
+\begin{proof}
+With $\delta=\beta e$,
+\[
+ \frac{\Lambda_l(\beta e)}e=-(1-y^2)\beta''-\frac4y\beta'+(2l+4)y\beta'-2(1-y^2)\frac{e'}e\beta'+\beta\frac{\Lambda_le}e .
+\]
+Let $\beta$ have a positive maximum at $y_0$. If $0<y_0<1$, the first four terms add to something nonnegative. If $y_0=0$, they tend to $-5\beta''(0)\ge0$. If $y_0=1$, they add to $2l\beta'(1)\ge0$. So the right side is at least $\gamma\beta(y_0)$. Apply this to $\pm\delta$.
+\end{proof}
+No boundary condition is needed at the cone. Since $\Lambda_\mu e_*=0$ and
+\begin{equation}\label{eq:gainn}
+ \Lambda_{n\mu}-\Lambda_\mu=(n-1)\mu\bigl(2D+(n+1)\mu+3\bigr),
+\end{equation}
+a positive mode is a weight for all $n\ge2$ as soon as $2De_*/e_*>-(n+1)\mu-3$. In the calculation we use its approximation $w=\tilde a_1$. The checks give $w>\cWlow$ and $2Dw/w>\cLogWeight$ on $[0,1]$, so $n\ge2$ suffices.
+
+\subsection{All orders}
+Let $\tilde\psi=\sum_{n\le\cDegree}z^n\tilde a_n(y)$ be a fixed polynomial in $z$ whose coefficients are polynomials of degree $200$ in the coordinate $x=2(1+0.08)y^2/(0.08+y^2)-1$, specified by archived nodal values. Put $a_0=f_1/y$, $\delta_n=a_n-\tilde a_n$ (with $\tilde a_n=0$ for $n>\cDegree$), let $\varrho_n$ and $G_n$ be the coefficients of $z^n$ in $\mathcal R[\tilde\psi]$ and $N_z(y,\tilde\psi)$, and let $\tilde V_1=N_z(y,\tilde a_0)$. For $n\ge2$
+\begin{equation}\label{eq:deltan}
+ \Lambda_{n\mu}\delta_n=(\tilde V_1-V_1)\delta_n+\sum_{j=1}^nG_j\delta_{n-j}+Q_n-\varrho_n ,
+\end{equation}
+where $Q_n$ is the coefficient of $z^n$ in the second-order Taylor remainder of $N$ at $\tilde\psi$. Because $\delta_0\ne0$, $Q_n$ contains $\delta_n$ itself, so plain induction on $n$ does not close. A first-contact argument in the radius does. The complete argument is in Appendix~\ref{app:series}; this subsection states what is computed and how it is used.
+
+\begin{computation}\label{comp:series}
+Let $w=\tilde a_1$, and let $r=\cRadMinus\,b_*$ or $r=\cRadPlus\,b_*$.
+\begin{enumerate}
+\item On $[0,1]$, $w>\cWlow$ and $2Dw/w>\cLogWeight$.
+\item The bounds of Appendix~\ref{app:series} on $r^n\sup\abs{\varrho_n}$ and $r^n\sup\abs{G_n}$ for $n\le\cCut$, on their sums over $n>\cCut$, and on the coefficients of $N_{zz}$ hold with the numbers computed there.
+\item The errors $\delta_0$, $D\delta_0$ and $\delta_1$ satisfy the bounds of Appendix~\ref{app:low}.
+\item With these numbers there is an explicit $\mathsf D>0$ for which the four inequalities \eqref{eq:close} hold.
+\item The resulting right sides in Proposition~\ref{prop:close}, \eqref{eq:DYminus} and \eqref{eq:DYplus}, the last two with the bound for $D\delta_0$ added, are at most the numbers stated in Proposition~\ref{prop:series}.
+\end{enumerate}
+\end{computation}
+
+\begin{proposition}\label{prop:series}
+One has
+\[
+ \sum_nr^n\sup\abs{\delta_n}\le\begin{cases}\cSerMinus,&r=\cRadMinus\,b_*,\\ \cSerPlus,&r=\cRadPlus\,b_*,\end{cases}
+ \qquad
+ \sum_nr^n\sup\abs{D\delta_n}\le\begin{cases}\cSerDMinus,\\ \cSerDPlus.\end{cases}
+\]
+In particular $W(z)$ exists for real $\abs z\le\cRadMinus\,b_*$ and is given there by its series.
+\end{proposition}
+\begin{proof}
+The two sums are bounded in Appendix~\ref{app:series}, by Proposition~\ref{prop:close} and by \eqref{eq:DYminus}, \eqref{eq:DYplus}. In outline, suppose that the sum over $n\le J$ of $s^n\sup(\abs{\delta_n}/w)$ is at most $\mathsf D$. Then all remainders $Q_n$ are bounded by fixed numbers of order $\mathsf D^2$. For $2\le n\le\cCut$, Lemma~\ref{lem:max} turns \eqref{eq:deltan} into a finite recursion for the bounds. For $n>\cCut$ the equations are summed, and the unknown tail reappears on the right with a factor below $1$. The result is a sum strictly below $\mathsf D$, so the value $\mathsf D$ is never reached as $s$ grows from $0$ to $r$. The bounds do not depend on $J$.
+
+For $n=0$ the profile error and its dilation derivative are enclosed by comparison with the independently certified Taylor expansions of the same profile. For $n=1$, $w$ cannot serve as a weight, and other positive functions are used on two subintervals. For $n\ge1$ the derivatives are bounded by Lemma~\ref{lem:Y} below, with $l=n\mu$.
+
+By Proposition~\ref{prop:W}(2) the $a_n$ in \eqref{eq:deltan} are the coefficients of $W$. So the last claim is Proposition~\ref{prop:ident}, and the series of the full state converges as well.
+\end{proof}
+
+\begin{lemma}\label{lem:Y}
+Let $l\ge1$, $\delta$ smooth and even, and $H=(1-y^2)\delta''+(\frac4y-(2l+4)y)\delta'$. For every $y_0\in(0,1)$
+\[
+ \sup\abs{D\delta}\le\sup\abs H\cdot\max\Bigl\{\frac{y_0^2}{5(1-y_0^2)^l},\ \frac1{2l}+\frac3{4l^2y_0^2}+\frac3{8l^3y_0^4}\Bigr\}.
+\]
+\end{lemma}
+\begin{proof}
+With $m=y^4(1-y^2)^l$ one has $(m\delta')'=mH/(1-y^2)$, and $m\delta'$ vanishes at both ends. Integrating from $0$ gives $\abs{D\delta}\le\frac{y^2}5(1-y^2)^{-l}\sup\abs H$. For the integral from $1$ put $I_k=\int_y^1\sigma^k(1-\sigma^2)^{l-1}d\sigma$ and $\Pi=(1-y^2)^l$. Integration by parts gives $I_4\le y^3\Pi/(2l)+\frac3{2l}I_2$ and $I_2\le y\Pi/(2l)+\frac1{2l}I_0$, and $I_0\le I_1/y=\Pi/(2ly)$. This is the second expression. Use the first for $y\le y_0$ and the second for $y\ge y_0$.
+\end{proof}
+For $\delta=\delta_n$, $H$ is $((l+1)(l+2)-V_1)\delta_n-\Lambda_l\delta_n$, whose terms are bounded in Appendix~\ref{app:series}. The choice $y_0^2\sim1/l$ gives a factor $O(1/l)$, and the sum over $n$ converges.
+
+\section{The negative branch passes the vertex}\label{sec:minus}
+
+The goal of this section is the following statement about a single orbit.
+
+\begin{proposition}\label{prop:minus}
+The solution $W(-b)$ exists for all $b>0$. Its physical field is bounded in the backward cone up to the vertex, and $W(-b)\to0$ in $\cH$ as $b\to\infty$.
+\end{proposition}
+
+\subsection{A positive kernel}
+For a radial function $d$ on $\R^5$ let $E(x)=x\,d(\abs x)$, $x\in\R^3$. The matrix $\nabla E=d\,I+rd_r\hat x\hat x^{\top}$ is symmetric, with operator norm
+\[
+ \cJ(d)=\max\bigl(\abs d,\abs{d+rd_r}\bigr).
+\]
+
+\begin{lemma}\label{lem:kernel}
+Let $d_{ss}=\Delta_5d+\Sigma$ hold smoothly in a backward cone for $s\ge s_0$, and let $\cJ[d](s)$ denote the supremum of $\cJ(d)$ over the slice at time $s$. Then
+\[
+ \cJ[d](s)\le A+B(s-s_0)+\int_{s_0}^s(s-\sigma)\,\cJ[\Sigma](\sigma)\,d\sigma ,
+\]
+with $A=\sup\abs{\nabla E}$ and $B=\sup_{\abs\nu=1}\abs{\partial_\nu\nabla E}+\sup\abs{\nabla E_s}$ on the slice $s_0$.
+\end{lemma}
+\begin{proof}
+Since $\Delta_3(xd)=x\Delta_5d$, $E$ satisfies $E_{ss}-\Delta_3E=x\Sigma$ in $\R^{1+3}$, and so does $\nabla E$ with source $\nabla(x\Sigma)$. Kirchhoff's formula writes $\nabla E(s)$ as the spherical mean of $\nabla E+(s-s_0)(\partial_\nu\nabla E+\nabla E_s)$ over the data, plus $\int(s-\sigma)\,M_{s-\sigma}[\nabla(x\Sigma)(\sigma)]\,d\sigma$ with $M$ the spherical mean. Means do not increase norms, all spheres lie in the cone, and $\abs{\nabla(x\Sigma)}=\cJ(\Sigma)$.
+\end{proof}
+
+\begin{lemma}\label{lem:Q}
+Let $\tilde\psi$ be a function, $\tilde V=N_z(y,\tilde\psi)$, $\tilde u=\tilde\psi+D\tilde\psi$ and $\mathcal Q=N(y,\tilde\psi+d)-N(y,\tilde\psi)-\tilde Vd$. Then
+\[
+ \cJ(\tilde Vd)\le(\tilde V+\abs{D\tilde V})\cJ(d),\qquad
+ \cJ(\mathcal Q)\le(16\abs{\tilde\psi}+4\abs{\tilde u})\cJ(d)^2+\tfrac{20}3\cJ(d)^3 .
+\]
+In particular $\cJ(N(y,\psi))\le\frac{20}3\cJ(\psi)^3$.
+\end{lemma}
+\begin{proof}
+The first bound is the product rule and $\tilde V\ge0$. Put $\alpha=y\tilde\psi$, $w=yd$ and $\Gamma=\sin2\alpha+2w\cos2\alpha-\sin(2\alpha+2w)$. Then $\mathcal Q=\Gamma/y^3$ and
+\[
+ \mathcal Q+D\mathcal Q=\partial_y(\Gamma/y^2)=\frac{\Gamma_\alpha\tilde u+\Gamma_w(d+Dd)}{y^2}-\frac{2\Gamma}{y^3} .
+\]
+Taylor's formula gives $\abs\Gamma\le y^3(4\abs{\tilde\psi}d^2+\frac43\abs d^3)$, $\abs{\Gamma_w}\le y^2(8\abs{\tilde\psi}\abs d+4d^2)$ and $\abs{\Gamma_\alpha}\le4y^2d^2$. Add the terms.
+\end{proof}
+
+\subsection{One scalar equation from the infinite past to arrival}
+Let $\tilde\psi$ be an approximate solution in similarity variables, $\psi$ the exact orbit and $d=\psi-\tilde\psi$. In physical variables $d$ satisfies the hypothesis of Lemma~\ref{lem:kernel} with rescaled source $\tilde Vd+\mathcal Q-\mathcal R[\tilde\psi]$. The first step removes the initial data.
+
+\begin{lemma}\label{lem:past}
+In this lemma use units in which $T-s=e^{-\tau}$. Suppose that for all $\tau\le\tau_0$ the rescaled source has $\cJ\le F$, and that $d$ and the rescaled velocity error are bounded in $C^2$ and $C^1$ as $\tau\to-\infty$. With $\ell_0=e^{-\tau_0}$ the remaining time at $\tau_0$, for $s\ge s_0$
+\[
+ \cJ[d](s)\le\frac F{2\ell_0}+\frac F{2\ell_0^2}(s-s_0)+\int_{s_0}^s(s-\sigma)\cJ[\Sigma](\sigma)\,d\sigma .
+\]
+\end{lemma}
+\begin{proof}
+Apply Lemma~\ref{lem:kernel} from $\tau_1\to-\infty$. In physical units its constants are $A=O(e^{\tau_1})$ and $B=O(e^{2\tau_1})$, while $s-s_1\le e^{-\tau_1}$, so the free part vanishes in the limit. The physical source is at most $Fe^{3\tau}$ and $ds=e^{-\tau}d\tau$. The remaining integrals over $\tau\le\tau_0$ are $F\int(e^{-\tau}-e^{-\tau_0})e^{2\tau}d\tau=Fe^{\tau_0}/2$ and $F\int e^{2\tau}d\tau=Fe^{2\tau_0}/2$.
+\end{proof}
+Both factors $\frac12$ are attained by $d=F/(2(T-s))$. The regularity assumption holds for $d=W_1-\tilde\psi$, by Proposition~\ref{prop:W} with $k=5$ and $H^5(B)\subset C^2$, $H^4(B)\subset C^1$. No quantitative bound on second derivatives is needed.
+
+Let $\ell=T-s$ be the remaining time, let $x(s)$ be the solution of the comparison equation $x''=\ell^{-3}(\cdot)$ with the right side given by the bounds above, and put $Z=\ell x$, $\Omega=\ell^2x'$. Lemmas~\ref{lem:kernel}--\ref{lem:past} give $\cJ[d]\le Z$ in rescaled units, where
+\begin{equation}\label{eq:comp}
+ Z'=-Z+\Omega,\qquad \Omega'=-2\Omega+\bigl(\nu+\varkappa Z+\tfrac{20}3Z^2\bigr)Z+\varrho,\qquad Z(\tau_0)=\Omega(\tau_0)=\tfrac F2,
+\end{equation}
+and $\nu\ge\sup(\tilde V+\abs{D\tilde V})$, $\varkappa\ge\sup(16\abs{\tilde\psi}+4\abs{\tilde u})$, $\varrho\ge\sup\cJ(\mathcal R[\tilde\psi])$. The comparison is valid because the kernel $s-\sigma$ is positive. The programs replace \eqref{eq:comp} on short intervals by a linear system with a trial bound for $Z$; Lemma~\ref{lem:trial} shows that the trial bound propagates. If $\tilde\psi$ jumps at a time $\tau_i$, the jump of its state is a free wave from $\tau_i$ on, and by Lemma~\ref{lem:kernel} its two constants are added to $Z$ and $\Omega$.
+
+\begin{computation}\label{comp:minus}
+Start on the orbit $W(-b)$ at $b=\cRadMinus\,b_*$. Proposition~\ref{prop:series} and the residual and coefficient bounds on the departure disc give $F\le\cMinusF$ for all earlier times. On $\cMinusSteps$ steps of length $\cMinusStep$ let $\tilde\psi$ be the polynomial in $\tau$ and in the coordinate \eqref{eq:xcoord} that the program generates, of degrees $46$ and $80$, with dyadic coefficients. The system \eqref{eq:comp}, with certified $\nu,\varkappa,\varrho$ and jumps, has a solution up to the time $\tau-\tau_0=\cMinusTime$ after departure. Here $\varrho$ bounds the full residual, with all orders in time, as described in Appendix~\ref{app:step}. At that time
+\[
+ Z\le\cMinusZ,\qquad\Omega\le\cMinusW .
+\]
+In units in which the remaining time at arrival is $1$, the approximate field $\tilde E=x\tilde\psi$ satisfies
+\[
+ \sup\abs{\nabla\tilde E}+Z\le A:=\cMinusA,\qquad \sup_\nu\abs{\partial_\nu\nabla\tilde E}+\sup\abs{\nabla\tilde E_s}+\Omega\le B:=\cMinusB .
+\]
+\end{computation}
+
+\begin{proof}[Proof of Proposition~\ref{prop:minus}]
+As long as $W(-b)$ exists before arrival, $\cJ[d]\le Z<\infty$ bounds its field, and Lemma~\ref{lem:local}(3) continues it. So it exists up to the arrival slice.
+
+Use units with remaining time $1$ and time $s\in[0,1)$ from arrival. Let $E^{\rm fr}$ be the free wave with the exact data $x\psi$ at arrival. We claim
+\begin{equation}\label{eq:affine}
+ \sup_{\abs x<1-s}\abs{\nabla E^{\rm fr}(s,x)}\le A+Bs\qquad(0\le s<1).
+\end{equation}
+Indeed $E^{\rm fr}$ is the free wave of $\tilde E$, bounded by Lemma~\ref{lem:kernel}, plus the free wave of the error $xd$. By Duhamel's formula from $-\infty$ the gradient of the latter is the matrix-valued integral $\int_{-\infty}^{0}(s-\sigma)M_{s-\sigma}[\nabla(x\Sigma)(\sigma)]\,d\sigma$ plus the gradients of the free waves of the earlier jumps. Its norm is at most the affine function of $s$ with the value and slope of the comparison function at arrival, that is, $Z+\Omega s$. This does not bound the second derivatives of the error, and no such bound is used.
+
+By Duhamel's formula, \eqref{eq:affine} and Lemma~\ref{lem:Q}, as long as the solution exists
+\[
+ \cJ[\psi](s)\le A+Bs+\frac{20}3\int_0^s(s-\sigma)\cJ[\psi](\sigma)^3d\sigma .
+\]
+Let $\mathsf Y''=\frac{20}3\mathsf Y^3$, $\mathsf Y(0)=A$, $\mathsf Y'(0)=B$. This function lives for the time
+\begin{equation}\label{eq:tstar}
+ t_*(A,B)=\int_A^\infty\frac{d\mathsf Y}{\sqrt{B^2+\frac{10}3(\mathsf Y^4-A^4)}} ,
+\end{equation}
+and interval arithmetic gives $t_*(\cMinusA,\cMinusB)\ge\cMinusLife>1$. Comparison with the solutions that start at $A+\eps$ gives $\cJ[\psi]\le\mathsf Y$. So $\abs\psi\le\mathsf Y(1)<\infty$ throughout $0\le s<1$, and the solution exists there by Lemma~\ref{lem:local}(3). Lemma~\ref{lem:decay} gives convergence to $0$ in $\cH$.
+\end{proof}
+
+\section{A region of capture around the ground state}\label{sec:ground}
+
+In this section $g=2/(1+y^2)$, $h=y^2g=2-g$, and $L$ is the linearization of \eqref{eq:evol} at $F_0=(2\arctan(y)/y,g)$, with potential $N_z(y,f_0/y)=4g^2$. Then $Dg=-hg$ and $Dh=hg$. The gauge state is $e=(g,g^2)$, and $Le=e$. Set
+\begin{equation}\label{eq:ell}
+ \ell(\phi,\chi)=\phi(1)+\int_0^1y^4g(\chi-g\phi)\,dy .
+\end{equation}
+Then $\ell(e)=1$ and $\ell(LX)=\ell(X)$. For the second, the terms in $\chi$ cancel, and what remains is the boundary difference of $y^4(1-y^2)(g\phi'-g'\phi)$, which is zero. Define further
+\begin{align}
+ p&=y^2\chi''+(5+h)y\chi'+(3+h+hg)\chi-g\bigl[y^2\phi''+(5-h)y\phi'+3(1-h)\phi\bigr],\label{eq:p}\\
+ q&=y^2\phi'''+(7+h)y\phi''+\bigl[8+h(11-3h)\bigr]\phi'\nonumber\\
+ &\qquad+yg\bigl[(21-17h+4h^2)\phi-y\chi'-(3-h)\chi\bigr],\label{eq:q}
+\end{align}
+\begin{equation}\label{eq:S}
+ \sS(\phi,\chi)^2=\int_0^1\bigl(p^2+q^2+2\beta y\,pq\bigr)dy,\quad\beta=\cBeta,\qquad
+ \norm{(\phi,\chi)}_*=\max\{\sS,200\abs\ell\}.
+\end{equation}
+
+\begin{theorem}\label{thm:capture}
+Let $X$ be a state on the ball $B_{z_+}$, $0<z_-<z_+$, in $H^3\times H^2$, and for $z\in[z_-,z_+]$ put $U_z=A_zX-F_0$ on $B$. Suppose
+\begin{equation}\label{eq:test}
+ \sup_{z_-\le z\le z_+}\sS(U_z)<\cBall,\qquad \ell(U_{z_-})<-\cGaugeBall,\qquad \ell(U_{z_+})>\cGaugeBall .
+\end{equation}
+Then for some $z\in(z_-,z_+)$ the solution with state $A_zX$ exists for all $t\ge0$, and
+\[
+ \norm{X(t)-F_0}_*\le\tfrac{63}{10}\,e^{-9t/20} .
+\]
+\end{theorem}
+
+In physical terms, if $X$ is the state at a time $s_1$ in the frame of a vertex at distance $l$, the solution blows up at time $s_1+zl$ with profile $f_0$. The rest of the section proves the theorem.
+
+\subsection{Removing the gauge mode}
+The next transformation has two precedents. For modes of the linearization at $f_0$, Donninger, Sch\"orkhuber and Aichelburg \cite[Section~3.5]{DSA2012} removed the gauge mode by passing to a dual equation with potential $(6-2y^2)/(1+y^2)$, using a factorization from \cite{DA2009}. The function $y^2w$ below satisfies an equation with the same potential, since $6-4y^2g=(6-2y^2)/(1+y^2)$. The reduction of radial waves in odd dimensions to one dimension by a differential operator, of which $T_7$ below is an instance, was used for wave maps by Chatzikaleas, Donninger and Glogi\'c \cite[Section~3.3]{CDG2017}. Here both are applied to the time-dependent problem, in order to obtain a norm with an explicit decay rate.
+
+Let $(\phi,\chi)$ be smooth, and define
+\[
+ w(y)=\frac1{y^5g(y)}\int_0^y\sigma^4g(\chi-g\phi)\,d\sigma,\qquad v=\frac{\phi'}y+g(\phi-w),\qquad T_7=y(D+3)(D+5).
+\]
+Then $(D+3+g)w=\chi-g\phi$ and $\ell=\phi(1)+w(1)$. If $(\phi,\chi)$ evolves under $L$, a direct computation gives
+\begin{equation}\label{eq:darboux}
+ (\partial_t+D+2)w=v,\qquad(\partial_t+D+3)v=\Delta_7w+4gw .
+\end{equation}
+For the first equation one checks that $(D+3+g)$ annihilates the difference of the two sides, and regularity at $0$ excludes the homogeneous solutions, which behave like $y^{-5}$. The second is obtained by substitution. Expansion shows that $p=\partial_y(T_7w)$ and $q=T_7v$. So $p$ and $q$ are local expressions, and they vanish on $e$.
+
+The inverse is explicit. With $I_mf(y)=\int_0^1\sigma^{m-1}f(y\sigma)\,d\sigma$, so that $(D+m)I_m=1$,
+\begin{equation}\label{eq:inv}
+ w=I_1I_3I_5\,p,\quad yv=I_2I_4\,q,\quad
+ \phi=g\Bigl[\ell-w(1)-\int_y^1\Bigl(\frac{\sigma v}g+\sigma w\Bigr)d\sigma\Bigr],\quad
+ \chi=(D+3+g)w+g\phi .
+\end{equation}
+
+\begin{lemma}\label{lem:equiv}
+The norm $\norm\cdot_*$ is equivalent to the norm of $\cH$, and $(p,q,\ell)$ identifies $\cH$ with $L^2(0,1)^2\oplus\R$.
+\end{lemma}
+\begin{proof}
+Write $\norm\cdot$ for the norm of $L^2(0,1)$ with respect to $dy$. For radial functions on $B\subset\R^5$,
+\[
+ \abs{\nabla^2f}^2=f''^2+4\Bigl(\frac{f'}y\Bigr)^2,\qquad
+ \abs{\nabla^3f}^2=f'''^2+12\Bigl(\frac{f''}y-\frac{f'}{y^2}\Bigr)^2,
+\]
+integrated with weight $y^4dy$. By Minkowski's inequality $I_m$ and its adjoint have norm at most $(m-\frac12)^{-1}$ on $L^2(0,1)$. The identities
+\begin{equation}\label{eq:hardy}
+ f(y)=f(1)-\int_y^1Df\,\frac{ds}s,\qquad f(y)=yf(1)-y\int_y^1(D-1)f\,\frac{ds}{s^2}
+\end{equation}
+contain the adjoints of $I_1$ and $I_2$. Integration of $(y^5f^2)'$ and of $(y^3u^2)'$ over $[0,1]$ gives the trace inequalities
+\begin{equation}\label{eq:trace}
+ \abs{f(1)}^2\le5\norm{y^2f}^2+2\norm{y^2f}\norm{y^3f'},\qquad
+ \abs{u(1)}^2\le5\norm{yu}^2+2\norm{yu}\norm{(D-1)u}.
+\end{equation}
+
+\emph{Upper bound.} The norm of $\chi$ in $H^2(B)$ controls $\norm{y^2\chi''}$ and $\norm{y\chi'}$, and $\chi(1)$ by the first part of \eqref{eq:trace}; the first part of \eqref{eq:hardy} then controls $\norm\chi$. The norm of $\phi$ in $H^3(B)$ controls $\norm\phi_\infty$ by Sobolev's inequality and, with $u=\phi'$, the quantities $\norm{y^2u''}$, $\norm{(D-1)u}$ and $\norm{yu}$. The second parts of \eqref{eq:trace} and \eqref{eq:hardy} then control $u(1)$ and $\norm u$, and hence $\norm{Du}$. These are all the terms in \eqref{eq:p}, \eqref{eq:q} and \eqref{eq:ell}. So $\sS+\abs\ell\le C\norm{(\phi,\chi)}_\cH$.
+
+\emph{Lower bound.} Since $\beta<1$, $\sS$ controls $\norm p$ and $\norm q$. By \eqref{eq:inv} and $DI_m=1-mI_m$, these control $D^iw$ for $i\le3$ and $D^i(yv)$ for $i\le2$ in $L^2(0,1)$, then $w(1)$ and, with $\ell$, $\norm\phi_\infty$, then $D^i\phi'=D^i(yv+yg(w-\phi))$ and $D^i\chi$ for $i\le2$. By the formulas for $\abs{\nabla^jf}$ this is the norm of $\cH$.
+
+\emph{Range.} If $p$ is smooth and even, $q$ smooth and odd, and $\ell$ any number, \eqref{eq:inv} gives smooth radial data with these images. Such triples are dense, so the map is onto by the lower bound.
+\end{proof}
+
+\subsection{Linear decay}
+\begin{proposition}\label{prop:decay0}
+Along the linear flow, $\ell'=\ell$ and $\sS(t)\le e^{-9t/20}\sS(0)$.
+\end{proposition}
+\begin{proof}
+Since $T_7\Delta_7=\partial_y^2T_7$ and $T_7D=(D-1)T_7$, \eqref{eq:darboux} becomes
+\begin{equation}\label{eq:pq}
+ (\partial_t+D+2)p=q',\qquad(\partial_t+D+2)q=p'+\mathcal Kp,\qquad\mathcal Kp=T_7(4gw).
+\end{equation}
+Inserting $w=\int_0^1\frac{(1-\sigma^2)^2}8p(y\sigma)\,d\sigma$ and using $D(4g)=-4hg$, one finds a perfect square and hence a positive kernel:
+\begin{equation}\label{eq:K}
+ \mathcal Kp(y)=\int_0^y\frac{8(1+\sigma^2)^2}{(1+y^2)^3}\,p(\sigma)\,d\sigma .
+\end{equation}
+Let $\omega=\cRate$. Integration by parts, with $q(0)=0$, gives
+\begin{multline*}
+ \tfrac12(\sS^2)'+\omega\sS^2=-\tfrac{1-\beta}2\abs{p(1)-q(1)}^2-A_0(\norm p^2+\norm q^2)\\
+ +\ang{q,\mathcal Kp-2d_0yp}+\beta\ang{yp,\mathcal Kp},\qquad A_0=\tfrac32-\omega+\tfrac\beta2,\quad d_0=\beta(1-\omega).
+\end{multline*}
+Maximizing over $q$, the right side is nonpositive if
+\begin{equation}\label{eq:schur}
+ \norm{\mathcal Kp}^2+2\beta(1+\beta)\ang{yp,\mathcal Kp}+4d_0^2\norm{yp}^2\le4A_0^2\norm p^2,\qquad4A_0^2=\cSchurNeed .
+\end{equation}
+Divide $[0,1]$ into $n=\cSchurCells$ equal cells, and let $\xi_i$ be the $L^2$ norm of $p$ on the $i$-th cell, $0\le i<n$. By \eqref{eq:K} and the Cauchy--Schwarz inequality the norm of $\mathcal Kp$ on cell $i$ is at most $(\mathsf C\xi)_i$, with
+\[
+ \mathsf C_{ij}=\frac{8(1+((j+1)/n)^2)^2}{n(1+(i/n)^2)^3}\ (j\le i),\qquad\mathsf C_{ij}=0\ (j>i),
+\]
+and the norm of $yp$ is at most $(\mathsf Z\xi)_i$ with $\mathsf Z=\operatorname{diag}((i+1)/n)$. So the left side of \eqref{eq:schur} is at most $\xi^\top\mathsf G\xi$ for the symmetric matrix
+\[
+ \mathsf G=\mathsf C^\top\mathsf C+\beta(1+\beta)(\mathsf Z\mathsf C+\mathsf C^\top\mathsf Z)+4d_0^2\mathsf Z^2
+\]
+with nonnegative entries. For a positive vector $\zeta$ its spectral radius is at most $\max_i(\mathsf G\zeta)_i/\zeta_i$, and Computation~\ref{comp:ground} gives a value below $\cSchur$. The statement extends to all data by density.
+\end{proof}
+This is an estimate for arbitrary $p\in L^2$, not for a discretization: the cells only organize the Cauchy--Schwarz inequality.
+
+\subsection{Nonlinear bounds}
+The remainder at $F_0$ is $N_0(\phi)=N(y,f_0/y+\phi)-N(y,f_0/y)-4g^2\phi=\mathsf A\phi^2+\mathsf B\phi^3$, where
+\[
+ \mathsf A=2g^2(1-y^2),\qquad\mathsf B=4\int_0^1(1-\xi)^2\cos(2f_0+2\xi y\phi)\,d\xi .
+\]
+
+\begin{proposition}\label{prop:nl0}
+If $m=\norm{(\phi,\chi)}_*\le\cBall$, then
+\[
+ \sS(0,N_0(\phi))\le\cLs m^2,\qquad\abs{\ell(0,N_0(\phi))}\le\cLg m^2,\qquad\norm\phi_\infty\le\cSup\,m .
+\]
+\end{proposition}
+\begin{proof}
+For fixed $y$ consider $\phi$, $R=(D+h)\phi$ and $DR$. The gauge part contributes only to $\phi$, namely $g\ell$. On the part determined by $(p,q)$ these are bounded functionals with explicit kernels, obtained from \eqref{eq:inv}. For $\sigma\le y$ and $\rho=\sigma/y$ the kernels against $p(\sigma)$ and $q(\sigma)$ are
+\begin{align*}
+ \mathsf F_p&=\bigl(-g\mathsf P,\ yg\mathsf W,\ yg[(1-h)\mathsf W+\rho\mathsf J]\bigr),&
+ \mathsf F_q&=\bigl(-g\mathsf Q,\ \mathsf J,\ \tfrac12(3\rho^3-\rho)\bigr),\\
+ \mathsf W&=\tfrac18(1-\rho^2)^2,\quad\mathsf J=\tfrac12(\rho-\rho^3),&
+ \mathsf P&=\tfrac1{24}\bigl[6-3y-6y\rho^2+(2y^4+y)\rho^4\bigr],\\
+ &&\mathsf Q&=\tfrac1{12}\bigl[3(1-y^2)\rho-(1+3y^2-4y^3)\rho^3\bigr],
+\end{align*}
+and for $\sigma>y$ only the first entries remain, with $\mathsf P=\frac1{24}(6-8\sigma+2\sigma^4)$ and $\mathsf Q=\frac16(1-3\sigma^2+2\sigma^3)$. Let $\mathsf H(y)$ be the Gram matrix of the three functionals in the dual of the norm $\sS$, bounded above by replacing the inverse metric eigenvalues by their chords,
+\[
+ (1+\beta\sigma)^{-1}\le1-\frac{\beta\sigma}{1+\beta},\qquad(1-\beta\sigma)^{-1}\le1+\frac{\beta\sigma}{1-\beta}\qquad(0\le\sigma\le1).
+\]
+For a symmetric $3\times3$ matrix $\mathsf M$ the absolute value of the quadratic form $\mathsf M$ in $(\phi,R,DR)$ is at most $m^2\mathcal Q(\mathsf M)$, with
+\[
+ \mathcal Q(\mathsf M)=\sqrt{\operatorname{tr}(\mathsf M\mathsf H\mathsf M\mathsf H)}+\tfrac{2g}{200}\sqrt{(\mathsf M\mathsf H\mathsf M)_{11}}+\bigl(\tfrac g{200}\bigr)^2\abs{\mathsf M_{11}} .
+\]
+The three terms bound the part without gauge component, the cross term and the pure gauge part. Let $\mathsf H_0\le\mathsf H$ be the exact Gram matrix. The first term is legitimate with $\mathsf H$ because $\operatorname{tr}(\mathsf M\mathsf A'\mathsf M\mathsf B')=\norm{\mathsf A'^{1/2}\mathsf M\mathsf B'^{1/2}}_{\rm HS}^2\ge0$ for nonnegative $\mathsf A',\mathsf B'$, so the trace increases when $\mathsf H_0$ is replaced by $\mathsf H$; for the second use $\mathsf M\mathsf H_0\mathsf M\le\mathsf M\mathsf H\mathsf M$.
+For $(0,N_0)$ the expressions \eqref{eq:p}, \eqref{eq:q} are $(D+1)(D+3+h)N_0$ and $-yg(D+3-h)N_0$. Insert $D\phi=R-h\phi$ and expand. The quadratic part is of the form just bounded. Write $M(\alpha_1,\alpha_2,\alpha_3,\alpha_4)$ for the symmetric matrix with first row $(\alpha_1,\alpha_2,\alpha_3)$, second diagonal entry $\alpha_4$ and other entries zero, and $\mathsf A_1=D\mathsf A$, $\mathsf A_2=D^2\mathsf A$. The matrices are
+\begin{align*}
+ &M\bigl(\mathsf A_2+(4-3h)\mathsf A_1+(3-7h+2h^2-hg)\mathsf A,\ 2\mathsf A_1+(4-2h)\mathsf A,\ \mathsf A,\ 2\mathsf A\bigr),\\
+ -yg\,&M\bigl(\mathsf A_1+(3-3h)\mathsf A,\ \mathsf A,\ 0,\ 0\bigr).
+\end{align*}
+Call them $\mathsf M_p$ and $\mathsf M_q$.
+
+For the cubic part put $m_0=\cBall$ and
+\[
+ u=\sqrt{\mathsf H_{11}}+\tfrac g{200},\qquad r_1=\sqrt{\mathsf H_{22}},\qquad r_2=\sqrt{\mathsf H_{33}},
+\]
+so that $\abs\phi\le mu$, $\abs R\le mr_1$ and $\abs{DR}\le mr_2$. The phase $2f_0+2\xi y\phi$ has first and second dilation derivatives
+\[
+ 2y\bigl[g+\xi((1-h)\phi+R)\bigr],\qquad 2y\bigl[g(1-h)+\xi\bigl(((1-h)^2-hg)\phi+(2-h)R+DR\bigr)\bigr].
+\]
+For $0\le\xi\le1$ and $m\le m_0$ they are bounded by
+\[
+ \varpi_1=2y\bigl[g+m_0((1-h)u+r_1)\bigr],\qquad
+ \varpi_2=2y\bigl[g(1-h)+m_0(\abs{(1-h)^2-hg}u+(2-h)r_1+r_2)\bigr].
+\]
+As $4\int_0^1(1-\xi)^2d\xi=\frac43$, it follows that $\abs{\mathsf B}\le\mathsf B_0$, $\abs{D\mathsf B}\le\mathsf B_1$ and $\abs{D^2\mathsf B}\le\mathsf B_2$ with
+\[
+ \mathsf B_0=\tfrac43,\qquad\mathsf B_1=\tfrac43\varpi_1,\qquad\mathsf B_2=\tfrac43(\varpi_1^2+\varpi_2).
+\]
+Expansion gives
+\begin{multline*}
+ (D+1)(D+3+h)(\mathsf B\phi^3)=\bigl[D^2\mathsf B+(4-5h)D\mathsf B+(3-11h+6h^2-2hg)\mathsf B\bigr]\phi^3\\
+ +3\bigl[2D\mathsf B+(4-4h)\mathsf B\bigr]\phi^2R+\mathsf B(3\phi^2DR+6\phi R^2),
+\end{multline*}
+\[
+ (D+3-h)(\mathsf B\phi^3)=\bigl[D\mathsf B+(3-4h)\mathsf B\bigr]\phi^3+3\mathsf B\phi^2R .
+\]
+Therefore the expressions $p$ and $q$ for $(0,N_0)$ are at most $m^2P_*$ and $m^2Q_*$ in absolute value, with
+\begin{align*}
+ P_*&=\mathcal Q(\mathsf M_p)+m_0\bigl[(\mathsf B_2+\abs{4-5h}\mathsf B_1+\abs{3-11h+6h^2-2hg}\mathsf B_0)u^3\\
+ &\qquad+3(2\mathsf B_1+(4-4h)\mathsf B_0)u^2r_1+\mathsf B_0(3u^2r_2+6ur_1^2)\bigr],\\
+ Q_*&=\mathcal Q(\mathsf M_q)+m_0\,yg\bigl[(\mathsf B_1+\abs{3-4h}\mathsf B_0)u^3+3\mathsf B_0u^2r_1\bigr].
+\end{align*}
+The constants of the proposition are upper bounds for
+\begin{equation}\label{eq:nlint}
+ \Bigl(\int_0^1(P_*^2+Q_*^2+2\beta yP_*Q_*)\,dy\Bigr)^{1/2},\qquad
+ \int_0^1y^4g(\abs{\mathsf A}+m_0\mathsf B_0u)u^2\,dy,\qquad\sup u ,
+\end{equation}
+which Computation~\ref{comp:ground} encloses.
+\end{proof}
+
+\begin{computation}\label{comp:ground}
+\textup{(a)} With $\zeta=\mathsf G^9(1,\dots,1)^\top$, $\max_i(\mathsf G\zeta)_i/\zeta_i<\cSchur$. \textup{(b)} The three quantities \eqref{eq:nlint}, enclosed on $\cSourceCells$ closed cells, are below $\cLsRaw$, $\cLgRaw$ and $\cSupRaw$, and hence below $\cLs$, $\cLg$ and $\cSup$.
+\end{computation}
+
+\subsection{Selecting the blow-up time}
+\begin{proof}[Proof of Theorem~\ref{thm:capture}]
+Write $\sS(t)$ and $\ell(t)$ for the perturbation $X(t)-F_0$ of the solution with state $A_zX$ at $t=0$. Let $\mathsf b$ solve $\mathsf b'=-\frac9{20}\mathsf b+\frac{17}{14}\mathsf b^2$, $\mathsf b(0)=\frac7{20}$, that is,
+\[
+ \mathsf b(t)=\frac{\frac7{20}e^{-9t/20}}{1-\frac{17}{18}(1-e^{-9t/20})}\le\tfrac{63}{10}e^{-9t/20}.
+\]
+It is decreasing. Consider the region $\sS<\mathsf b(t)$, $\abs\ell<\mathsf b(t)/200$, in which $\norm\cdot_*<\mathsf b$. Up to the first time the solution leaves it, Duhamel's formula and Propositions~\ref{prop:decay0} and \ref{prop:nl0} give $\sS(t)\le\mathsf b(t)-e^{-9t/20}(\frac7{20}-\sS(0))<\mathsf b(t)$. So the solution can leave only through $\ell=\pm\mathsf b/200$, and there
+\[
+ \pm\ell'-\tfrac1{200}\mathsf b'\ge\tfrac1{200}\mathsf b-\tfrac9{1000}\mathsf b^2-\tfrac1{200}\mathsf b'>0,
+\]
+because $\frac9{1000}\mathsf b<\frac1{200}$ and $\mathsf b'<0$. The exit is strict. The same inequality covers a solution that starts exactly on one of these two faces: it leaves at once through that face. Hence the sets of $z\in[z_-,z_+]$ for which the solution leaves (or starts outside) through the upper and through the lower face are disjoint and open, by continuous dependence and strong continuity of dilations. By \eqref{eq:test} they contain $z_+$ and $z_-$. As $[z_-,z_+]$ is connected, some interior $z$ belongs to neither. Its solution stays in the region and exists for all time.
+\end{proof}
+
+\section{The positive branch enters the region of capture}\label{sec:plus}
+
+\begin{proposition}\label{prop:plus}
+Let $b_d=\cPlusDep\,b_*\approx\cPlusAmp$, $\mathsf L=\cPlusL$, $t_e=\cPlusTime$, $z_-=\cPlusZlow$ and $z_+=\cPlusZhigh$. The solution $W(b)$ exists for $0<b\le b_d$. The solution $X^+$ with $X^+(0)=A_{\mathsf L}W(b_d)$ exists on $[0,t_e]$, and $X^+(t_e)$ satisfies \eqref{eq:test} on $[z_-,z_+]$.
+\end{proposition}
+
+Existence up to $b_d$ is Proposition~\ref{prop:series}. In the frame of the original vertex the solution would become singular before it could be followed to $f_0$. The dilation $A_{\mathsf L}$ passes to the backward cone of a point close to the expected singularity, inside the original cone.
+
+\subsection{Error norms}
+Errors in $\cJ$ alone do not control $\sS$, which contains three derivatives. Two further quantities are propagated along characteristics. Let $(d,k)$ be the error of field and rescaled velocity, where the approximate velocity is computed from the approximate field by $k=(\partial_\tau+D+1)d$, and let $H=N(y,\tilde\psi+d)-N(y,\tilde\psi)-\mathcal R[\tilde\psi]$. Put
+\begin{gather*}
+ \mathsf P=(D+1)(D+3)d,\qquad\mathsf Q=y(D+3)k,\\
+ M_1=\max_\pm\norm{\mathsf P\pm\mathsf Q}_\infty,\qquad M_2=\max_\pm\norm{\mathsf P'\pm\mathsf Q'}_\infty .
+\end{gather*}
+
+\begin{lemma}\label{lem:transport}
+Let $E_0\ge\sup\cJ(d)$ and $F\ge\sup\cJ(H)$ on a time interval. Then for $i=1,2$
+\[
+ M_i(\tau)\le e^{-i(\tau-\tau_0)}M_i(\tau_0)+\int_{\tau_0}^\tau e^{-i(\tau-\sigma)}\Theta_i(\sigma)\,d\sigma,\qquad\Theta_1=3F,\quad\Theta_2=\norm{D^2H}_\infty+11F .
+\]
+With $\abs{\tilde\psi}\le\mathsf p$, $\abs{\tilde\psi+D\tilde\psi}\le\mathsf u$, $\alpha=\mathsf p+E_0$, $\beta'=\mathsf u+E_0$, $\gamma=\sup\abs{D^2\tilde\psi}+M_1+11E_0$, one has
+\begin{gather*}
+ \norm{D^2H}_\infty\le\nu_0(M_1+11E_0)+4\nu_1E_0+\nu_2E_0+\sup\abs{D^2\mathcal R[\tilde\psi]},\\
+ \nu_0=4\alpha^2,\quad\nu_1=8\alpha\beta'+2\nu_0,\quad\nu_2=8\beta'^2+8\alpha(\gamma+2\beta'+\alpha)+4\nu_1+4\nu_0 .
+\end{gather*}
+\end{lemma}
+\begin{proof}
+The operator $y(D+3)$ intertwines $\Delta_5$ with $\partial_y^2$. With $\mathsf a=y(D+3)d$, so that $\mathsf P=\mathsf a'$, the error equation becomes $(\partial_\tau+D)\mathsf a=\mathsf Q$, $(\partial_\tau+D+1)\mathsf Q=\mathsf P'+y(D+3)H$. Sums and differences are transported with speeds $y\mp1$ and damping $1$; after one derivative the damping is $2$. Extend by parity to $[-1,1]$, so that no characteristic enters. The sources are $y(D+3)H$ and $(D+1)(D+3)H$, and $\abs{DH}\le2F$. For the last claim use $D^2d=\mathsf P-4Dd-3d$ and differentiate $d\int_0^1N_z(y,\tilde\psi+\xi d)\,d\xi$ twice, with $y^2N_z(y,\varphi)=2-2\cos2y\varphi$.
+\end{proof}
+
+Conversely $M_1,M_2$ control the state, since inversion of $D+j$ is an average: $\abs{(D+3)d}\le M_1$, $\abs d\le M_1/3$, $\abs{Dd}\le2M_1$, $\abs k\le M_2/3$. For the pair $(d,k)$ the expressions \eqref{eq:p} and \eqref{eq:q} are
+\begin{align*}
+ p&=\mathsf Q'+yg\mathsf Q-h^2k-g\mathsf P+gh(D+3)d,\\
+ q&=\mathsf P'-g\mathsf Q+yg\bigl[\mathsf P+(6-3h)Dd+(18-17h+4h^2)d+hk\bigr],
+\end{align*}
+so that
+\begin{equation}\label{eq:add}
+ \sS(d,k)\le\sqrt{(1+\beta)\bigl[(4M_1+\tfrac43M_2)^2+(21M_1+\tfrac43M_2)^2\bigr]},\qquad
+ \abs{\ell(d,k)}\le\tfrac35M_1+\tfrac2{15}M_2 .
+\end{equation}
+The dilation $A_z$ with $z\le1$ does not increase these bounds. Under $A_{\mathsf L}$ the quantities $Z,\Omega,M_1,M_2$ admit upper bounds obtained by multiplying their previous bounds by $\mathsf L,\mathsf L^2,\mathsf L,\mathsf L^2$. A jump of the approximation with field derivatives bounded by $j_0,\dots,j_3$ and velocity derivatives bounded by $i_0,i_1,i_2$ adds at most
+\begin{equation}\label{eq:jump}
+ j_0+j_1,\quad 3j_1+j_2+i_0+i_1,\quad 3j_0+5j_1+j_2+3i_0+i_1,\quad 8j_1+7j_2+j_3+3i_0+5i_1+i_2
+\end{equation}
+to $Z,\Omega,M_1,M_2$. These follow by expanding the definitions. In the new frame the approximation is a polynomial in the coordinate \eqref{eq:xcoord} with $\epsilon=0.75$. The dilated departure approximation is not exactly of this form, and the mismatch between it and its representation in the new coordinate is charged as an additional initial jump.
+
+\subsection{From the infinite past to departure}
+On $0<b\le b_d$ Proposition~\ref{prop:series} bounds $\cJ(d)$ and hence $\cJ(H)\le F$. The bounds on $\mathcal R[\tilde\psi]$, $D\mathcal R[\tilde\psi]$ and $D^2\mathcal R[\tilde\psi]$ come from interpolation of its amplitude coefficients on an ellipse in the spatial variable, with a Cauchy bound beyond order $\cCut$. Lemma~\ref{lem:past} gives $Z=\Omega=F/2$ at departure. Letting $\tau_0\to-\infty$ in Lemma~\ref{lem:transport} gives $M_1\le3F$ and $M_2\le\frac12\sup\Theta_2$; the initial terms vanish by Proposition~\ref{prop:W}, applied with $k$ large. After the change of cone the four quantities start from these values, multiplied by the powers of $\mathsf L$ above.
+
+\begin{computation}\label{comp:plus}
+\textup{(a)} $F\le\cPlusF$, $M_1\le\cPlusMoneIn$ and $M_2\le\cPlusMtwoIn$ up to departure.
+
+\textup{(b)} In the new frame let $\tilde\psi$ be, on $\cPlusSteps$ steps of length $\cPlusStep$, the polynomial of degree $40$ in $t$ and $68$ in the new coordinate that the program generates, with dyadic coefficients. The system \eqref{eq:comp} and the bounds of Lemma~\ref{lem:transport}, with certified coefficients, jumps \eqref{eq:jump} and residuals bounded as in Appendix~\ref{app:step}, remain finite up to $t_e=\cPlusTime$, where
+\[
+ (Z,\Omega,M_1,M_2)\le(\cPlusZ,\ \cPlusW,\ \cPlusMone,\ \cPlusMtwo).
+\]
+
+\textup{(c)} For all $z\in[z_-,z_+]$, after evaluating \eqref{eq:add} with the unrounded terminal enclosures, which gives values below $\cPlusSadd$ and $\cPlusGadd$, and adding the resulting error bounds to those for the approximate state,
+\[
+ \sS(U_z)<\cPlusS,\qquad\ell(U_{z_-})<\cPlusGlow,\qquad\ell(U_{z_+})>\cPlusGhigh .
+\]
+\end{computation}
+
+\begin{proof}[Proof of Proposition~\ref{prop:plus}]
+While $X^+$ exists, the bounds on $Z$, $M_1$, $M_2$ hold and bound its field, so it continues to $t_e$ by Lemma~\ref{lem:local}(3). Part (c) contains \eqref{eq:test}, since $\cPlusS<\frac7{20}$ and $\cGaugeBall=0.00175$. It remains to explain how (c) covers the whole interval of $z$. Let $\tilde X(t_e)$ be the approximate state and write $\tilde U_z=A_z\tilde X(t_e)-F_0$. This state is given by explicit functions, analytic in $y$ and $z$. The program encloses the analytic continuation of the integrand of $\sS(\tilde U_z)^2$, using $270$ spatial nodes and $30$ dilation nodes, with ellipse parameters $1.5$ and $32$. This bounds $\sS(\tilde U_z)$ for every real $z\in[z_-,z_+]$. No continuation in $z$ of the exact state is used: the uniform real error bounds \eqref{eq:add} give the assertions for $U_z$.
+\end{proof}
+
+\section{Proof of the theorem}\label{sec:join}
+
+\subsection{The implication}
+Consider the following two statements about the orbits $W(\pm b)$, with $\mu=\lambda_*$.
+\begin{itemize}
+\item[\textup{(M)}] $W(-b)$ exists for all $b>0$, and its physical field is bounded in the backward cone up to the vertex.
+\item[\textup{(P)}] There are $b_d>0$, $\mathsf L\in(0,1]$, $t_e\ge0$ and $0<z_-<z_+\le1$ such that $W(b)$ exists for $0<b\le b_d$, the solution $X^+$ with $X^+(0)=A_{\mathsf L}W(b_d)$ exists on $[0,t_e]$, and $X^+(t_e)$ satisfies \eqref{eq:test} on $[z_-,z_+]$.
+\end{itemize}
+
+\begin{theorem}\label{thm:general}
+There are $\cU$, $T$ and $a$ as in Theorem~\ref{thm:main} for which part \textup{(1)} and the statements on the sets $\{a=0\}$, $\{a>0\}$, $\{a<0\}$ hold. If \textup{(P)} holds, then, after shrinking $\cU$, part \textup{(2)} holds, with the interval for $c(v)$ replaced by
+\begin{equation}\label{eq:cgen}
+ c(v)=(1-\kappa)\,b_d^{-1/\mu},\qquad\kappa=\mathsf L\bigl[1-(1-z)e^{-t_e}\bigr]\ \text{ for some }z=z(v)\in(z_-,z_+).
+\end{equation}
+If \textup{(M)} holds, then, after shrinking $\cU$, part \textup{(3)} holds.
+\end{theorem}
+
+\begin{proof}
+Let $T(v)$ and $a(v)$ be the functions of Proposition~\ref{prop:chart}. All neighbourhoods below are intersected at the end.
+
+\emph{Case $a(v)=0$.} Here the datum is its own correction. Proposition~\ref{prop:chart} gives the claim, because $e^{-\tau}=(T(v)-s)/T(v)$.
+
+\emph{Case $a(v)>0$, assuming} (P). Fix a small $\rho<b_d$ as in Proposition~\ref{prop:exit}. The reference orbit goes from $W(\rho)$ to $W(b_d)$ in a fixed finite time. By Proposition~\ref{prop:exit} and Lemma~\ref{lem:local}(2), as $v\to0$ with $a(v)>0$ the state at the time $s_d=s_d(v)$ defined by
+\begin{equation}\label{eq:sd}
+ a(v)\Bigl(\frac{T(v)}{T(v)-s_d}\Bigr)^\mu=b_d
+\end{equation}
+tends to $W(b_d)$ in $\cH$. The dilation $A_{\mathsf L}$ is bounded on $\cH$ since $\mathsf L\le1$, so by Lemma~\ref{lem:local}(2) the solution in the smaller cone exists up to $t_e$ and its state there tends to $X^+(t_e)$ in $\cH$. The maps $A_z$, $z\in[z_-,z_+]$, are uniformly bounded on $\cH$ because $0<z_-<z_+\le1$, and $\sS$ and $\ell$ are continuous on $\cH$. For the reference state the function $z\mapsto\sS(U_z)$ is continuous on a compact interval, and all inequalities in \eqref{eq:test} are strict. Therefore they hold for every $v$ in a neighbourhood of $0$ with $a(v)>0$.
+
+Let $s_e$ be the physical time of $t_e$, and $l_e=\mathsf L\,(T(v)-s_d)e^{-t_e}$ the remaining time in the frame of the smaller cone. Theorem~\ref{thm:capture} provides $z\in(z_-,z_+)$ for which the state in the frame of
+\begin{equation}\label{eq:That}
+ \widehat T=s_e+zl_e=s_d+\kappa\,(T(v)-s_d),\qquad\kappa=\mathsf L\bigl[1-(1-z)e^{-t_e}\bigr],
+\end{equation}
+satisfies $\norm{X-F_0}_*\le\frac{63}{10}e^{-9t/20}$ with $e^{-t}=(\widehat T-s)/(\widehat T-s_e)$. As $\norm\cdot_*$ is equivalent to the norm of $\cH$, this is \eqref{eq:rate0}, and the solution blows up at $(\widehat T,0)$ with profile $f_0$. As $z<1$, $\kappa<1$ and $\widehat T<T(v)$. By \eqref{eq:sd}, $T(v)-s_d=T(v)(a(v)/b_d)^{1/\mu}$, and \eqref{eq:That} gives
+\[
+ T(v)-\widehat T=(1-\kappa)\,b_d^{-1/\mu}\,a(v)^{1/\mu}\,T(v).
+\]
+This is \eqref{eq:cgen}.
+
+\emph{Uniqueness.} Suppose a solution blew up at $(T_1,0)$ and at $(T_2,0)$ with $T_1<T_2$. In the frame of $T_2$ its state is continuous in $\cH$ on finite similarity intervals, so $\psi(s,0)$ stays bounded as $s\uparrow T_1$. But $(T_1-s)\psi(s,0)$ has a positive limit. This is a contradiction. In particular the scale $z$ above is the only one in $[z_-,z_+]$ whose solution stays in the region used in the proof of Theorem~\ref{thm:capture}.
+
+\emph{The coefficient.} In that proof the solution with state $A_zX$ leaves the region strictly if it leaves at all. By continuous dependence, the set of pairs $(X,z)$, with $X$ near $X^+(t_e)$ in $\cH$ and $z\in[z_-,z_+]$, whose solution stays in the region for all time is closed. It contains exactly one $z=z(X)$ for each $X$. If $X_n\to X$, every limit point of $z(X_n)$ is therefore $z(X)$, so $z(\cdot)$ is continuous. The state at $t_e$ depends continuously on $v$ in $\{a>0\}$, since $T$, $a$ and $s_d$ do, and it tends to $X^+(t_e)$ as $v\to0$. Hence $c$ is continuous, and $c(v)\to c_0=(1-\kappa_0)b_d^{-1/\mu}$, where $\kappa_0$ is \eqref{eq:That} with $z=z(X^+(t_e))$.
+
+\emph{Case $a(v)<0$, assuming} (M). By Lemma~\ref{lem:decay}, $W(-b)\to0$ in $\cH$ as $b\to\infty$. Let $\delta_0$ be as in Lemma~\ref{lem:small}, and choose $b_1$ with $\norm{W(-b_1)}_\cH<\delta_0/3$, and fix a small $\rho<b_1$ as in Proposition~\ref{prop:exit}. As before, for $v$ near $0$ with $a(v)<0$ the solution exists in the frame of $T(v)$ up to the time $\tau_1=\tau_1(v)$ with $\abs{a(v)}e^{\mu\tau_1}=b_1$, which tends to infinity as $a(v)\to0$, and its state there has norm below $2\delta_0/3$.
+
+Now fix such a $v$, and let $s_1<T(v)$ be the physical time of $\tau_1$. For $T'>T(v)$ close to $T(v)$, in particular $T'<1+\eta$, the initial state in the frame of $T'$ is $A_{T'}(F_1+v)$, which tends to the one for $T(v)$ in $\cH$ as $T'\downarrow T(v)$. The time $s_1$ corresponds to $\log(T'/(T'-s_1))\to\tau_1$. By Lemma~\ref{lem:local}(2) and continuity in time, the state at $s_1$ in the frame of $T'$ has norm below $\delta_0$ if $T'$ is close enough to $T(v)$. By Lemma~\ref{lem:small} the solution then exists in the frame of $T'$ for all later times. This is existence in the backward cone of $(T',0)$, which contains a neighbourhood of $(T(v),0)$. Each time $s<T'$ is reached in finite similarity time with bounded field, so Lemma~\ref{lem:local}(3) gives smoothness for smooth $v$.
+
+\emph{The sets.} Since $Da(v)h=1$, $\{a=0\}$ is a $C^1$ hypersurface. Since $a(ch)=c$ for small $c$, both open sets are nonempty and have $0$ in their closure.
+\end{proof}
+
+\subsection{The certified case}
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Proposition~\ref{prop:minus} is (M). Proposition~\ref{prop:plus} is (P), with $b_d=\cPlusDep\,b_*$, $\mathsf L=\cPlusL$, $t_e=\cPlusTime$, $z_-=\cPlusZlow$ and $z_+=\cPlusZhigh$. So Theorem~\ref{thm:general} applies. In \eqref{eq:cgen} one gets $\cKlow<\kappa<\cKhigh$. With $\cMuLow<\mu<\cMuHigh$, interval evaluation places $c(v)$ in the interval stated in \eqref{eq:law}. The same interval contains $c_0$.
+\end{proof}
+
+\begin{remark}
+The clock in \eqref{eq:rate0} starts at $s_e(v)$. This cannot be avoided: there is no constant $C$ independent of $v$ for which $\norm{X(s)-F_0}_\cH\le C(\widehat T-s)^{\cRateHalf}$ holds for all $0\le s<\widehat T$. For $v=ah$ and $a\downarrow0$ take the time at which $ae^{\mu\tau}=\sqrt a$. By the proof of Proposition~\ref{prop:exit} the state in the frame of $T(v)$ then tends to $F_1$. By \eqref{eq:law} the ratio of $\widehat T-s$ to $T(v)-s$ tends to $1$, so the state in the frame of $\widehat T$ also tends to $F_1$, although $\widehat T-s\to0$. These times lie before $s_e(v)$, so there is no conflict with \eqref{eq:rate0}.
+\end{remark}
+
+\section{What is checked by computer}\label{sec:computer}
+
+\subsection{Division of labour}
+The analytic arguments reduce the computer-assisted parts of the proof to finite interval inclusions, sign and norm bounds, winding counts and algebraic checks. These are the statements labelled \emph{Computation}, the bounds \eqref{eq:virV} and the numerical inequalities of Lemma~\ref{lem:strip}, the lower bound for \eqref{eq:tstar}, and the final interval evaluation of $(1-\kappa)b_d^{-1/\mu}$. The calculations use ball arithmetic in Arb \cite{Johansson2017} through python-flint, together with exact integer and rational arithmetic. Every ball contains the exact value, and rounding errors are included.
+
+All programs are in one archive. It has four components, one for each directory in Table~\ref{tab:prog}, and one driver. The command \texttt{./replay.sh full} runs the four certificates and their controls one after another. It ends successfully only if every required inequality is proved and every control gives the expected result.
+
+The archived nodal values determine the trial functions for the series. The polynomials on the time steps are generated while the programs run. Where a midpoint is selected, that dyadic number defines the trial coefficient. The residual and jump estimates enclose the errors of the resulting trial functions.
+
+\begin{table}[ht]
+\centering\small
+\caption{The four components of the archive. All are run by \texttt{./replay.sh full}.}\label{tab:prog}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{0.24\textwidth}>{\raggedright\arraybackslash}p{0.56\textwidth}@{}}
+\toprule
+Component & Used in & Checks\\\midrule
+\texttt{spectrum/} & Computations \ref{comp:profile}, \ref{comp:count}; Lemma \ref{lem:strip} & Tail contractions for the Taylor discs; interval Newton inclusion; signs of $f_1'$; bounds \eqref{eq:virV}; exterior and interior inequalities at height $\cHeight$; closed cover of the image of the contour; signs of the determinant at $\cMuLow$ and $\cMuHigh$; altered potential\\
+\texttt{minus/} & Computations \ref{comp:series}, \ref{comp:minus}; \eqref{eq:tstar} & Enclosures of $f_1$, $\mu$, $e_*$; positivity of the weights; the recursion \eqref{eq:rec} and its closure \eqref{eq:close}; residual, coefficients and jump on each step; the scalar system \eqref{eq:comp}; arrival constants and life span\\
+\texttt{f0/} & Computation \ref{comp:ground} & The $\cSchurCells\times\cSchurCells$ nonnegative matrix bound; kernels and Gram matrices; the integrals \eqref{eq:nlint}; symbolic and sampled checks of algebraic identities, described below\\
+\texttt{plus/} & Computations \ref{comp:series}, \ref{comp:plus} & As for \texttt{minus/} up to departure, with bounds on two derivatives of the residual; change of cone; four error quantities on each step; the test \eqref{eq:test} on the whole interval of $z$; the coefficient in \eqref{eq:law}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The ground-state program checks algebraic identities in two ways. The vanishing of $p$ and $q$ on the gauge state, the primitive behind the normalization of $\ell$, the quadratic and cubic expansions in Proposition~\ref{prop:nl0} and the two phase derivatives are verified symbolically, as polynomial identities in free jets modulo the relation $(1+y^2)g=2$. These checks cover all fields. The coordinate and flow identities of Section~\ref{sec:ground} and the integral kernels are instead tested in exact arithmetic on ten polynomial examples. Those tests can detect errors but do not prove the identities, whose general derivations are in the text.
+
+\subsection{How continuous quantities are bounded}
+A bound over an interval of $y$, $\tau$ or $z$ is obtained in one of two ways. Either the interval is covered by closed cells and the quantity is evaluated on each cell as a ball; or an analytic function is replaced by its Chebyshev interpolant. Lemma~\ref{lem:interp} bounds the function and its derivatives from the values at the nodes and a bound on an ellipse. For the derivative of order $j$ the interpolation error is at most $4\mathsf E\sum_{k\ge n}k^{2j}\rho^{-k}$ at $n$ nodes, and the bound at the nodes is multiplied by $n^{2j}(1+\frac2\pi\log n)$ or a larger number. On an interval other than $[-1,1]$, or for a derivative in $y$, the factors from the change of coordinate are included.
+
+The contour of Section~\ref{sec:spectrum} is an exception. There the nodes are the $193$ extrema of $T_{192}$ and not zeros, the interpolant itself is evaluated on closed arcs, and the error is the aliasing bound stated with Computation~\ref{comp:count}. In all cases the bound holds at every point.
+
+The proof uses the enclosed residuals and jumps of the trial functions. Their construction need satisfy no separate accuracy assumption. The residual in \eqref{eq:scalar} is enclosed for all $y\in[0,1]$ and all times within a step, and the mismatch between consecutive steps is charged as a jump. A bad approximation makes the inequalities fail; it cannot make them wrong.
+
+\subsection{Controls}
+The controls include deliberately invalid inputs, modified formulas and problems with known alternative answers. Invalid claims must be rejected. Examples are a shifted slope or eigenvalue, the wrong sign of the amplitude, and changed constants in the error equations. For the altered potential of Section~\ref{sec:spectrum} the expected count is one, and the assertion that the gauge mode survives is rejected. These runs test the programs, not the lemmas.
+
+Different programs enclose $f_1$ and $\lambda_*$ separately. That they concern the same objects is a mathematical argument and not an automated cross-check: the uniqueness box of each program contains the slopes enclosed by the others, and the eigenvalue lies in the interval of Computation~\ref{comp:count}, which contains only one.
+
+\subsection{What must be trusted}
+The proof relies on the correctness of Arb, python-flint, the interpreter and the hardware, and on agreement between the formulas in the text and those in the programs. It has not been checked in a proof assistant. From the literature it uses the theorem on compact perturbations of semigroups \cite[Theorem B.1]{Glogic2022} and standard facts: Sobolev, Moser and Gagliardo--Nirenberg inequalities on the ball, Kirchhoff's formula, and the elementary theory of regular singular points.
+
+\section{Scope}\label{sec:limits}
+The following are not consequences of Theorem~\ref{thm:main}.
+\begin{itemize}
+\item \emph{A global threshold.} The theorem concerns a neighbourhood of $F_1$ whose size is not estimated. The threshold pictures of \cite{BCT2000,LHI2000,BBM2017} concern large sets of data, and this paper does not prove them.
+\item \emph{Global existence or dispersion for $a(v)<0$.} The solution is controlled in the backward cone of $(T',0)$ and not afterwards. Later collapse is not excluded. The proof gives no uniform lower bound for $T'-T(v)$; whether one holds is not addressed.
+\item \emph{Singularities elsewhere.} Nothing is said outside the indicated cones, where the data may not even be prescribed.
+\item \emph{Uniqueness of the profile.} Uniqueness is proved only in the Newton box specified in Computation~\ref{comp:profile}. Other profiles with one crossing are not excluded.
+\item \emph{General wave maps.} All data are corotational. The hypersurface has codimension one within that class, and no statement is made about perturbations outside it.
+\end{itemize}
+
+\appendix
+\section{The series at all orders}\label{app:series}
+
+This appendix proves Proposition~\ref{prop:series} from a finite list of inequalities. The notation is that of Section~\ref{sec:series}: $a_n$ are the exact coefficients, $\tilde a_n$ the trial coefficients, $\delta_n=a_n-\tilde a_n$, and $w=\tilde a_1$. Norms without subscript are suprema over $0\le y\le1$. The two radii $r=\cRadMinus\,b_*$ and $r=\cRadPlus\,b_*$ are treated by the same argument, with separate programs and constants. The only difference in method is the last step, for the derivatives.
+
+\subsection{Trial functions and interpolation}
+Put $\epsilon=0.08$ and
+\begin{equation}\label{eq:xcoord}
+ x=\frac{2(1+\epsilon)y^2}{\epsilon+y^2}-1\in[-1,1].
+\end{equation}
+Each $\tilde a_n$, $0\le n\le\cDegree$, is a polynomial in $x$, specified by archived nodal values. As a function of $x$, $y^2$ has its only pole at $x=1+2\epsilon$, and $D=\alpha\partial_x$ with $0\le\alpha\le1+\epsilon$ on $[-1,1]$. Bounds for all $y$ are obtained from finitely many evaluations as follows.
+
+\begin{lemma}\label{lem:interp}
+Let $f$ be analytic in a neighbourhood of the closed ellipse with foci $\pm1$ and sum of semiaxes $\rho>1$. Suppose $\abs f\le\mathsf E$ on and inside the ellipse and $\abs f\le\mathsf m$ at the $K$ zeros of the Chebyshev polynomial $T_K$. Then on $[-1,1]$, for $j\ge0$,
+\[
+ \abs{f^{(j)}}\le K^{2j}\Bigl(1+\frac2\pi\log K\Bigr)\mathsf m+4\mathsf E\sum_{k\ge K}k^{2j}\rho^{-k} .
+\]
+\end{lemma}
+\begin{proof}
+The interpolant of degree $K-1$ at the zeros of $T_K$ is at most $(1+\frac2\pi\log K)\mathsf m$, and Markov's inequality, applied $j$ times, bounds its derivatives. Write $f=\sum c_kT_k$. Cauchy's formula gives $\abs{c_k}\le2\mathsf E\rho^{-k}$ for $k\ge1$. At the zeros of $T_K$ every $T_k$ with $k\ge K$ agrees with $0$ or with $\pm T_i$ for some $i<K$. So the difference between $f$ and the interpolant is $\sum_{k\ge K}c_k(T_k-0)$ or $\sum_{k\ge K}c_k(T_k\mp T_i)$, term by term, and its $j$-th derivative is at most $\sum_{k\ge K}2k^{2j}\abs{c_k}$.
+\end{proof}
+The programs use this bound or a larger one. The two numbers $\mathsf m$ and $\mathsf E$ must refer to the same function. The coefficients $\varrho_n$ of the residual, $0\le n\le M:=\cCut$, are bounded in this way with $\rho=1.2$. The ellipse is covered by closed arcs, so $\mathsf E$ is a bound on all of it. Since $(\rho+\rho^{-1})/2<1+2\epsilon$, the pole lies outside.
+
+\subsection{Quantities computed}
+Let $c=f_1'(0)$, and let the following be certified bounds.
+\begin{itemize}
+\item $0<w_-\le w\le w_+$ and $g_-\le2Dw/w$ on $[0,1]$.
+\item $R_n\ge r^n\norm{\varrho_n}$ and $g_n\ge r^n\norm{G_n}$ for $0\le n\le M$.
+\item $\norm{\delta_0}$, $\norm{D\delta_0}$ and $\norm{\delta_1}$, from Section~\ref{app:low} below.
+\end{itemize}
+From these, form
+\begin{equation}\label{eq:dV}
+ d_V=8(c+1)\norm{\delta_0}\ge\norm{\tilde V_1-V_1},\qquad
+ \eta\ge\frac{R_1/r+d_Vw_+}{w_-}+d_V .
+\end{equation}
+Any number $\eta$ with this property may be used. The programs take
+\[
+ \eta=\frac{R_1/r+2d_Vw_+}{w_-}+d_V .
+\]
+The bound for $\tilde V_1-V_1$ holds because $N_{zz}(y,z)=4\sin(2yz)/y$ is at most $8\abs z$ in absolute value, and because $\abs{a_0}$ and $\abs{\tilde a_0}$ are at most $c+1$, which is checked. The coefficient $\varrho_1$ is $\Lambda_\mu w$ with $\tilde V_1$ in place of $V_1$. So $\norm{\Lambda_\mu w}\le R_1/r+d_Vw_+$, and \eqref{eq:gainn} gives
+\begin{equation}\label{eq:Kn}
+ \Lambda_{n\mu}w\ge(K_n^{-1}+d_V)\,w,\qquad
+ K_n^{-1}:=(n-1)\mu\bigl((n+1)\mu+3+g_-\bigr)-\eta\qquad(n\ge2).
+\end{equation}
+It is checked that these numbers are positive. They increase with $n$.
+
+\emph{The coefficients $G_j$.} Put $U=\sum_nr^nz^n\tilde a_n$ and $\Xi=4y^2U^2$. The cosine series gives
+\[
+ N_z(y,U)=\frac{2-2\cos(2yU)}{y^2}=4U^2\sum_{k\ge0}\frac{2(-\Xi)^k}{(2k+2)!} .
+\]
+On each of $\cBoxes$ closed boxes covering $[0,1]$ the terms with $k<40$ are multiplied out as polynomials in $z$ whose coefficients are balls, up to order $M$. Let $P$ be the sum of $r^n\sup\abs{\tilde a_n}$ over the box and $\Xi_*=4P^2\sup y^2$. The sum of the absolute coefficients of $\Xi$ is at most $\Xi_*$, and $(2k+2)!\ge82!\,(k-40)!$ for $k\ge40$. So the omitted terms change no coefficient by more than
+\[
+ 4P^2\sum_{k\ge40}\frac{2\,\Xi_*^k}{(2k+2)!}\le4P^2\,\frac{2\,\Xi_*^{40}}{82!}\,e^{\Xi_*} .
+\]
+This is added to the absolute value of each enclosed coefficient, and $g_j$ is the maximum over the boxes.
+
+\emph{Orders above $M$.} The linear part of $\mathcal R[\tilde\psi]$ has no terms of order above $\cDegree$. Let $R=0.70\,b_*$. On one of the boxes let $P_R$ be the sum of $R^n\sup\abs{\tilde a_n}$ over the box. The power series of $N$ and $N_z$ in $z$ with absolute coefficients give, for complex $\abs z\le R$,
+\[
+ \abs{N(y,\tilde\psi)}\le\tfrac43P_R^3\cosh(2yP_R),\qquad\abs{N_z(y,\tilde\psi)}\le4P_R^2\cosh(2yP_R).
+\]
+By Cauchy's estimate the sums of $r^n\norm{\varrho_n}$ and $r^n\norm{G_n}$ over $n>M$ are at most $T_R$ and $T_G$, the maxima of these two bounds over the boxes multiplied by $(r/R)^{M+1}/(1-r/R)$. Put $G=\sum_{n\le M}g_n+T_G$.
+
+\emph{The remainder.} With $P$ as above, let
+\[
+ Q=\max_{\text{boxes}}\ \sup_y\,4(P+1)\cosh\bigl(2y(P+1)\bigr).
+\]
+The power series of $4\sin(2yz)/y$ with absolute coefficients is at most $8Z\cosh(2yZ)$ at $z=Z\ge0$. So $2Q$ bounds the sum of the absolute coefficients of $N_{zz}$ along any argument whose coefficients have sum at most $P+1$.
+
+\begin{lemma}\label{lem:remainder}
+Let $0\le s\le r$, let $J$ be finite, and suppose $s^n\abs{\delta_n}\le x_nw$ on $[0,1]$ for $n\le J$, with $\sum_{n\le J}x_n\le\mathsf D$ and $\mathsf Dw_+<1$. Put $q_b=Q\,\mathsf D^2w_+$. Then
+\[
+ \sup\frac{s^n\abs{Q_n}}w\le q_b\quad(n\le J),\qquad
+ \sum_{n\le J}\sup\frac{s^n\abs{Q_n}}w\le\cBoxes\,q_b .
+\]
+\end{lemma}
+\begin{proof}
+For $n\le J$, $Q_n$ is the coefficient of $z^n$ in $\delta^2\int_0^1(1-\xi)N_{zz}(y,\tilde\psi+\xi\delta)\,d\xi$ with $\delta=\sum_{n\le J}z^n\delta_n$. On one box, replace $s^n\tilde a_n$ by $r^n\sup\abs{\tilde a_n}$, replace $s^n\delta_n$ by $x_nw_+$ inside $N_{zz}$, and in the factor $\delta^2/w$ use $s^{i+k}\abs{\delta_i\delta_k}/w\le x_ix_kw_+$. This gives numbers, independent of $y$ in the box, that dominate $s^n\abs{Q_n}/w$ for every $n$ simultaneously. Their sum over $n$ is at most $\mathsf D^2w_+\cdot\frac12\cdot2Q=q_b$. This proves the first claim. For the second, the supremum over $[0,1]$ of the $n$-th term is at most the sum of its majorants over all boxes, and the sum over $n$ may be taken in each box first.
+\end{proof}
+The factor $\cBoxes$ is the price of exchanging a supremum of sums for a sum of suprema. It multiplies a quantity of order $\mathsf D^2$ and is harmless. The terms of $Q_n$ that contain $\delta_n$, such as those with $\delta_0\delta_n$, are included.
+
+\subsection{Orders zero and one}\label{app:low}
+\emph{Order zero.} Both $f_1/y$ and $\tilde a_0$ are expanded about the centres of finitely many intervals that cover $[0,1]$. The first expansion is that of the shooting solution, with its tail. The second has a Cauchy tail from a circle that avoids the poles $y^2=-\epsilon$. The differences of the coefficients and the tails bound $\delta_0$ and $D\delta_0$.
+
+\emph{Order one.} Here $\Lambda_\mu e_*=0$, so $w$ is not a useful weight. Let $y_m$ be the matching point of the shooting programs, the binary number nearest to $0.3$, and let $\mathsf r_1=R_1/r+d_Vw_+\ge\norm{\Lambda_\mu\delta_1}$. The shooting solution of \eqref{eq:mode}, taken over the whole interval enclosing $\mu$, encloses $e_*(y_m)$ and gives $\abs{\delta_1(y_m)}\le\mathsf h$.
+
+On $[y_m,1]$ use the weight $1$. As $V_1\le4/y^2$, $\Lambda_\mu1=(\mu+1)(\mu+2)-V_1\ge\gamma_1:=(\mu+1)(\mu+2)-4y_m^{-2}>0$. The proof of Lemma~\ref{lem:max} applies on this interval if the value at the left endpoint is admitted as a candidate for the maximum. So $\abs{\delta_1}\le\max(\mathsf h,\mathsf r_1/\gamma_1)$ there.
+
+On $[0,y_m]$ use an explicit polynomial $Z_0>0$ in $x$, constructed so that $\tilde\Lambda_6Z_0$ is close to $-y^4$, where $\tilde\Lambda_6$ is $\Lambda_6$ with $\tilde V_1$ in place of $V_1$. Lemma~\ref{lem:interp} gives a number $\epsilon_Z\ge\norm{\tilde\Lambda_6Z_0+y^4}$. From the definition of $\Lambda_l$,
+\[
+ \Lambda_\mu Z_0=\tilde\Lambda_6Z_0+(\mu-6)(2D+\mu+9)Z_0+(\tilde V_1-V_1)Z_0 .
+\]
+So $\Lambda_\mu Z_0$ is at least
+\[
+ -y^4-\epsilon_Z-d_VZ_0+(\mu-6)(2D+\mu+9)Z_0 .
+\]
+The last term is positive and dominates: evaluation on closed boxes covering $[0,y_m]$ gives a lower bound $\gamma_0$ for the sum, with $\gamma_0\ge\cBarrier$. The same maximum principle yields
+\[
+ \sup_{[0,y_m]}\abs{\delta_1}\le\max\Bigl(\frac{\mathsf h}{Z_0(y_m)},\frac{\mathsf r_1}{\gamma_0}\Bigr)\max_{[0,y_m]}Z_0 .
+\]
+On $[y_m,1]$ the programs use the sum $\mathsf h+\mathsf r_1/\gamma_1$ in place of the maximum.
+
+\subsection{The recursion and its closure}
+Let $\mathsf D>0$ satisfy $\mathsf Dw_+<1$, and let $q_b=Q\mathsf D^2w_+$. Put $d_0=\norm{\delta_0}/w_-$, $d_1=r\norm{\delta_1}/w_-$ and
+\begin{equation}\label{eq:rec}
+ B_n=\frac{R_n}{w_-}+\sum_{j=1}^ng_jd_{n-j}+q_b,\qquad d_n=K_nB_n\qquad(2\le n\le M).
+\end{equation}
+With $S=\sum_{n=0}^Md_n$ and $k=K_{M+1}$, put
+\begin{equation}\label{eq:tail}
+ X=\frac{k\,(T_R/w_-+GS+\cBoxes\,q_b)}{1-kG},\qquad
+ B_{\rm tail}=\frac{T_R}{w_-}+G(S+X)+\cBoxes\,q_b ,
+\end{equation}
+so that $X=kB_{\rm tail}$. The finite checks are
+\begin{equation}\label{eq:close}
+ \mathsf Dw_+<1,\qquad K_2^{-1}>0,\qquad kG<1,\qquad S+X<\mathsf D .
+\end{equation}
+The programs find a suitable $\mathsf D$ by evaluating the recursion with $\mathsf D=0$, doubling the result, and enlarging it if \eqref{eq:close} fails. Only \eqref{eq:close} enters the proof. Table~\ref{tab:series} lists for each radius a decimal trial value, rounded down from the one found, at which \eqref{eq:close} holds, and an upper bound for the returned value $S+X$. The returned value is about half the trial value.
+
+\begin{proposition}\label{prop:close}
+If \eqref{eq:close} holds, then
+\[
+ \sum_{n\ge0}r^n\sup\frac{\abs{\delta_n}}w\le S+X,\qquad\sum_{n\ge0}r^n\norm{\delta_n}\le w_+(S+X).
+\]
+\end{proposition}
+\begin{proof}
+Fix a finite $J$ and put $x_n(s)=s^n\sup(\abs{\delta_n}/w)$ and $S_J(s)=\sum_{n\le J}x_n(s)$. All $x_n$ are finite, since the $\delta_n$ are smooth and $w>0$. The function $S_J$ is continuous and nondecreasing, and $S_J(0)\le d_0<\mathsf D$. Suppose that $S_J(s)\le\mathsf D$ for some $s\in[0,r]$. We show that $S_J(s)\le S+X$.
+
+Clearly $x_0\le d_0$ and $x_1\le d_1$. Let $2\le n\le J$. By \eqref{eq:deltan}, Lemma~\ref{lem:max} with weight $w$, and \eqref{eq:Kn},
+\[
+ (K_n^{-1}+d_V)x_n\le d_Vx_n+\frac{R_n}{w_-}+\sum_{j=1}^ng_jx_{n-j}+\sup\frac{s^n\abs{Q_n}}w ,
+\]
+where for $n>M$ the numbers $R_n$ and $g_n$ denote $r^n\norm{\varrho_n}$ and $r^n\norm{G_n}$. The terms with $d_V$ cancel. For $n\le M$, Lemma~\ref{lem:remainder} bounds the last term by the fixed number $q_b$, and induction on $n$ gives $x_n\le d_n$. For $n>M$, $K_n\le k$. Sum over $M<n\le J$. The sum $X_J=\sum_{M<n\le J}x_n$ is finite, the convolution contributes at most $G(S+X_J)$, and Lemma~\ref{lem:remainder} bounds the sum of the remainders by $\cBoxes\,q_b$. Hence
+\[
+ X_J\le k\Bigl(\frac{T_R}{w_-}+G(S+X_J)+\cBoxes\,q_b\Bigr),
+\]
+and $kG<1$ gives $X_J\le X$. If $J\le M$, omit the unused nonnegative terms. This proves $S_J(s)\le S+X<\mathsf D$.
+
+If $S_J$ took the value $\mathsf D$ on $[0,r]$, this would be contradicted at the first such point. So $S_J<\mathsf D$ on $[0,r]$, and $S_J(r)\le S+X$. The bound does not depend on $J$. Let $J\to\infty$.
+\end{proof}
+
+\subsection{The derivatives}
+By \eqref{eq:deltan} and Lemma~\ref{lem:Y} with $l=n\mu$, $\norm{D\delta_n}\le\Theta(l)\norm{H_n}$ for $n\ge1$, where $\Theta(l)$ is the maximum in that lemma for a choice of $y_0$, and
+\begin{equation}\label{eq:Hn}
+ H_n=(l+1)(l+2)\delta_n-\tilde V_1\delta_n-\sum_{j=1}^nG_j\delta_{n-j}-Q_n+\varrho_n .
+\end{equation}
+The potential in this formula is $\tilde V_1$, because the first term on the right of \eqref{eq:deltan} has been combined with $-V_1\delta_n$. The derivative of $\delta_0$ is bounded separately.
+
+\emph{The radius $\cRadMinus\,b_*$.} Take $y_0^2=1.35/l$. Then
+\begin{equation}\label{eq:Theta}
+ \Theta(l)=\frac1l\max\Bigl\{0.27\Bigl(1-\frac{1.35}l\Bigr)^{-l},\ \frac12+\frac3{4(1.35)}+\frac3{8(1.35)^2}\Bigr\},
+\end{equation}
+which decreases for $l\ge\mu$. With $V_0=4(c+1)^2\ge\max(\norm{V_1},\norm{\tilde V_1})$, one gets
+\begin{equation}\label{eq:DYminus}
+\begin{aligned}
+ \sum_{n\ge1}r^n\norm{D\delta_n}\le{}&\Theta(\mu)\,r\bigl[((\mu+1)(\mu+2)+V_0)\norm{\delta_1}+\mathsf r_1\bigr]\\
+ &+w_+\sum_{n=2}^M\Theta(n\mu)\bigl[((n\mu+1)(n\mu+2)+V_0)d_n+B_n\bigr]\\
+ &+w_+\Theta(l_*)\bigl[((l_*+1)(l_*+2)+V_0)k+1\bigr]B_{\rm tail},\qquad l_*=(M+1)\mu .
+\end{aligned}
+\end{equation}
+The first line uses $H_1=((\mu+1)(\mu+2)-V_1)\delta_1-\Lambda_\mu\delta_1$. In the last line, let $\mathsf b_n$ be the bound on $s^n\Lambda_{n\mu}\delta_n/w$, without its $d_V$ term, that was summed in the proof of Proposition~\ref{prop:close}. For $n>M$ one has $x_n\le K_n\mathsf b_n$ and $\sum_{n>M}\mathsf b_n\le B_{\rm tail}$. It remains to see that the multiplier $\Theta(l)[((l+1)(l+2)+V_0)K_n+1]$ decreases for $n>M$. In terms of $l=n\mu$,
+\[
+ K_n^{-1}=l^2+(3+g_-)l-\mu^2-(3+g_-)\mu-\eta=:q(l),
+\]
+and $(l+1)(l+2)+V_0=q(l)+\alpha_1l+\beta_1$ with $\alpha_1=-g_->0$ and $\beta_1=2+V_0+\mu^2+(3+g_-)\mu+\eta>0$. So the product is $1+(\alpha_1+\beta_1/l)/(q(l)/l)$, and $q(l)/l$ increases, because $\mu^2+(3+g_-)\mu+\eta>0$.
+
+\emph{The radius $\cRadPlus\,b_*$.} Take $y_0^2=1/l$. For $l\ge6$ the two factors are $\frac1{5l}(1-\frac1l)^{-l}$ and $\frac{13}{8l}$, both below $2$. Moreover
+\[
+ (n\mu+1)(n\mu+2)K_n\le3\qquad(n\ge2).
+\]
+Indeed, with $g_-\ge-10$ and $\eta\le1$, which are checked, $3K_n^{-1}-(n\mu+1)(n\mu+2)$ is at least $(2n^2-3)\mu^2+(21-24n)\mu-5$. This increases with $n$, since $n\mu>6$, and equals $5\mu^2-27\mu-5>0$ at $n=2$. In the sum of \eqref{eq:Hn} over $n\ge1$ the term $\tilde V_1\delta_n=G_0\delta_n$ is part of the convolution, and Lemma~\ref{lem:remainder} bounds the sum of $r^n\norm{Q_n}$ by $\cBoxes\,Q\mathsf D^2w_+^2$. Therefore
+\begin{multline}\label{eq:DYplus}
+ \sum_{n\ge1}r^n\norm{D\delta_n}\le2\Bigl[r(\mu+1)(\mu+2)\norm{\delta_1}+3w_+\Bigl(\sum_{n=2}^MB_n+B_{\rm tail}\Bigr)\\
+ +G\,w_+(S+X)+\cBoxes\,Q\mathsf D^2w_+^2+\sum_{n=0}^MR_n+T_R\Bigr].
+\end{multline}
+
+\subsection{Values}
+Table~\ref{tab:series} lists the main inputs and results. Adding the bound for $\norm{D\delta_0}$ to \eqref{eq:DYminus} or \eqref{eq:DYplus} gives the derivative sums in the last row. These and Proposition~\ref{prop:close} are the statement of Proposition~\ref{prop:series}.
+
+\begin{table}[ht]
+\centering\small
+\caption{Bounds for the series. Entries are upper bounds, except for $w_-$, $g_-$ and $\gamma_0$, which are lower bounds, and $\mathsf D$, which is a trial value at which \eqref{eq:close} holds.}\label{tab:series}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+ & $r=\cRadMinus\,b_*$ & $r=\cRadPlus\,b_*$\\\midrule
+$w_-,\ w_+$ & \multicolumn{2}{c}{$\cWlow,\ \cWhigh$}\\
+$g_-$ & \multicolumn{2}{c}{$\cLogWeight$}\\
+$\gamma_0$ & \multicolumn{2}{c}{$\cBarrier$}\\
+$\norm{\delta_0},\ \norm{D\delta_0}$ & \multicolumn{2}{c}{$\cDzero,\ \cDDzero$}\\
+$\mathsf h$ & \multicolumn{2}{c}{$\cMatch$}\\
+$\norm{\delta_1}$ & $\cDoneMinus$ & $\cDonePlus$\\
+$R_0$ & $\cResZeroMinus$ & $\cResZeroPlus$\\
+$R_1$ & $\cResOneMinus$ & $\cResOnePlus$\\
+$\max_{2\le n\le M}R_n$ & $\cResMaxMinus$ & $\cResMaxPlus$\\
+Trial value $\mathsf D$ & $\cTrialMinus$ & $\cTrialPlus$\\
+Returned bound $S+X$ & $\cBackMinus$ & $\cBackPlus$\\
+$kG$ & $\cTailMinus$ & $\cTailPlus$\\
+$\sum r^n\norm{\delta_n}$ & $\cSerMinus$ & $\cSerPlus$\\
+$\sum r^n\norm{D\delta_n}$ & $\cSerDMinus$ & $\cSerDPlus$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Residuals and error bounds on a time step}\label{app:step}
+
+\subsection{The residual}
+On a step $\tau_i\le\tau\le\tau_i+\Delta$ write $t=\tau-\tau_i$. The trial field $\tilde\psi=\sum_kp_k(x)t^k$ is a polynomial in $t$ and in the coordinate \eqref{eq:xcoord}, with $\epsilon=0.08$ on the negative branch and $\epsilon=0.75$ on the positive one. For fixed $t$ the residual $\mathcal R=\mathcal R[\tilde\psi]$ is analytic in $x$ near an ellipse of the kind in Lemma~\ref{lem:interp}. The Taylor coefficients of $\mathcal R$ in $t$ are enclosed up to an order $M'$, not less than the degree of $\tilde\psi$, and higher orders come only from $N(y,\tilde\psi)$. Write $\mathcal R=\mathcal R_{M'}+\mathcal T$ with $\mathcal R_{M'}$ the part of degree at most $M'$ in $t$. The lemma needs bounds at the nodes and on the ellipse for the same function. The two programs achieve this in different ways. Both use
+\begin{equation}\label{eq:Nabs}
+ \abs{N(y,z)}\le\tfrac43\abs z^3\cosh(2\abs{yz})
+\end{equation}
+for complex $y$ and $z$, and Cauchy's estimate in $t$.
+
+\emph{Negative branch: the truncated residual is interpolated.} Here $M'=90$, and the lemma is applied to $f=\mathcal R_{M'}(t,\cdot)$ at each fixed $t\in[0,\Delta]$, with $K=260$ nodes and $\rho=1.2$.
+\begin{itemize}
+\item At the nodes, $\mathsf m$ is the sum over $n\le M'$ of the absolute values of the coefficients times $\Delta^n$.
+\item The ellipse is covered by $400$ arcs. On each arc the full residual is bounded for all $t\in[0,\Delta]$ at once, with \eqref{eq:Nabs} for $N$. With $P_2=\sum_k(2\Delta)^k\sup_{\rm arc}\abs{p_k}$ and $Y_e=\sup_{\rm arc}\abs y$, Cauchy's estimate on the circle $\abs t=2\Delta$ gives
+\[
+ \abs{\mathcal R_{M'}}\le\abs{\mathcal R}+\abs{\mathcal T},\qquad
+ \abs{\mathcal T}\le\sum_{n>M'}2^{-n}\,\tfrac43P_2^3\cosh(2Y_eP_2)=2^{-M'}\,\tfrac43P_2^3\cosh(2Y_eP_2).
+\]
+The largest value of this bound for $\abs{\mathcal R_{M'}}$ over the arcs is $\mathsf E$.
+\item The lemma gives bounds $\mathsf f_0$ and $\mathsf f_1$ for $\mathcal R_{M'}$ and $\partial_x\mathcal R_{M'}$ on $[-1,1]$. The tail is restored afterwards, on the real interval only. Let $P$ and $P'$ bound $\abs{\tilde\psi}$ and $\abs{D\tilde\psi}$ for $0\le y\le1$ and $\abs t=3\Delta$. Then $\abs{\mathcal T}\le T_0$ and $\abs{D\mathcal T}\le T_1$ with
+\[
+ T_0=2P^3\cosh(2P)\,3^{-M'-1},\qquad T_1=6(P^2P'+P^3)\cosh(2P)\,3^{-M'-1}.
+\]
+For $T_1$ use $\abs{N_z}\le4P^2\cosh2P$, and $4P^3\cosh2P$ for the explicit derivative $y\partial_yN$, whose power series is that of $N$ with additional factors $2j-2$ at $z^{2j+1}y^{2j-2}$.
+\end{itemize}
+Since $0\le\alpha\le1+\epsilon$, this proves $\cJ(\mathcal R)\le\mathsf f_0+(1+\epsilon)\mathsf f_1+T_0+T_1$.
+
+\emph{Positive branch: the full residual is interpolated.} Here $M'=80$, and the lemma is applied to $f=\mathcal R(t,\cdot)$ itself, with $K=250$ nodes and $\rho=1.55$.
+\begin{itemize}
+\item At the nodes the sum over $n\le M'$ is formed as before, and the tail is added before interpolation. With $P=\sum_k(4\Delta)^k\norm{p_k}_{\ell^1}$, where $\norm{\cdot}_{\ell^1}$ is the sum of the absolute Chebyshev coefficients, the circle $\abs t=4\Delta$ gives $\abs{\mathcal T}\le\frac43\cdot\frac43P^3\cosh(2P)\,4^{-M'-1}$.
+\item On the ellipse no arcs are used. Since $\abs{T_i}\le\rho^i$ there, each of $\tilde\psi$, its time derivatives and its first two $x$-derivatives is bounded, for all $t\in[0,\Delta]$, by the sum of its absolute coefficients with weights $\rho^i\Delta^k$. The coefficients of the linear part of $\mathcal R$ are replaced by bounds valid on the whole ellipse, and \eqref{eq:Nabs} bounds the whole of $N$. The result is $\mathsf E$, a bound for the full residual.
+\end{itemize}
+With $\mathsf f_0,\mathsf f_1,\mathsf f_2$ the resulting bounds for $\mathcal R$ and its first two $x$-derivatives,
+\[
+ \cJ(\mathcal R)\le\mathsf f_0+(1+\epsilon)\mathsf f_1,\qquad
+ \abs{D^2\mathcal R}\le(1+\epsilon)^2\mathsf f_2+2(1+\epsilon)\mathsf f_1 .
+\]
+
+\subsection{A trial bound for the comparison system}
+\begin{lemma}\label{lem:trial}
+On an interval of length $\Delta$ let $\nu,\varkappa,\varrho\ge0$ be constants, let $C>0$, and let $\mathsf a=\nu+\varkappa C+\frac{20}3C^2$. Let $(\bar Z,\bar\Omega)$ solve the linear system
+\[
+ \bar Z'=-\bar Z+\bar\Omega,\qquad\bar\Omega'=-2\bar\Omega+\mathsf a\bar Z+\varrho
+\]
+with nonnegative initial values equal to those of $(Z,\Omega)$ in \eqref{eq:comp}. If $e^\Delta\bar Z(\Delta)<C$, then the solution of \eqref{eq:comp} exists on the interval, and there $Z\le\bar Z<C$ and $\Omega\le\bar\Omega$.
+\end{lemma}
+\begin{proof}
+The off-diagonal entries of the system and its forcing are nonnegative, so $\bar Z,\bar\Omega\ge0$. Hence $(e^\tau\bar Z)'=e^\tau\bar\Omega\ge0$, and $\bar Z\le e^\Delta\bar Z(\Delta)<C$ on the whole interval. While $Z\le C$, the coefficient of $Z$ in \eqref{eq:comp} is at most $\mathsf a$, and the differences $\bar Z-Z$, $\bar\Omega-\Omega$ solve the same kind of system with nonnegative forcing and zero initial values. So $Z\le\bar Z<C$, and $Z$ cannot reach $C$.
+\end{proof}
+The programs choose $C$, enclose the exponential of the matrix on each substep, and check the inequality at its end. The values at the end of a substep, with the jump added where there is one, start the next. On the positive branch the bound $C$ also provides $E_0$ and $F=\mathsf aC+\varrho$ in Lemma~\ref{lem:transport}; the exponentials there are replaced by $1$ in the source terms, and $M_1+3F\Delta$ is used for $M_1$ within the substep.
+
+\subsection*{Data and code}
+The programs, the nodal values that define the trial series, the expected output and the control runs are in the accompanying archive.
+
+\subsection*{Licence}
+This text is released under CC0 1.0. To the extent possible under law, all copyright and related rights are waived.
+
+\bibliographystyle{amsplain}
+\bibliography{refs}
+\end{document}

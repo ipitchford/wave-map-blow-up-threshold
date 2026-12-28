@@ -1,0 +1,89 @@
+REJECT F0 A1 sign | source A1
+REJECT F0 delete 6uR1^2 | cubic p
+REJECT F0 A2 last term | source A2
+REJECT F0 Mp off diagonal | quadratic p
+REJECT F0 Mq diagonal | quadratic q
+REJECT F0 cubic q | cubic q
+REJECT F0 potential 3g^2 | flow identity
+REJECT F0 shift in p | flow identity
+REJECT F0 field kernel | field kernel
+REJECT F0 Q 21 to 20 | gauge q
+REJECT F0 Q 3+h | gauge q
+REJECT F0 kernel square | exact kernel square check
+REJECT F0 omit diagonal cells | diagonal cell coverage
+REJECT F0 S conversion 12 | S conversion
+REJECT F0 dual conversion .55 | dual conversion
+REJECT F0 reverse conversion 110 | reverse energy conversion
+REJECT F0 collar 1/20 | dilation
+REJECT F0 omega .50 | kernel margin
+REJECT F0 beta .3 | kernel margin
+REJECT F0 64 cells | kernel margin
+REJECT F0 beta .8 | linear report bound
+PASS F0 omega .46 | kernel margin only
+REJECT F0 Ls 1.20 | nonlinear enclosure
+REJECT F0 Lg .0082 | nonlinear enclosure
+REJECT F0 c .01 | nonlinear enclosure
+REJECT F0 radius .38 | source report bound
+REJECT F0 radial 1/75 | slice size
+REJECT F0 collar 1/50 | signed bracket
+PASS exact capture | gauge P=Q=0, profile series, energy 46/15, dual, scale and jets
+PASS disk | mode, comparison, quadratic, geometric and implicit tails, kernel and derivative
+PASS orbit | potential, rate, history, jumps, velocity, residual 3, forced system and transports
+REJECT PLUS P 5-h | capture P
+REJECT PLUS P omit hg | capture P
+REJECT PLUS Q 11 to 10 | capture Q
+REJECT PLUS omit energy cross term | energy integral
+REJECT PLUS third profile derivative | profile series
+REJECT PLUS Q 21 to 20 | capture Q
+REJECT PLUS Q 7 to 6 | capture Q
+REJECT PLUS dual sign | dual integral
+REJECT PLUS dual weight | dual integral
+REJECT PLUS dual trace | dual trace
+REJECT PLUS velocity power | scale powers
+REJECT PLUS third radial chain | radial chain rule
+REJECT PLUS third mapped chain | radial chain rule
+REJECT PLUS left inward .0002 | scale coverage
+REJECT PLUS right inward .0002 | scale coverage
+REJECT PLUS half potential | potential and derivative
+REJECT PLUS omit |DV| | potential and derivative
+REJECT PLUS omit 16P+4U | nonlinear rate
+REJECT PLUS half history | history 0
+REJECT PLUS half history W | history 1
+REJECT PLUS half history M1 | history 2
+REJECT PLUS half history M2 | history 3
+REJECT PLUS zero jumps | jump 0
+REJECT PLUS zero scalar rho | scalar forcing Z
+REJECT PLUS zero M1 source | M1 source
+REJECT PLUS zero M2 source | M2 source
+REJECT PLUS zero gradient residual | continuous residual witness
+REJECT PLUS time derivative 3 to 2 | nonzero residual
+REJECT PLUS omit Dp | induced velocity
+REJECT PLUS omit amplitude velocity | induced velocity
+REJECT PLUS velocity scales by L | induced velocity
+REJECT PLUS weight ratio sign | weight ratio
+REJECT PLUS zero quadratic | quadratic remainder
+REJECT PLUS zero amplitude tail | amplitude tail
+REJECT PLUS zero geometric tail | geometric tail
+REJECT PLUS kernel 4 to 2 | kernel coefficient
+REJECT PLUS omit initial derivative | disk derivative
+REJECT PLUS omit derivative mass | disk derivative
+REJECT PLUS omit derivative convolution | disk derivative
+REJECT PLUS omit derivative remainder | disk derivative
+REJECT PLUS omit derivative residual | disk derivative
+REJECT PLUS omit derivative increment | disk derivative
+REJECT PLUS 2l+3 to 2l+2 | mode diagonal
+REJECT PLUS lower history ceiling | history envelope
+PASS data | mode and barrier at centre, residual orders 0-11 at x=0
+REJECT PLUS a3 digit | sample residual
+REJECT PLUS a5 times 1+1e-18 | sample residual
+REJECT PLUS phase 1.001^n | mode at centre
+REJECT PLUS zero a2..110 | sample residual
+REJECT PLUS zero a1 | mode at centre
+REJECT PLUS opposite branch | mode at centre
+REJECT PLUS barrier 1 | barrier at centre
+REJECT PLUS eigenvalue +1e-40 | no certified eigenvalue in the lam* ball
+REJECT PLUS eigenvalue +1e-3 | no certified eigenvalue in the lam* ball
+REJECT PLUS sign | plus orientation
+REJECT PLUS coarse | continuous residual
+REJECT PLUS time | signed test
+PASS controls

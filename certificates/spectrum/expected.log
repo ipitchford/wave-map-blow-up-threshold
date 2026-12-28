@@ -1,0 +1,30 @@
+threads 1 interpolation degree 192
+control rejected: signed bound as norm - invalid nonnegative bound
+interval map radius 1e-55, det [-0.04747545723650121 +/- 2.93e-18] correction < [2.8742e-68 +/- 4.67e-73]
+f'(0) [21.7574141818783788336972776548941469847187253609746240060253 +/- 9.57e-60]
+-f'(1) [0.305664411406801704432259612604392122956512305607113034716027 +/- 1.33e-61]
+control rejected: shifted slope - interval map inclusion
+profile cells 299 one turn in (0.2963,0.2968), 2V+xV' < 18 cell maximum bound [17.7412298 +/- 2.38e-9]
+cutoff 18 gain, denominator, d, lhs, rhs endpoints [0.399954847 +/- 1.14e-11] [0.746189734 +/- 3.83e-10] [6.28185544 +/- 3.01e-9] [1.93787977 +/- 4.31e-9] [1.87914045 +/- 3.80e-9] [1.65386443 +/- 1.17e-9]
+control rejected: cutoff B=17 - exterior bootstrap
+physical ellipse M [2.480318e+21 +/- 1.51e+14]
+W(0), W(1), W(6.33362532), W(6.33362533) [-0.023737728618251 +/- 3.94e-16] [+/- 2.96e-29] [6.1631669789842e-6 +/- 2.58e-20] [-4.8043843725722e-6 +/- 5.58e-21]
+edge 5/4 0 to 5/4 18 error [3.7818e-21 +/- 9.17e-28] pieces 61 arg/pi [5.8240805803711 +/- 2.00e-14]
+edge 5/4 18 to 0 18 error [3.7818e-21 +/- 9.17e-28] pieces 2 arg/pi [0.13293985772907 +/- 5.04e-16]
+edge 0 18 to 0 0 error [3.7818e-21 +/- 9.17e-28] pieces 76 arg/pi [-4.9570204381001 +/- 5.00e-14]
+physical rectangle 0 5/4 +/-18 [1.000000000000000 +/- 4.48e-16] count 1
+edge 7 0 to 7 18 error [3.7818e-21 +/- 9.17e-28] pieces 48 arg/pi [6.2464657520024 +/- 2.27e-14]
+edge 7 18 to 0 18 error [3.7818e-21 +/- 9.17e-28] pieces 13 arg/pi [0.71055468609773 +/- 3.06e-15]
+physical rectangle 0 7 +/-18 [2.000000000000000 +/- 3.77e-16] count 2
+edge 7 18 to -1/32 18 error [3.7818e-21 +/- 9.17e-28] pieces 13 arg/pi [0.71388707106042 +/- 4.56e-15]
+edge -1/32 18 to -1/32 0 error [3.7818e-21 +/- 9.17e-28] pieces 77 arg/pi [-4.9603528230628 +/- 4.77e-14]
+physical rectangle -1/32 7 +/-18 [2.000000000000000 +/- 4.20e-16] count 2
+altered ellipse M [1.226980e+22 +/- 2.65e+14]
+altered W(1), W(3/2) [8.0937641075389 +/- 4.56e-14] [+/- 4.05e-30]
+control rejected: altered potential retains gauge - missing gauge
+edge 7 0 to 7 18 error [1.8708e-20 +/- 6.28e-26] pieces 39 arg/pi [5.7333781173814 +/- 1.83e-14]
+edge 7 18 to 0 18 error [1.8708e-20 +/- 6.28e-26] pieces 14 arg/pi [0.55377792598475 +/- 6.62e-16]
+edge 0 18 to 0 0 error [1.8708e-20 +/- 6.28e-26] pieces 54 arg/pi [-5.2871560433661 +/- 3.11e-14]
+altered rectangle 0 7 +/-18 [1.000000000000000 +/- 6.6e-19] count 1
+control rejected: altered potential retains count 2 - wrong winding
+PASS: physical counts 1 2 2, 6.33362532 < lambda* < 6.33362533, altered count 1

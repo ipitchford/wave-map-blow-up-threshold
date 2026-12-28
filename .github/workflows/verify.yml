@@ -1,0 +1,50 @@
+name: verify
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      full:
+        description: "Run the full computation (about ten to twenty minutes) instead of the quick checks"
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+      - name: Dependency (the pinned version)
+        run: |
+          python3 -m pip install --disable-pip-version-check -r certificates/requirements.txt
+      - name: Digests of every shipped file
+        run: |
+          sha256sum -c --strict --quiet SHA256SUMS
+          cd certificates
+          sha256sum -c --strict --quiet SHA256SUMS
+          sha256sum -c --strict --quiet INPUTS.sha256
+      - name: No assert statement in any program
+        run: |
+          ! grep -rnE --include='*.py' '^[[:space:]]*assert([[:space:](]|$)' certificates
+      - name: Replay on a clean export (quick; full on request)
+        run: |
+          set -euo pipefail
+          export_dir="$RUNNER_TEMP/export"
+          mkdir "$export_dir"
+          git archive HEAD | tar -x -C "$export_dir"
+          cd "$export_dir/certificates"
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.full }}" = "true" ]; then
+            ./replay.sh full | tee "$RUNNER_TEMP/replay.log"
+            test "$(tail -n 1 "$RUNNER_TEMP/replay.log")" = "PASS full | spectrum, f0, plus, minus"
+          else
+            ./replay.sh quick | tee "$RUNNER_TEMP/replay.log"
+            test "$(tail -n 1 "$RUNNER_TEMP/replay.log")" = "PASS quick | partial checks only | spectrum, f0, plus, minus"
+          fi

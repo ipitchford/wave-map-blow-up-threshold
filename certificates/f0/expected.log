@@ -1,0 +1,17 @@
+exact gauge, quadratic and cubic source jets and phase derivatives OK
+exact polynomial tests 10, HS^2=13808/1575, gauge normalization OK
+operator 256 weighted, plain ceilings [7.180181186 +/- 2.28e-10] [5.701518714 +/- 2.75e-10] M=1 omega=9/20
+source 4096 stable, gauge, field ceilings [1.204446080 +/- 3.40e-10] [0.008266437315 +/- 2.97e-13] [0.3222461214 +/- 4.00e-11]
+tube b=7/20 c=1/200 stable and gauge margins [0.02500000000 +/- 1e-16] [0.001850000000 +/- 1e-17]
+slice 1024 x 16 error, dual, curvature ceilings, signed slope floor [26.47855736 +/- 4.64e-9] [1.571081010 +/- 4.45e-11] [16.51139132 +/- 1.27e-9] [0.9590722352 +/- 1.09e-11]
+intrinsic S<=13E, |a|<=0.57E, E<=130 norm*, stable M<=1690
+radial S ceiling [0.3437500000 +/- 3e-15] signed gaps at least [0.002250000000 +/- 3e-17]
+intrinsic S ceiling [0.3442500000 +/- 3e-15] signed gaps at least [0.007180000000 +/- 3e-17]
+rejected gauge - gauge growth at t=1
+rejected sign - triangular kernel identity
+rejected kernel - kernel margin
+rejected absolute - absolute bound
+rejected radius - stable face
+rejected velocity - signed bracket
+rejected zero - signed bracket
+PASS F0 | radial 1/80 | intrinsic 1/40 | collar 1/40
