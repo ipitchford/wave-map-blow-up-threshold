@@ -46,13 +46,16 @@ peer review and not independent human reproduction.
 3. **Paper.** Two referee-style reviews of the first draft found no counterexample to Theorem 1.1. One asked for minor corrections. The other asked for a
    major revision: a complete proof of the series bounds at all orders, a corrected residual estimate and more credit to earlier work. A
    further review of the new material found the theorem supported and asked for corrections to the text of
-   the two appendices and to the packaging. All were made. The final corrections were checked against that list by the producer, not by another fresh review.
+   the two appendices and to the packaging. That last reviewer advised holding the release, because of errors in the text of the appendices, two bounds rounded the wrong way and an
+   incomplete archive; it found nothing against the theorem. These points were put right before release. The final corrections were checked against that list by the producer, not by another fresh review.
+   The credits to earlier literature that were added after that review were checked by the producer only.
+4. **This version.** Version 0.1.1-candidate changes nothing in the mathematics and was not reviewed again.
 
 ## Prior art
 
 Searches on 28 December 2026 found no earlier proof of the hypersurface, of either side of the threshold, or of the lifetime law for
 `f₁`. They covered arXiv listings, works citing the main sources, GitHub, and Zenodo records through DataCite. A search of limited scope
-is not proof of absence, and no priority is claimed. See `RESEARCH_GATES.json`.
+is not proof of absence, and no priority is claimed. `RESEARCH_GATES.json` lists the strings sent to each service. The search record of version 0.1.0-candidate was incorrect; `PROVENANCE.md` says how.
 
 ## Replay
 

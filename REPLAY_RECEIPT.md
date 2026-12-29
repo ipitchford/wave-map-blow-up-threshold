@@ -18,3 +18,7 @@ The reference transcripts are `certificates/quick.log` and `certificates/full.lo
 
 The frozen release archive is replayed once more from a fresh extraction with `./replay.sh full -O`. The result is given in the release
 notes on GitHub. The research CI runs the quick replay on Linux for the tagged commit.
+
+## Version 0.1.1-candidate (29 December 2026)
+
+The programs, the data and the logs in `certificates/` are identical, file by file, to those of version 0.1.0-candidate; the SHA-256 digests were compared. The replays described above were made on the files of version 0.1.0-candidate and were not repeated. The research CI runs the quick replay on this version.

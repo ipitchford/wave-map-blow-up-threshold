@@ -1,7 +1,7 @@
 # The first excited self-similar wave map as a local threshold
 
-Release name: `wave-map-blow-up-threshold` · version 0.1.0-candidate · author: Anonymous (Evidence Press) ·
-doi:[10.5281/zenodo.25704856](https://doi.org/10.5281/zenodo.25704856) (all versions:
+Release name: `wave-map-blow-up-threshold` · version 0.1.1-candidate · author: Anonymous (Evidence Press) ·
+doi:[10.5281/zenodo.25756595](https://doi.org/10.5281/zenodo.25756595) (all versions:
 doi:[10.5281/zenodo.25704853](https://doi.org/10.5281/zenodo.25704853)) · unrefereed: **not peer reviewed**.
 
 A wave map is a wave whose values lie on a curved surface, here the three-dimensional sphere. Such a wave can focus on
@@ -88,6 +88,14 @@ The four components and their results are described in [certificates/README.md](
 
 The paper calls the programs "the accompanying archive". That is the directory `certificates/`.
 
+## Change since version 0.1.0-candidate
+
+Version 0.1.0-candidate (doi:[10.5281/zenodo.25704856](https://doi.org/10.5281/zenodo.25704856)) contains an incorrect search record. Its file `RESEARCH_GATES.json` listed four strings as search queries that were descriptions of topics, written when the file was compiled. They were not strings sent to a search service, and the file named the same set of services against each of them. The file also said that abstracts were searched up to 28 December; the newest arXiv listing was that of 25 December.
+
+In this version the file lists the strings as they were sent, each with its service and time. It also says that the sources in its reading list were read in part. `ASSURANCE.md` now reports the advice of the last reviewer, and says that the credits to earlier literature added after that review were checked by the producer only.
+
+The theorems, the proofs and the programs are unchanged. Every file in `certificates/` is identical to version 0.1.0-candidate, and the text of the paper differs only in the date, the version and the DOI.
+
 ## Licences
 
 The paper, the notes, the documentation, the data and the metadata are dedicated to the public domain under CC0-1.0
@@ -96,6 +104,6 @@ the PDF keep their own licences (`licences/FONTS.txt`). Cited works keep their o
 
 ## Citation
 
-Anonymous (2026). *The first excited self-similar wave map as a local threshold.* Evidence Press, version 0.1.0-candidate
-(unrefereed). Zenodo. doi:[10.5281/zenodo.25704856](https://doi.org/10.5281/zenodo.25704856).
+Anonymous (2026). *The first excited self-similar wave map as a local threshold.* Evidence Press, version 0.1.1-candidate
+(unrefereed). Zenodo. doi:[10.5281/zenodo.25756595](https://doi.org/10.5281/zenodo.25756595).
 Repository: https://github.com/ipitchford/wave-map-blow-up-threshold. Page: https://evidencepress.org/releases/wave-map-blow-up-threshold/.

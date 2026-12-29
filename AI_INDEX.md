@@ -19,7 +19,7 @@ anything about gravitational collapse, priority.
 Assurance: AI-assisted; computer-assisted proof; AI-assisted adversarial review. Not peer reviewed; not formally verified. Details:
 [ASSURANCE.md](ASSURANCE.md).
 
-Version 0.1.0-candidate, doi:[10.5281/zenodo.25704856](https://doi.org/10.5281/zenodo.25704856) (all versions:
+Version 0.1.1-candidate (corrects the search record of 0.1.0-candidate; theorems, proofs and programs unchanged), doi:[10.5281/zenodo.25756595](https://doi.org/10.5281/zenodo.25756595) (all versions:
 doi:[10.5281/zenodo.25704853](https://doi.org/10.5281/zenodo.25704853)); repository
 https://github.com/ipitchford/wave-map-blow-up-threshold; author: Anonymous (Evidence Press).
 
